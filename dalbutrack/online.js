@@ -17,7 +17,11 @@
   let session=null, active=null, watcher=null, preview=false, generation=0, reloadTimer=0;
   let demoRows=[],demoPoints=[];
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
-  let sketch=null, releasePlantBridge=null;
+  let sketch=null, releasePlantBridge=null, liveTeam=null;
+  function mountLive(host,scope,ownExit=false){
+    if(!session||!db||preview||!linked||!host)return;
+    liveTeam=window.DalbuLive?.mount(host,{client:db,scope,scopeLabel:labels[scope],userId:session.user.id,name:linked.name,avatar:linked.avatar,signOut:ownExit?()=>void back():undefined});
+  }
   function closeSketch(){
     if(!sketch)return;
     const current=sketch;sketch=null;releasePlantBridge?.();releasePlantBridge=null;
@@ -33,18 +37,21 @@
     const frame=document.createElement('iframe');frame.title='Croquis 3D de Infectivas';frame.src='./croquis-3d.html?embed=1&v=10';
     const leave=()=>{closeSketch();preview=false;if(session)void showScopes();else{stop();showPanel(false);wizard('trials');}};
     back.addEventListener('click',leave);dialog.addEventListener('cancel',e=>{e.preventDefault();leave();});
-    bar.append(heading,back);dialog.append(bar,frame);document.body.append(dialog);sketch=dialog;
+    const actions=document.createElement('div');actions.className='dal-sketch-actions';actions.append(back);
+    bar.append(heading,actions);dialog.append(bar,frame);document.body.append(dialog);sketch=dialog;
+    mountLive(actions,'infectivas',true);
     releasePlantBridge=window.dalbuPlantBridge?.attach(frame,{db:session?db:null,preview});
     dialog.showModal();back.focus();
   }
-  function stop(){
+  function stop(record=true){
     generation++;
+    const leaving=liveTeam?.dispose({record});liveTeam=null;
     closeSketch();
     window.dalbuTeamRoster?.clear();window.dalbuAdmin?.clear();active=null;
     clearTimeout(reloadTimer);
     if(watcher&&db)void db.removeChannel(watcher);
     watcher=null;
-    notify('monitoreos',[]);notify('puntos',[]);
+    notify('monitoreos',[]);notify('puntos',[]);return leaving;
   }
   function showPanel(visible){
     app.hidden=!visible;app.inert=!visible;login.hidden=visible;login.inert=visible;out.hidden=!visible;
@@ -57,6 +64,7 @@
     showPanel(true);
     get('online-scope-label').textContent=preview?'Demo · '+labels[scope]:labels[scope];
     if(preview){notify('monitoreos',demoRows);notify('puntos',demoPoints);return}
+    mountLive(document.querySelector('.header-tools'),scope);
     if(session&&db)void window.dalbuAdmin?.activate(db,labels).catch(()=>{});
     if(session&&db)window.dalbuTeamRoster?.activate(scope,async selected_scope=>{
       const registry=await db.rpc('dalbu_owner_pending_roster');
@@ -177,7 +185,8 @@
   };
   scopeForm.onsubmit=e=>{e.preventDefault();if(session&&hasScope(trial.value))open(trial.value)};
   const back=async()=>{
-    preview=false;stop();showPanel(false);liveForm.hidden=false;scopeForm.hidden=true;
+    preview=false;const departure=stop();showPanel(false);liveForm.hidden=false;scopeForm.hidden=true;
+    if(departure)await Promise.race([departure,new Promise(resolve=>setTimeout(resolve,2500))]);
     if(db&&session)await db.auth.signOut({scope:'local'});
     session=null;await prepareEntry();
   };
@@ -194,7 +203,7 @@
       script.onload=()=>{clearTimeout(timer);try{
         db=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:false,detectSessionInUrl:false}});
         db.auth.onAuthStateChange((event,newSession)=>{
-          if(event==='SIGNED_OUT'&&session){session=null;stop();showPanel(false);void prepareEntry();}
+          if(event==='SIGNED_OUT'&&session){session=null;stop(false);showPanel(false);void prepareEntry();}
           if(event==='TOKEN_REFRESHED')session=newSession;
         });
         resolve(db);
