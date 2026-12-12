@@ -6,7 +6,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 const status=document.getElementById('activation-status'), form=document.getElementById('set-pass');
 const pass=document.getElementById('new-pass'), again=document.getElementById('confirm-pass'), entry=document.getElementById('entry');
 const config=window.DALBUTRACK_CONFIG;
-if(!/^[a-f0-9]{64}$/.test(invite||'')||!/^[a-f0-9]{64}$/.test(team||'')||!config||!window.supabase){status.textContent='Abrí el enlace privado que te dio el administrador.';return;}
+if(!/^(?:[a-f0-9]{56}|[a-f0-9]{64})$/.test(invite||'')||!/^[a-f0-9]{64}$/.test(team||'')||!config||!window.supabase){status.textContent='Abrí el enlace privado que te dio el administrador.';return;}
 const db=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 form.hidden=false;let verified=false, busy=false;
 form.onsubmit=async e=>{
@@ -23,7 +23,7 @@ form.onsubmit=async e=>{
   if(result.error){status.textContent='No se pudo guardar. Probá una contraseña distinta y más larga.';return;}
   form.reset();form.hidden=true;
   await db.auth.signOut({scope:'local'}).catch(()=>{});
-  entry.href='./?v=13#equipo='+team;team=null;entry.hidden=false;status.textContent='Tu cuenta está lista. Guardá el enlace de entrada para volver.';
+  entry.href='./?v=24#equipo='+team;team=null;entry.hidden=false;status.textContent='Tu cuenta está lista. Guardá el enlace de entrada para volver.';
  }catch{status.textContent='No se pudo conectar. Podés reintentar en esta ventana.';}
  finally{busy=false;submit.disabled=false;}
 };
