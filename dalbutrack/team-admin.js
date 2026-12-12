@@ -11,12 +11,12 @@ function attach(){
  const form=el('form');const select=el('select');select.required=true;
  const email=el('input');email.type='email';email.maxLength=254;email.required=true;email.autocomplete='off';
  const choices=el('fieldset');choices.append(el('legend','Ensayos autorizados'));
- const submit=el('button','Generar enlace de activación');submit.type='submit';
+ const submit=el('button','Generar código de activación');submit.type='submit';
  const status=el('p');status.setAttribute('role','status');
- const result=el('input');result.type='url';result.readOnly=true;result.setAttribute('aria-label','Enlace privado de activación');
- const copy=el('button','Copiar enlace');copy.type='button';
+ const result=el('input');result.type='text';result.readOnly=true;result.setAttribute('aria-label','Código privado de activación');
+ const copy=el('button','Copiar código');copy.type='button';
  const share=el('section');share.hidden=true;
- share.append(el('p','Compartí el enlace solo con esa persona. No se envía ningún correo automáticamente.'),result,copy);
+ share.append(el('p','Pasale el código solo a esa persona. En la página de DalbuTrack, tiene que elegir «Tengo un código de activación». No se envía ningún correo automáticamente.'),result,copy);
  form.append(field('Perfil pendiente',select),field('Correo de la persona',email),choices,submit);
  const head=el('div');head.className='dal-team-head';head.append(title,close);dialog.append(head,form,status,share);
  strip.append(button);document.body.append(dialog);
@@ -25,7 +25,7 @@ function attach(){
  dialog.addEventListener('close',()=>{if(!ui.submit.disabled){ui.form.reset();ui.result.value='';ui.share.hidden=true;ui.status.textContent='';}if(!button.hidden)button.focus();});
  button.onclick=()=>{if(!ctx)return;render();dialog.showModal();select.focus();};
  select.onchange=()=>{email.value='';share.hidden=true;result.value='';ui.status.textContent='';renderChoices();};
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(result.value);status.textContent='Enlace copiado.';}catch{result.select();status.textContent='Seleccioné el enlace para que lo copies.';}};
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(result.value);status.textContent='Código copiado.';}catch{result.select();status.textContent='Seleccioné el código para que lo copies.';}};
  form.onsubmit=send;
  return true;
 }
@@ -53,13 +53,13 @@ async function send(e){
   if(token!==epoch)return;
   const link=typeof data?.link==='string'?data.link:'';
   if(error||!link.startsWith(location.origin+'/proteccion-vegetal/dalbutrack/activar.html#')){
-   let message='No se pudo generar el enlace. No se envió ningún correo.';
+   let message='No se pudo generar el código. No se envió ningún correo.';
    try{const err=await error?.context?.json();if(typeof err?.error==='string')message=err.error;}catch{}
    if(token===epoch)u.status.textContent=message;
    return;
   }
   active.rows=active.rows.filter(r=>r.profile_key!==profile);u.email.value='';render();
-  u.result.value=link;u.share.hidden=false;u.status.textContent='Enlace creado. La persona puede elegir su contraseña.';
+  u.result.value=code;u.share.hidden=false;u.status.textContent='Código creado. La persona puede activar su cuenta en la misma página.';
  }catch{if(token===epoch)u.status.textContent='No se pudo conectar con el servicio de activación.';}
  finally{if(token===epoch)u.submit.disabled=false;}
 }
