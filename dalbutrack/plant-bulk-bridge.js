@@ -22,7 +22,7 @@ function targets(scope,materials){
  }
  return out;
 }
-window.dalbuPlantBulk=Object.freeze({attach(frame,{db,preview,refreshStages,putDemo}){
+window.dalbuPlantBulk=Object.freeze({attach(frame,{db,preview,refreshStages,putDemo,refreshField}){
  const mode=preview?'demo':db?'online':'readonly', materials=new Map();
  let closed=false,allowedAssign=false,plan=null,working=false;
  const send=(type,fields={})=>{if(!closed&&frame.contentWindow)frame.contentWindow.postMessage({app:'dalbu-bulk',type,...fields},location.origin);};
@@ -61,7 +61,7 @@ window.dalbuPlantBulk=Object.freeze({attach(frame,{db,preview,refreshStages,putD
     }
     const key=gKey(d.block,d.row,d.group);
     if(d.material)materials.set(key,d.material);else materials.delete(key);
-    plan=null;send('material-saved',{id});
+    plan=null;send('material-saved',{id});refreshField?.([...materials].map(([k,material])=>{const [block,row_no,group_no]=k.split('/').map(Number);return {block,row_no,group_no,material};}));
    }catch{fault(id,'No se pudo guardar la asignación.');}
    finally{working=false;}
    return;

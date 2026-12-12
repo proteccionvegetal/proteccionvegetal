@@ -67,9 +67,10 @@ window.dalbuPlantBridge=Object.freeze({attach(frame,{db,preview}){
   }catch{post('save-error',{req:d.req});}
   finally{busy=false;}
  }
- const stopBulk=window.dalbuPlantBulk?.attach(frame,{db,preview,refreshStages:latest,putDemo(rows){const stamp=new Date().toISOString();records=[...rows.map(x=>({...x,height_cm:null,photo_data:null,created_at:stamp})),...records].slice(0,6000);}});
+ const stopField=window.dalbuFieldBridge?.attach(frame,{db,preview});
+ const stopBulk=window.dalbuPlantBulk?.attach(frame,{db,preview,refreshStages:latest,refreshField:stopField?.materials,putDemo(rows){const stamp=new Date().toISOString();records=[...rows.map(x=>({...x,height_cm:null,photo_data:null,created_at:stamp})),...records].slice(0,6000);}});
  const onFocus=()=>void latest();
  window.addEventListener('message',receive);window.addEventListener('focus',onFocus);
- return ()=>{closed=true;stopBulk?.();records=[];if(timer)clearInterval(timer);window.removeEventListener('message',receive);window.removeEventListener('focus',onFocus);};
+ return ()=>{closed=true;stopBulk?.();stopField?.dispose();records=[];if(timer)clearInterval(timer);window.removeEventListener('message',receive);window.removeEventListener('focus',onFocus);};
 }});
 })();
