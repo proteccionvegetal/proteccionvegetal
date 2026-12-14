@@ -63,8 +63,10 @@ globalThis.DalbuMaterials=Object.freeze({
       }
       const arch=modelArc(bp,near);
       if(cover){fill(arch,'#beddd225');
-        const door=[bp(-.37,0,near),bp(-.37,1.50,near),bp(.37,1.50,near),bp(.37,0,near)];
-        fill(door,'#a8cbb049');line(door,'#537964a0',Math.max(.65,scale*.020));
+        if(near===L){
+          const door=[bp(-.37,0,near),bp(-.37,1.50,near),bp(.37,1.50,near),bp(.37,0,near)];
+          fill(door,'#a8cbb049');line(door,'#537964a0',Math.max(.65,scale*.020));
+        }
       }
       line(arch,'#2a514a',Math.max(1.15,scale*.047));
       line(arch.map(p=>shift(p,-.18,-.43)),'#d9eee3',Math.max(.65,scale*.017));
@@ -146,7 +148,7 @@ globalThis.DalbuMaterials=Object.freeze({
     const near=ends[1],end=modelArc(bp,near);
     if(cover)fill(end,'#a3b49f');
     line(end,'#607966',Math.max(.64,scale*.042));
-    if(cover){
+    if(cover&&near===L){
       const door=[bp(-.38,0,near),bp(-.38,1.54,near),bp(.38,1.54,near),bp(.38,0,near)];
       fill(door,'#859986');line(door,'#d0dac8',Math.max(.4,scale*.024));
     }

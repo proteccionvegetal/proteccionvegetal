@@ -6,13 +6,13 @@
 <meta name="description" content="Croquis 3D orientativo del diseño de ensayo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Croquis 3D · DalbuTrack</title>
-<link rel="stylesheet" href="croquis-3d.css?v=8">
-<script defer src="croquis-3d-materiales.js?v=4"></script>
-<script defer src="croquis-3d.js?v=13"></script>
+<link rel="stylesheet" href="croquis-3d.css?v=9">
+<script defer src="croquis-3d-materiales.js?v=5"></script>
+<script defer src="croquis-3d.js?v=14"></script>
 <link rel="stylesheet" href="plant-observation.css?v=1">
-<script defer src="plant-observation.js?v=4"></script>
+<script defer src="plant-observation.js?v=5"></script>
 <link rel="stylesheet" href="plant-bulk.css?v=1">
-<script defer src="plant-bulk.js?v=2"></script>
+<script defer src="plant-bulk.js?v=3"></script>
 <link rel="stylesheet" href="field-monitor.css?v=1">
 <script defer src="field-stats.js?v=1"></script>
 <script defer src="field-monitor.js?v=1"></script>
@@ -53,18 +53,24 @@
 <div class="stage-top"><h2 id="stage-title">Predio completo</h2><div class="stage-actions">
 <button type="button" class="stage-theme" data-dal-theme-toggle aria-pressed="false"><span>Modo oscuro</span></button>
 <button type="button" id="view-overall" aria-pressed="true">Predio completo</button>
-<label class="camera-choice" for="site-camera"><span>Ángulo</span><select id="site-camera" aria-label="Ángulo de cámara"><option value="perspective">Perspectiva</option><option value="front">Frente</option><option value="rear">Posterior</option><option value="left">Lateral izquierdo</option><option value="right">Lateral derecho</option><option value="top">Desde arriba</option><option value="custom" disabled>Giro libre</option></select></label>
+<button type="button" id="view-four" aria-pressed="false">Solo 4 invernaderos</button>
+<label class="camera-choice" for="site-camera"><span>Ángulo</span><select id="site-camera" aria-label="Ángulo de cámara"><option value="perspective">Perspectiva</option><option value="iso">Oblicua sin perspectiva</option><option value="front">Frente</option><option value="rear">Posterior</option><option value="left">Lateral izquierdo</option><option value="right">Lateral derecho</option><option value="top">Desde arriba</option><option value="custom" disabled>Giro libre</option></select></label>
 <button type="button" id="view-top" aria-pressed="false">Superior</button>
 <button type="button" id="view-cover" hidden aria-pressed="true" title="Mostrar u ocultar la cubierta translúcida">Cubierta</button>
 <button type="button" id="view-gallery">Ver estadios</button>
 <button type="button" id="reset">Restablecer</button>
 </div></div>
 <div class="stage"><canvas id="scene" tabindex="0" aria-label="Croquis interactivo" aria-describedby="scene-help"><p>Tu navegador no puede dibujar el croquis. Podés recorrer sus posiciones usando los selectores.</p></canvas></div>
-<div class="site-legend" id="site-legend"><span class="site-blocks"><i></i><span>Bloques provisorios:</span> <button type="button" data-site-block="1">B1</button> <button type="button" data-site-block="2">B2</button> <button type="button" data-site-block="3">B3</button> <button type="button" data-site-block="4">B4</button></span><span><i></i>Resto del predio · referencia</span><span><i></i>Camino</span></div>
+<div class="site-legend" id="site-legend"><span class="site-blocks"><i></i><span>Bloques provisorios:</span> <button type="button" data-site-block="1">B1</button> <button type="button" data-site-block="2">B2</button> <button type="button" data-site-block="3">B3</button> <button type="button" data-site-block="4">B4</button></span><span id="site-context-key"><i></i>Resto del predio · referencia</span><span id="site-path-key"><i></i>Camino</span></div>
 <div class="plant-dock" id="plant-dock" aria-label="Información de planta"><p id="plant-dock-hint">Pasá el mouse o tocá una planta para ver sus datos acá.</p></div>
-<div class="stage-bottom"><p id="scene-help">Arrastrá para girar; rueda o pellizco para acercar. Con el teclado: flechas, +, − y 0. Seleccioná una planta y elegí Abrir ficha.</p>
+<div class="stage-bottom"><div class="navigation-help"><div class="nav-modes" aria-label="Acciones de navegación"><button type="button" id="nav-pan" aria-pressed="false">Mover</button><button type="button" id="nav-rotate" aria-pressed="true">Girar</button></div><p id="scene-help">Acercá con la rueda o dos dedos. Arrastrá para mover cuando estás cerca, o elegí Girar. Con Mayús + arrastre siempre movés el plano.</p></div>
 <div class="zoom" aria-label="Zoom del modelo"><button type="button" id="zoom-out" aria-label="Alejar">−</button><output id="zoom-level">100 %</output><button type="button" id="zoom-in" aria-label="Acercar">+</button></div>
 </div>
+<section id="record-panel" class="record-panel" aria-labelledby="record-panel-heading">
+<h3 id="record-panel-heading">Registrar fenología</h3>
+<div id="record-entry"><p>Este enlace muestra el croquis. Los registros se cargan en tu sesión de DalbuTrack.</p><a href="./">Entrar a DalbuTrack para cargar registros</a></div>
+<div id="record-actions" hidden><p id="record-selection" aria-live="polite"></p><div class="record-actions-buttons" id="record-buttons"><button type="button" id="record-individual">Cargar estado / altura / foto</button></div></div>
+</section>
 </section>
 <aside class="inspector" aria-label="Posición y referencias">
 <section class="side-card">

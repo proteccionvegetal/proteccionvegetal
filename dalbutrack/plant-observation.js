@@ -91,7 +91,7 @@ form.onsubmit=async e=>{
 window.addEventListener('message',e=>{
  if(!embedded||e.origin!==location.origin||e.source!==parent||e.data?.app!=='dalbu-plant')return;
  const d=e.data;
- if(d.type==='mode'&&['demo','online','readonly'].includes(d.mode)){mode=d.mode;describe();if(dialog.open){if(mode==='readonly')status.textContent='';else loadHistory();}}
+ if(d.type==='mode'&&['demo','online','readonly'].includes(d.mode)){mode=d.mode;window.dispatchEvent(new CustomEvent('dalbu:plant-mode',{detail:mode}));describe();if(dialog.open){if(mode==='readonly')status.textContent='';else loadHistory();}}
  if(d.type==='stages'&&Array.isArray(d.rows)){window.dispatchEvent(new CustomEvent('dalbu:plant-stages',{detail:d.rows}));}
  if(!dialog.open)return;
  if(d.req===historyId&&d.type==='history'){if(status.textContent==='Cargando registros…')status.textContent='';showHistory(d.rows);}

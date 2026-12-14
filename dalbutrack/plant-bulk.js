@@ -11,9 +11,9 @@ const blockOptions=range(4,'Bloque '),rowOptions=range(7,'Hilera '),groupOptions
 const matOpts=[['H1','Híbrido 1'],['H2','Híbrido 2'],['H3','Híbrido 3'],['H4','Híbrido 4'],['H5','Híbrido 5'],['T','Testigo']];
 const stages=[['','Sin cambio de estado'],['SEMILLA','Semilla (sin sembrar)'],['VE','VE'],...[...Array.from({length:22},(_,i)=>'V'+(i+1)),'VT','R1','R2','R3','R4','R5','R6'].map(x=>[x,x])];
 const strip=el('section');strip.className='bulk-actions';strip.hidden=true;strip.setAttribute('aria-label','Registros grupales');
-const launch=asButton('Carga grupal'),assign=asButton('Asignar híbridos');
+const launch=asButton('Carga grupal (estadio y notas)'),assign=asButton('Asignar híbridos');
 assign.hidden=true;strip.append(launch,assign);
-const scene=document.querySelector('.layout');if(!scene)return;scene.before(strip);
+const target=document.getElementById('record-buttons');if(!target)return;target.append(strip);
 let mode='readonly',serial=0,busy=false,current=null,prepared=null,waiting='',pendingTimer=0;
 const send=(type,fields={})=>{const id=++serial;parent.postMessage({app:'dalbu-bulk',type,id,...fields},location.origin);return id;};
 const dialog=el('dialog');dialog.id='plant-bulk';dialog.setAttribute('aria-labelledby','bulk-title');
