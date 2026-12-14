@@ -113,6 +113,7 @@ globalThis.DalbuMaterials=Object.freeze({
     };
     path(left+.12,right-.1,5.0,6.6);path(-11.25,-9.95,rear+.28,5.0);
     path(left+.28,right-.55,rear+.28,rear+1.15);
+    path(-10.7,-8.4,6.55,front-.2);path(-28,14,20,22.1);
     for(let r=0;r<3;r++)for(let c=0;c<2;c++){
       const x=-24.25+c*6.42,z=-21.5+r*8.75,w=5.73,l=6.75;
       fill(plane(bp,x-.12,x+w+.12,z-.10,z+l+.10,surface),'#314c30');

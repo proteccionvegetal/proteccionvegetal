@@ -23,7 +23,7 @@ function verify(d){
  if(kind==='finding'&&categories.includes(d.category)&&(label||notes||photo_data))return {...row,category:d.category,label:label||null};
  return null;
 }
-window.dalbuFieldBridge=Object.freeze({attach(frame,{db,preview}){
+window.dalbuFieldBridge=Object.freeze({attach(frame,{db,preview,onStage}){
  const mode=preview?'demo':db?'online':'readonly';
  let demoMaterials=[],records=[],alive=true,busy=false,rev=0,timer,channel,refreshTimer;
  const send=(type,values={})=>{if(alive)frame.contentWindow?.postMessage({app:'dalbu-field',type,...values},location.origin);};
@@ -85,6 +85,7 @@ window.dalbuFieldBridge=Object.freeze({attach(frame,{db,preview}){
    try{
     if(mode==='demo')records.unshift({...row,id:crypto.randomUUID(),created_at:new Date().toISOString()});
     else await check(db.from(table).insert(row));
+    if(row.kind==='assessment')onStage?.(row);
     send('saved',{req:d.req});void snapshot();
    }catch{send('save-error',{req:d.req});}
    finally{busy=false;}

@@ -16,8 +16,8 @@ let nextReq=0,historyReq=0,saveReq=0,timer,savedNext=false;
 const posText=p=>'B'+p.block+' · H'+p.row_no+' · P'+p.plant;
 const matOf=p=>materials.get([p.block,p.row_no,Math.ceil(p.plant/4)].join('/'))||'unassigned';
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Argentina/Buenos_Aires'}).format(new Date());
-const open=make('button','Monitoreo y evaluación final');open.type='button';open.className='field-button';
-$('.ve-note').after(open);
+const open=make('button','Monitoreo');open.type='button';open.className='field-button';
+$('#record-buttons').append(open);
 const dialog=make('dialog');dialog.className='field-panel';dialog.setAttribute('aria-labelledby','field-title');
 dialog.innerHTML=`<header><h2 id="field-title">Monitoreo de Infectivas</h2><button id="field-close" type="button">Cerrar</button></header>
 <div class="field-tabs"><button type="button" data-mode="assessment" aria-pressed="true">Evaluación final</button><button type="button" data-mode="finding" aria-pressed="false">Hallazgos</button></div>

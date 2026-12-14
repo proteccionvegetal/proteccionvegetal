@@ -22,7 +22,7 @@ function targets(scope,materials){
  }
  return out;
 }
-window.dalbuPlantBulk=Object.freeze({attach(frame,{db,preview,refreshStages,putDemo,refreshField}){
+window.dalbuPlantBulk=Object.freeze({attach(frame,{db,preview,refreshStages,confirmRows,refreshField}){
  const mode=preview?'demo':db?'online':'readonly', materials=new Map();
  let closed=false,allowedAssign=false,plan=null,working=false;
  const send=(type,fields={})=>{if(!closed&&frame.contentWindow)frame.contentWindow.postMessage({app:'dalbu-bulk',type,...fields},location.origin);};
@@ -90,11 +90,10 @@ window.dalbuPlantBulk=Object.freeze({attach(frame,{db,preview,refreshStages,putD
       plan=null;fault(id,'Cambió la asignación de híbridos. Volvé a preparar la carga.');return;
      }
     }
-    if(mode==='demo')putDemo(selected.rows);
-    else{
+    if(mode==='online'){
      const {error}=await db.from('dalbu_plant_observations').upsert(selected.rows,{onConflict:'batch_key,block,row_no,plant',ignoreDuplicates:true});if(error){if(error.code==='23514'){fault(id,'La base no admite todavía este estadio; no se guardó la carga.');return;}throw Error();}
     }
-    plan=null;send('saved',{id,count:selected.rows.length});void refreshStages();
+    confirmRows(selected.rows);plan=null;send('saved',{id,count:selected.rows.length});void refreshStages();
    }catch{fault(id,'No se confirmó el guardado. Reintentá con esta misma selección para evitar duplicados.');}
    finally{working=false;}
   }

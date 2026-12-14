@@ -18,7 +18,7 @@ function sceneBlocks(selected){
   const step=WIDTH+.78;
   return Array.from({length:BLOCKS},(_,i)=>({block:i+1,x:(i-1.5)*step,z:0}));
 }
-const SITE={left:-25.8,right:10.5,rear:-24.0,front:7.7};
+const SITE={left:-36,right:15,rear:-24,front:51};
 const OTHER_TUNNELS=Object.freeze(sceneBlocks(0).flatMap((t)=>[-9.25,-18.5].map(z=>Object.freeze({x:t.x,z}))));
 const CAMERAS=Object.freeze({
  perspective:{yaw:INITIAL_YAW,pitch:INITIAL_PITCH,perspective:true},
@@ -106,6 +106,12 @@ const parseStageRows=rows=>{
  }
  return map;
 };
+const BUILDINGS=Object.freeze([
+ {x:-24,z:14,w:5.8,d:3.3,h:2.5,roof:'#a4755d'},
+ {x:1,z:26,w:12.4,d:8.4,h:3.5,roof:'#e3ccb1'},
+ {x:3,z:41,w:7.6,d:17,h:3.2,roof:'#999d99'},
+ {x:-22,z:36,w:11,d:16,h:3,roof:'#acaaa3'}
+]);
 const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,OTHER_TUNNELS,SITE,CAMERAS,rawProject,cameraPoint,zoomPan,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,SHOULDER_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
 if(typeof module!=='undefined'&&module.exports)module.exports=geometry;
 if(typeof document==='undefined')return;
@@ -114,6 +120,9 @@ const $=id=>document.getElementById(id);
 const canvas=$('scene');
 const ctx=canvas.getContext('2d');
 const materials=ctx&&globalThis.DalbuMaterials?.create(ctx,()=>requestDraw(),WIDTH,LENGTH,ROOF_HEIGHT,SHOULDER_HEIGHT);
+for(const b of document.querySelectorAll('[data-close-workspace]'))b.addEventListener('click',()=>b.closest('dialog').close());
+$('view-locate').addEventListener('click',()=>$('locate-dialog').showModal());
+$('locate-dialog').querySelector('#plant').addEventListener('change',e=>{if(+e.target.value)$('locate-dialog').close();});
 const block=$('block'), row=$('row'), group=$('group'), plant=$('plant');
 const positionKey=$('position-key'),positionInfo=$('position-info');
 const guide=$('maize-guide');
@@ -152,7 +161,8 @@ addEventListener('dalbu:plant-mode',event=>setRecordAccess(event.detail));
 recordOpen.addEventListener('click',()=>{
  if(!state.plant){
   recordHint.textContent='Elegí bloque, hilera y planta para abrir su ficha.';
-  const field=!state.block?block:!state.row?row:plant;field.focus();field.scrollIntoView({block:'nearest'});
+  $('locate-dialog').showModal();
+  const field=!state.block?block:!state.row?row:plant;field.focus();
   return;
  }
  confirmPlant(state.block,state.row,state.plant);
@@ -291,31 +301,11 @@ for(const [id,mode] of [['nav-pan','pan'],['nav-rotate','rotate']])$(id).addEven
 });
 const coverButton=$('view-cover');
 addEventListener('dalbu:theme',requestDraw);
+addEventListener('dalbu:solar',()=>{if(!ctx)return;requestDraw();});
 if(coverButton){
   coverButton.hidden=!materials;
   coverButton.addEventListener('click',()=>{cover=!cover;coverButton.setAttribute('aria-pressed',String(cover));requestDraw();});
 }
-function refreshCamera(){
-  $('view-top').setAttribute('aria-pressed',String(state.pitch>=Math.PI/2-.0001));requestDraw();
-}
-function orient(which){
- const c=CAMERAS[which];
- state.angle=which;
- if(which==='top'){
-  state.pitch=Math.PI/2;
-  state.yaw=state.block?overheadYaw(canvas.clientWidth,canvas.clientHeight):(canvas.clientWidth>canvas.clientHeight?0:Math.PI/2);
- }else if(c){state.yaw=c.yaw;state.pitch=c.pitch;}
- $('site-camera').value=state.angle;
- refreshCamera();
-}
-function markFreeAngle(){if(state.angle!=='custom'){state.angle='custom';$('site-camera').value='custom';}}
-function resetCamera(){state.zoom=1;orient('perspective');sync();}
-$('site-camera').addEventListener('change',e=>{const angle=e.target.value;if(angle!=='custom')orient(angle);});
-$('site-legend').addEventListener('click',e=>{
- const button=e.target.closest('button[data-site-block]');if(!button)return;
- select(Number(button.dataset.siteBlock));resetCamera();
-});
-
 $('zoom-in').addEventListener('click',()=>zoom(1.2));
 $('zoom-out').addEventListener('click',()=>zoom(1/1.2));
 $('view-overall').addEventListener('click',()=>{state.scope='site';select(0);resetCamera();});
@@ -528,7 +518,7 @@ if(gallerySelect){
   const btn=e.target.closest('button[data-stage]');if(btn){gallerySelect.value=btn.dataset.stage;drawGallery();}
  });
  $('view-gallery').addEventListener('click',()=>{
-   guide.open=true;drawGallery();guide.scrollIntoView({block:'start'});gallerySelect.focus({preventScroll:true});
+   $('guide-dialog').showModal();guide.open=true;loadGuide();drawGallery();gallerySelect.focus({preventScroll:true});
  });
  guide.addEventListener('toggle',()=>{if(guide.open)drawGallery();});
  addEventListener('dalbu:theme',()=>{if(guide.open)drawGallery();});
@@ -554,7 +544,7 @@ function draw(){
   const raw=(x,y,z)=>cameraPoint(x-cx,y,z-cz,state.yaw,state.pitch,dist);
   const v=[];
   for(const b of bs)for(const x of [-WIDTH/2,WIDTH/2])for(const z of [-LENGTH/2,LENGTH/2])for(const y of [-.075,ROOF_HEIGHT])v.push(raw(b.x+x,y,b.z+z));
-  if(fullSite)for(const x of [SITE.left,SITE.right])for(const z of [SITE.rear,SITE.front])for(const y of [-.25,ROOF_HEIGHT])v.push(raw(x,y,z));
+  if(fullSite)for(const x of [SITE.left,SITE.right])for(const z of [SITE.rear,SITE.front])for(const y of [-.25,4.2])v.push(raw(x,y,z));
   const x0=Math.min(...v.map(p=>p.x)),x1=Math.max(...v.map(p=>p.x)),y0=Math.min(...v.map(p=>p.y)),y1=Math.max(...v.map(p=>p.y));
   const space=w<460?25:43;
   const scale=Math.max(.05,Math.min((w-space*2)/Math.max(.1,x1-x0),(h-space*2)/Math.max(.1,y1-y0)))*state.zoom;
@@ -566,12 +556,18 @@ function draw(){
     for(const t of [...OTHER_TUNNELS].sort((a,b)=>raw(a.x,0,a.z).depth-raw(b.x,0,b.z).depth)){
       const bp=(x,y,z)=>project(t.x+x,y,t.z+z);
       materials.contextTunnel(bp,scale,aerial,cover);
+      if(aerial)stroke([bp(-.46,.04,LENGTH/2),bp(.46,.04,LENGTH/2)],'#222d29',Math.max(1.5,scale*.07));
     }
   };
+  const solar=globalThis.DalbuSolar?.current();
   if(fullSite&&materials){
     materials.site(project,SITE,scale,aerial);
+    globalThis.DalbuSolar?.grounds(ctx,project,BUILDINGS,solar);
+    for(const building of [...BUILDINGS].sort((i,j)=>raw(i.x,0,i.z).depth-raw(j.x,0,j.z).depth))globalThis.DalbuSolar?.building(ctx,project,building);
+
     if(!refInFront)drawReferences();
   }
+  if(solar?.shade)for(const b of [...bs,...(fullSite?OTHER_TUNNELS:[])])globalThis.DalbuSolar.shade(ctx,project,{x:b.x,z:b.z,w:WIDTH,d:LENGTH,h:ROOF_HEIGHT},solar,.16);
   for(const b of [...bs].sort((a,b)=>raw(a.x,0,a.z).depth-raw(b.x,0,b.z).depth)){
     const bp=(x,y,z)=>project(b.x+x,y,b.z+z);
     const base=[[-WIDTH/2,-LENGTH/2],[WIDTH/2,-LENGTH/2],[WIDTH/2,LENGTH/2],[-WIDTH/2,LENGTH/2]];
@@ -581,6 +577,7 @@ function draw(){
     else{path(shadow,true);ctx.fillStyle='#d0dcd1';ctx.fill();
     path(mapped,true);ctx.fillStyle='#e1eadb';ctx.fill();ctx.strokeStyle='#799985';ctx.lineWidth=1.3;ctx.stroke();}
     floors.push({poly:mapped,block:b.block});
+    if(aerial)stroke([bp(-.46,.03,LENGTH/2),bp(.46,.03,LENGTH/2)],'#222d29',Math.max(1.5,scale*.07));
     // Ground group shading indicates segmentation only, not genotype or treatment.
     for(let g=1;g<=GROUPS;g++){
       const begin=plantZ((g-1)*PER_GROUP+1)-.10,end=plantZ(g*PER_GROUP)+.10;
@@ -636,11 +633,12 @@ function draw(){
   }
   if(hovered)paint(hovered,true);
   if(fullSite&&materials&&refInFront)drawReferences();
+  if(solar)globalThis.DalbuSolar.overlay(ctx,project,solar,fullSite?12:3.4,fullSite?{x:0,z:7}:{x:0,z:0});
   for(const b of bs){
     const lead=project(b.x,0,b.z-LENGTH/2-.23);
     const far=project(b.x,0,b.z+LENGTH/2+.23);
     const nearest=lead.y>far.y?lead:far;
-    label({x:nearest.x,y:nearest.y+12},'B'+b.block);
+    if(!fullSite||scale>=10||w>=600)label({x:nearest.x,y:nearest.y+12},'B'+b.block);
     if(state.block&&scale>=30&&w>=410){
       for(let r=1;r<=ROWS;r++){
         const head=project(b.x+rowX(r),0,b.z-LENGTH/2+.12);

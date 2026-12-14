@@ -93,6 +93,7 @@ window.addEventListener('message',e=>{
  const d=e.data;
  if(d.type==='mode'&&['demo','online','readonly'].includes(d.mode)){mode=d.mode;window.dispatchEvent(new CustomEvent('dalbu:plant-mode',{detail:mode}));describe();if(dialog.open){if(mode==='readonly')status.textContent='';else loadHistory();}}
  if(d.type==='stages'&&Array.isArray(d.rows)){window.dispatchEvent(new CustomEvent('dalbu:plant-stages',{detail:d.rows}));}
+ if(d.type==='stages-error'||d.type==='stages-ok')document.getElementById('sync-status').hidden=d.type==='stages-ok';
  if(!dialog.open)return;
  if(d.req===historyId&&d.type==='history'){if(status.textContent==='Cargando registros…')status.textContent='';showHistory(d.rows);}
  if(d.req===historyId&&d.type==='history-error'){status.textContent='No se pudieron cargar los registros.';}
