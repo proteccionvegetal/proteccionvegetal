@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const validStages=new Set(['SEMILLA','VE','V2','V4','V6','V8','V10','V12']);
+const validStages=new Set(['SEMILLA','VE',...Array.from({length:22},(_,i)=>'V'+(i+1)),'VT','R1','R2','R3','R4','R5','R6']);
 const validPhoto=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
 const between=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const valid=p=>p&&between(p.block,1,4)&&between(p.row,1,7)&&between(p.plant,1,28);
@@ -62,7 +62,7 @@ window.dalbuPlantBridge=Object.freeze({attach(frame,{db,preview}){
   try{
    const row={block:d.p.block,row_no:d.p.row,plant:d.p.plant,stage,observed_on:observed,height_cm:height,notes:notes||null,photo_data:photo};
    if(mode==='demo')records=[{...row,created_at:new Date().toISOString()},...records].slice(0,6000);
-   else{const {error}=await db.from(table).insert(row);if(error)throw Error();}
+   else{const {error}=await db.from(table).insert(row);if(error){if(error.code==='23514'){post('save-error',{req:d.req,message:'La base no admite todavía este estadio. El registro no se guardó.'});return;}throw Error();}}
    post('saved',{req:d.req});void latest();
   }catch{post('save-error',{req:d.req});}
   finally{busy=false;}

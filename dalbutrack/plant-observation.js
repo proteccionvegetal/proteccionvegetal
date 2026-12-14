@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const es=new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Argentina/Buenos_Aires'});
-const stages=['SEMILLA','VE','V2','V4','V6','V8','V10','V12'];
+const stages=['SEMILLA','VE',...Array.from({length:22},(_,i)=>'V'+(i+1)),'VT','R1','R2','R3','R4','R5','R6'];
 const photoPattern=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
 const embedded=parent!==window&&new URLSearchParams(location.search).get('embed')==='1';
 const element=(tag,s)=>{const x=document.createElement(tag);if(s)x.textContent=s;return x;};

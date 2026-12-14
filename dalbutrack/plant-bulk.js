@@ -9,7 +9,7 @@ const label=(s,x)=>{const l=el('label',s);x.setAttribute('aria-label',s);l.appen
 const range=(n,p)=>Array.from({length:n},(_,i)=>[String(i+1),p+(i+1)]);
 const blockOptions=range(4,'Bloque '),rowOptions=range(7,'Hilera '),groupOptions=range(7,'Grupo ');
 const matOpts=[['H1','Híbrido 1'],['H2','Híbrido 2'],['H3','Híbrido 3'],['H4','Híbrido 4'],['H5','Híbrido 5'],['T','Testigo']];
-const stages=[['','Sin cambio de estado'],['SEMILLA','Semilla (sin sembrar)'],['VE','VE'],...['V2','V4','V6','V8','V10','V12'].map(x=>[x,x])];
+const stages=[['','Sin cambio de estado'],['SEMILLA','Semilla (sin sembrar)'],['VE','VE'],...[...Array.from({length:22},(_,i)=>'V'+(i+1)),'VT','R1','R2','R3','R4','R5','R6'].map(x=>[x,x])];
 const strip=el('section');strip.className='bulk-actions';strip.hidden=true;strip.setAttribute('aria-label','Registros grupales');
 const launch=asButton('Carga grupal'),assign=asButton('Asignar híbridos');
 assign.hidden=true;strip.append(launch,assign);

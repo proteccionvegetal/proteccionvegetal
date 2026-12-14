@@ -6,21 +6,21 @@
 <meta name="description" content="Croquis 3D orientativo del diseño de ensayo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Croquis 3D · DalbuTrack</title>
-<link rel="stylesheet" href="croquis-3d.css?v=5">
-<script defer src="croquis-3d-materiales.js?v=1"></script>
-<script defer src="croquis-3d.js?v=10"></script>
+<link rel="stylesheet" href="croquis-3d.css?v=6">
+<script defer src="croquis-3d-materiales.js?v=2"></script>
+<script defer src="croquis-3d.js?v=11"></script>
 <link rel="stylesheet" href="plant-observation.css?v=1">
-<script defer src="plant-observation.js?v=3"></script>
+<script defer src="plant-observation.js?v=4"></script>
 <link rel="stylesheet" href="plant-bulk.css?v=1">
-<script defer src="plant-bulk.js?v=1"></script>
+<script defer src="plant-bulk.js?v=2"></script>
 <link rel="stylesheet" href="field-monitor.css?v=1">
 <script defer src="field-stats.js?v=1"></script>
 <script defer src="field-monitor.js?v=1"></script>
-</head>
+<link rel="stylesheet" href="./tema.css?v=1"><script src="./tema.js?v=1"></script></head>
 <body>
 <header class="top"><div class="container top-inner">
 <a class="brand" href="./" aria-label="Volver a DalbuTrack"><span class="mark" aria-hidden="true">D</span> DalbuTrack</a>
-<a class="back" href="../ensayos.html">‹ Ensayos</a>
+<div class="top-tools"><button type="button" data-dal-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.9A9 9 0 0 1 9.1 3.1 9 9 0 1 0 20.9 14.9Z"></path></svg><span>Modo oscuro</span></button><a class="back" href="../ensayos.html">‹ Ensayos</a></div>
 </div></header>
 <main class="container">
 <section class="intro" aria-labelledby="title">
@@ -28,9 +28,10 @@
 <span class="note-badge">Croquis orientativo · sin asignaciones reales</span>
 </section>
 <details class="maize-guide" id="maize-guide">
-<summary><strong>Guía visual del maíz</strong><span>Vista superior y estadios V2–V12</span></summary>
+<summary><strong>Guía visual del maíz</strong><span>Vista superior · de emergencia a madurez (R6)</span></summary>
 <div class="maize-reference">
-<p><strong>Cómo leer los estadios.</strong> V2, V4, V6, V8, V10 y V12 indican 2, 4, 6, 8, 10 y 12 hojas con collar visible. El collar es la unión de la lámina con la vaina, junto al tallo. Si el collar no se ve, esa hoja no cuenta. <a href="https://crops.extension.iastate.edu/encyclopedia/corn-growth-stages" target="_blank" rel="noopener noreferrer">Referencia: Iowa State University</a>.</p>
+<p><strong>Cómo leer los estadios.</strong> V2, V4, V6, V8, V10 y V12 indican 2, 4, 6, 8, 10 y 12 hojas con collar visible. El collar es la unión de la lámina con la vaina, junto al tallo. Si el collar no se ve, esa hoja no cuenta. <a href="https://crops.extension.iastate.edu/encyclopedia/corn-growth-stages" target="_blank" rel="noopener noreferrer">Referencia: Iowa State University</a> · <a href="https://crops.extension.iastate.edu/files/inline-files/corn-field-guide.pdf#page=5" target="_blank" rel="noopener noreferrer">Ilustraciones de VT, R1 y R6</a>.</p>
+<p>Desde VT se dibuja la panoja. En R1 aparecen las sedas y luego avanza el desarrollo de la espiga. R2 (ampolla), R3 (lechoso), R4 (pastoso), R5 (dentado) y R6 (madurez fisiológica) se confirman mirando el grano; el color exterior de la planta no alcanza. <a href="https://extension.umn.edu/agriculture/crop-production/corn/growth-and-development" target="_blank" rel="noopener noreferrer">Fotos y guía de la Universidad de Minnesota</a>.</p>
 <div class="maize-reference-grid">
 <figure class="maize-reference-top"><img id="maize-reference-overhead" data-src="./referencias/maiz-vista-superior.png" width="1254" height="1254" loading="lazy" decoding="async" alt="Ilustración vista desde arriba de una planta de maíz, con hojas largas y un cogollo central.">
 <figcaption><strong>Vista superior</strong><span>Forma orientativa; no representa un estadio específico.</span><a href="./referencias/maiz-vista-superior.png" target="_blank" rel="noopener">Abrir ilustración</a></figcaption></figure>
@@ -42,12 +43,14 @@
 <p class="ve-note">Sin sembrar: las posiciones sin registros se dibujan como semillas. VE recién aparece al registrar la emergencia.</p><div class="layout">
 <section class="stage-card" aria-label="Modelo 3D">
 <div class="stage-top"><h2 id="stage-title">Vista general</h2><div class="stage-actions">
+<button type="button" class="stage-theme" data-dal-theme-toggle aria-pressed="false"><span>Modo oscuro</span></button>
 <button type="button" id="view-overall" aria-pressed="true">Conjunto</button>
 <button type="button" id="view-top" aria-pressed="false">Superior</button>
 <button type="button" id="view-cover" hidden aria-pressed="true" title="Mostrar u ocultar la cubierta translúcida">Cubierta</button>
 <button type="button" id="reset">Restablecer</button>
 </div></div>
 <div class="stage"><canvas id="scene" tabindex="0" aria-label="Croquis interactivo" aria-describedby="scene-help"><p>Tu navegador no puede dibujar el croquis. Podés recorrer sus posiciones usando los selectores.</p></canvas></div>
+<div class="plant-dock" id="plant-dock" aria-label="Información de planta"><p id="plant-dock-hint">Pasá el mouse o tocá una planta para ver sus datos acá.</p></div>
 <div class="stage-bottom"><p id="scene-help">Arrastrá para girar; rueda o pellizco para acercar. Con el teclado: flechas, +, − y 0. Seleccioná una planta y elegí Abrir ficha.</p>
 <div class="zoom" aria-label="Zoom del modelo"><button type="button" id="zoom-out" aria-label="Alejar">−</button><output id="zoom-level">100 %</output><button type="button" id="zoom-in" aria-label="Acercar">+</button></div>
 </div>
@@ -68,7 +71,7 @@
 <section class="side-card facts" aria-labelledby="fact-title">
 <p class="eyebrow">REFERENCIAS</p><h2 id="fact-title">Por bloque</h2>
 <dl><div><dt>4,20 × 8 m</dt><dd>Dimensiones del túnel</dd></div><div><dt>7 × 28</dt><dd>Hileras × posiciones</dd></div><div><dt>0,50 / 0,25 m</dt><dd>Entre hileras / entre plantas</dd></div><div><dt>196</dt><dd>Posiciones por bloque</dd></div></dl>
-<p>Bloques y orientación ilustrativos. No representan distancias entre túneles ni ubicaciones reales.</p>
+<p>Altura del techo y separación entre bloques ilustrativas. El dibujo ajusta el tamaño del maíz para que quede debajo de la cubierta, sin cambiar los centímetros registrados.</p>
 </section>
 </aside>
 </div>

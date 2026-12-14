@@ -30,24 +30,42 @@ function pointInPolygon(px,py,poly){
   }
   return inside;
 }
-const STAGE_MODELS=Object.freeze({
- SEMILLA:Object.freeze({seed:true,leaves:0,height:.026,reach:.072,fill:'#f0ce89',stem:'#977448'}),
- VE:Object.freeze({leaves:0,height:.125,reach:.095,fill:'#78a84b',stem:'#3f6738'}),
- V2:Object.freeze({leaves:2,height:.34,reach:.22,fill:'#648e42',stem:'#476736'}),
- V4:Object.freeze({leaves:4,height:.55,reach:.28,fill:'#59853b',stem:'#406a35'}),
- V6:Object.freeze({leaves:6,height:.76,reach:.34,fill:'#4a8039',stem:'#356338'}),
- V8:Object.freeze({leaves:8,height:.97,reach:.40,fill:'#3f773b',stem:'#2f633a'}),
- V10:Object.freeze({leaves:10,height:1.17,reach:.46,fill:'#33723e',stem:'#295d37'}),
- V12:Object.freeze({leaves:12,height:1.35,reach:.52,fill:'#2a673f',stem:'#224f32'})
-});
-const UNRECORDED_MAIZE=STAGE_MODELS.SEMILLA;
-const compactModels=new Map(), desktopModels=new Map();
-function displayModel(stage,compact,heightCm=null){
+// Heights and the roof are illustrative, not surveyed or estimated field values.
+const ROOF_HEIGHT=2.20, ROOF_CLEARANCE=.075;
+const UNRECORDED_MAIZE=Object.freeze({seed:true,leaves:0,height:.026,reach:.072,fill:'#f0ce89',stem:'#977448'});
+const reproductions=[
+ ['VT','Panojamiento',0,'#477b38','#305a2e',0,1],
+ ['R1','Floración femenina · sedas visibles',1,'#4f863c','#355b2b',0,.88],
+ ['R2','Grano ampolla',2,'#4b7c3a','#395c2a',1,.74],
+ ['R3','Grano lechoso',3,'#567f39','#445f28',2,.64],
+ ['R4','Grano pastoso',4,'#64813e','#5d652e',3,.55],
+ ['R5','Grano dentado',5,'#848148','#746632',6,.42],
+ ['R6','Madurez fisiológica',6,'#a08450','#8e713d',10,.33]
+];
+const STAGE_MODELS=Object.freeze(Object.fromEntries([
+ ['SEMILLA',UNRECORDED_MAIZE],
+ ['VE',Object.freeze({leaves:0,height:.115,reach:.095,fill:'#6f9e38',stem:'#3d6c32',name:'Emergencia'})],
+ ...Array.from({length:22},(_,k)=>{const n=k+1;return ['V'+n,Object.freeze({
+   leaves:Math.min(n,17),height:.125+.084*n,reach:.11+Math.min(n,18)*.022,
+   fill:n<6?'#56873c':'#40743b',stem:'#325d30',name:n===1?'Una hoja con collar visible':n+' hojas con collar visible'
+ })];}),
+ ...reproductions.map(([code,name,ear,fill,stem,dry,tassel])=>[code,Object.freeze({name,ear,fill,stem,dry,tassel,leaves:16,height:1.93,reach:.52})])
+]));
+function roofY(x){return ROOF_HEIGHT*Math.sqrt(Math.max(0,1-(x/(WIDTH/2))**2));}
+const modelCache=new Map();
+function displayModel(stage,compact,heightCm=null,x=0){
  const base=stageModel(stage)||UNRECORDED_MAIZE;
- const cache=compact?compactModels:desktopModels;
- if(!cache.has(base))cache.set(base,Object.freeze({...base,height:base.height*(compact?.63:.88),reach:base.reach*(compact?.55:.82)}));
- const model=cache.get(base);
- return model.seed||heightCm===null?model:{...model,height:clamp(heightCm*.009,.045,1.50)*(compact?.68:1)};
+ if(base.seed)return base;
+ const label=String(stage)+':'+compact+':'+x+':'+heightCm;
+ if(modelCache.has(label))return modelCache.get(label);
+ const reach=Math.min(base.reach*(compact ? .64 : .92),(WIDTH/2-Math.abs(x)-.12)/1.45);
+ const peak=roofY(Math.min(WIDTH/2,Math.abs(x)+1.45*reach)) - ROOF_CLEARANCE;
+ const desired=heightCm===null?base.height:heightCm/100;
+ const height=Math.min(Math.max(.025,desired),Math.max(.025,peak));
+ const result={...base,reach,height,scaled:desired>height+.001};
+ if(modelCache.size>1600)modelCache.clear();
+ modelCache.set(label,result);
+ return result;
 }
 const validPosition=(b,r,n)=>Number.isInteger(b)&&b>=1&&b<=BLOCKS&&Number.isInteger(r)&&r>=1&&r<=ROWS&&Number.isInteger(n)&&n>=1&&n<=PLANTS;
 const plantNumber=(b,r,n)=>(b-1)*ROWS*PLANTS+(r-1)*PLANTS+n;
@@ -65,14 +83,14 @@ const parseStageRows=rows=>{
  }
  return map;
 };
-const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,rawProject,pointInPolygon,STAGE_MODELS,displayModel,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
+const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,rawProject,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
 if(typeof module!=='undefined'&&module.exports)module.exports=geometry;
 if(typeof document==='undefined')return;
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('croquis-embedded');
 const $=id=>document.getElementById(id);
 const canvas=$('scene');
 const ctx=canvas.getContext('2d');
-const materials=ctx&&globalThis.DalbuMaterials?.create(ctx,()=>requestDraw(),WIDTH,LENGTH);
+const materials=ctx&&globalThis.DalbuMaterials?.create(ctx,()=>requestDraw(),WIDTH,LENGTH,ROOF_HEIGHT);
 const block=$('block'), row=$('row'), group=$('group'), plant=$('plant');
 const positionKey=$('position-key'),positionInfo=$('position-info');
 const guide=$('maize-guide');
@@ -86,15 +104,16 @@ if(guide)loadGuide();
 const state={block:0,row:0,group:0,plant:0,yaw:INITIAL_YAW,pitch:INITIAL_PITCH,zoom:1,pointers:new Map(),paused:false,moved:false,frame:0};
 let cover=true;
 let spots=[],floors=[],recordedStages=new Map(),hoverPoint=null,tooltipSelection=false;
-const tooltipStyles=document.createElement('link');tooltipStyles.rel='stylesheet';tooltipStyles.href='./croquis-3d-tooltip.css?v=1';document.head.append(tooltipStyles);
-const tooltip=document.createElement('div');tooltip.id='croquis-plant-tip';tooltip.className='croquis-plant-tip';tooltip.hidden=true;tooltip.setAttribute('role','tooltip');
-const tooltipName=document.createElement('strong'),tooltipStage=document.createElement('span');tooltip.append(tooltipName,tooltipStage);canvas.parentElement.append(tooltip);
+const infoDock=$('plant-dock');
+const tooltip=document.createElement('div');tooltip.id='croquis-plant-tip';tooltip.className='croquis-plant-tip';tooltip.hidden=true;
+const tooltipName=document.createElement('strong'),tooltipStage=document.createElement('span');tooltip.append(tooltipName,tooltipStage);infoDock.append(tooltip);
+const dockHint=$('plant-dock-hint');
 const observedPlant=(b,r,n)=>recordedStages.get(plantNumber(b,r,n))||null;
 const humanDate=v=>v.split('-').reverse().join('/');
 const cmFormat=new Intl.NumberFormat('es-AR',{maximumFractionDigits:2});
 function stageLabel(b,r,n){
  const obs=observedPlant(b,r,n);
- const stage=obs?.stage?((obs.stage==='SEMILLA'?'Semilla registrada':obs.stage)+(obs.observedOn?' ('+humanDate(obs.observedOn)+')':'')):
+ const stage=obs?.stage?((obs.stage==='SEMILLA'?'Semilla registrada':obs.stage+' · '+stageModel(obs.stage).name)+(obs.observedOn?' ('+humanDate(obs.observedOn)+')':'')):
    obs?'Semilla esquemática · sin registro de estadio':'Semilla inicial · sin sembrar · sin registro';
  return obs?.heightCm!=null?stage+' · '+cmFormat.format(obs.heightCm)+' cm'+(obs.heightOn?' ('+humanDate(obs.heightOn)+')':''):stage;
 }
@@ -104,9 +123,9 @@ const touchText=document.createElement('div');touchText.className='plant-touch-c
 const touchTitle=document.createElement('strong'), touchStage=document.createElement('span');touchText.append(touchTitle,touchStage);
 const touchOpen=document.createElement('button');touchOpen.textContent='Abrir ficha';touchOpen.type='button';
 const touchDismiss=document.createElement('button');touchDismiss.type='button';touchDismiss.className='plant-touch-dismiss';touchDismiss.textContent='×';touchDismiss.setAttribute('aria-label','Ocultar información');
-touchCard.append(touchText,touchOpen,touchDismiss);document.body.append(touchCard);
+touchCard.append(touchText,touchOpen,touchDismiss);infoDock.append(touchCard);
 let pickedTouch=null;
-function hideTouch(){pickedTouch=null;touchCard.hidden=true;}
+function hideTouch(){pickedTouch=null;touchCard.hidden=true;dockHint.hidden=!tooltip.hidden;}
 function updateTouch(){
  if(!pickedTouch)return;
  const {b,r,n}=pickedTouch;
@@ -117,17 +136,16 @@ function updateTouch(){
 function previewPlant(b,r,n){
  if(!validPosition(b,r,n))return;
  pickedTouch={b,r,n};hoverPoint=null;tooltipSelection=false;hideTooltip();
- updateTouch();touchCard.hidden=false;requestDraw();
+ updateTouch();touchCard.hidden=false;dockHint.hidden=true;requestDraw();
 }
 touchOpen.addEventListener('click',()=>{if(!pickedTouch)return;const {b,r,n}=pickedTouch;confirmPlant(b,r,n);tooltipSelection=false;requestDraw();});
 touchDismiss.addEventListener('click',hideTouch);
-function hideTooltip(){tooltip.hidden=true;canvas.classList.remove('plant-pointer');}
-function showTooltip(p,anchor){
+function hideTooltip(){tooltip.hidden=true;dockHint.hidden=!touchCard.hidden;canvas.classList.remove('plant-pointer');}
+function showTooltip(p){
+  if(!touchCard.hidden){hideTooltip();return;}
   tooltipName.textContent='Planta '+plantNumber(p.block,p.row,p.plant)+' · B'+p.block+' · '+tag('H',p.row)+' · '+tag('P',p.plant);
-  tooltipStage.textContent=stageLabel(p.block,p.row,p.plant);tooltip.hidden=false;
-  const x=clamp(anchor.x-tooltip.offsetWidth/2,8,Math.max(8,canvas.clientWidth-tooltip.offsetWidth-8));
-  const above=anchor.y-tooltip.offsetHeight-12, y=above>=6?above:Math.min(canvas.clientHeight-tooltip.offsetHeight-6,anchor.y+13);
-  tooltip.style.left=x+'px';tooltip.style.top=Math.max(5,y)+'px';
+  tooltipStage.textContent=stageLabel(p.block,p.row,p.plant);
+  tooltip.hidden=false;dockHint.hidden=true;
 }
 function reflectTooltip(){
   if(hoverPoint){const p=spotAt(hoverPoint);if(p){showTooltip(p,hoverPoint);canvas.classList.add('plant-pointer');return;}}
@@ -184,6 +202,7 @@ plant.addEventListener('change',()=>{const p=+plant.value;select(state.block,sta
 const minZoom=.70,maxZoom=3.2;
 function zoom(f){state.zoom=clamp(state.zoom*f,minZoom,maxZoom);$('zoom-level').textContent=Math.round(state.zoom*100)+' %';requestDraw();}
 const coverButton=$('view-cover');
+addEventListener('dalbu:theme',requestDraw);
 if(coverButton){
   coverButton.hidden=!materials;
   coverButton.addEventListener('click',()=>{cover=!cover;coverButton.setAttribute('aria-pressed',String(cover));requestDraw();});
@@ -226,31 +245,55 @@ const plantPhase=p=>(p.plant*1.618+p.row*.49+p.block*.73)%Math.PI;
 function drawMaize(p,project,scale,hover=false){
   const m=p.model;
   const stem=hover?'#96500a':m.stem, blade=hover?'#ffc63e':m.fill, shaded=hover?'#ed9b17':m.stem;
-  const phase=plantPhase(p),h=m.height,lean=m.reach*.08;
-  const at=(angle,lateral,rise,side=0)=>project(p.wx+Math.cos(angle)*lateral-Math.sin(angle)*side+Math.cos(phase)*lean*rise/h,rise,p.wz+Math.sin(angle)*lateral+Math.cos(angle)*side+Math.sin(phase)*lean*rise/h);
+  const phase=plantPhase(p),h=m.height,lean=m.reach*.08,stalkTop=m.tassel ? .88 : 1;
+  const at=(angle,lateral,rise,side=0)=>project(p.wx+Math.cos(angle)*lateral-Math.sin(angle)*side+Math.cos(phase)*lean*rise/h,clamp(rise,0,h),p.wz+Math.sin(angle)*lateral+Math.cos(angle)*side+Math.sin(phase)*lean*rise/h);
   if(m.seed){drawKernel(p,scale,hover,false);return;}
   if(!m.leaves){
     const base=at(phase,0,0),bend=at(phase,m.reach*.27,h*.64),tip=at(phase,m.reach*.56,h),back=at(phase,-m.reach*.31,h*.58);
     ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.quadraticCurveTo(bend.x,bend.y,tip.x,tip.y);ctx.quadraticCurveTo(back.x,back.y,base.x,base.y);ctx.closePath();
     ctx.fillStyle=blade;ctx.fill();ctx.strokeStyle=stem;ctx.lineWidth=hover?1.3:.78;ctx.stroke();return;
   }
-  stroke([p.ground,at(phase,0,h)],stem,clamp(scale*(hover?.048:.034),1.0,3.8));
+  stroke([p.ground,at(phase,0,h*stalkTop)],stem,clamp(scale*(hover?.047:.027),.75,3.8));
+  if(scale>36)stroke([at(phase,-.005,h*.055),at(phase,-.003,h*stalkTop)],hover?'#ffcb50':m.dry>6?'#ceae68':'#8eaa61',clamp(scale*.011,.45,1.45));
   const ribbons=Array.from({length:m.leaves},(_,i)=>{
-    const f=i/Math.max(1,m.leaves-1),angle=phase+(i%2)*Math.PI+Math.floor(i/2)*.16;
-    const rise=h*(.18+.61*f),reach=m.reach*(1.24-.53*f)*(1+Math.sin(i*4.73+p.plant)*.10);
-    const width=reach*(.124-.047*f),peak=h*(.29-.09*f),droop=h*(.055+.115*(1-f));
+    const f=i/Math.max(1,m.leaves-1),angle=phase+(i%2)*Math.PI+Math.floor(i/2)*.065+Math.sin(i+p.plant)*.14;
+    const rise=h*(.12+.65*f),reach=m.reach*(.86+.37*Math.sin(Math.PI*f)-.53*f)*(1+Math.sin(i*4.73+p.plant)*.095);
+    const width=reach*(.175-.075*f),peak=h*(.25-.095*f),droop=h*(.025+.15*(1-f)+(m.dry>i ? .085 : 0));
     const pt=(l,v,w=0)=>at(angle,reach*l,Math.max(.005,rise+v),width*w);
-    return {start:pt(0,0),a:pt(.14,peak*.80,-.52),b:pt(.40,peak*1.17,-.85),crest:pt(.59,peak*.86,-.60),c:pt(.76,peak*.68,-.36),d:pt(.88,-droop*.62,-.19),end:pt(1,-droop),e:pt(.84,-droop*.35,.30),f:pt(.69,peak*.60,.76),g:pt(.53,peak*.69,1.09),h:pt(.29,peak*.77,.91),j:pt(.13,peak*.51,.51),vein:pt(.47,peak*.95),tone:i%3};
+    return {start:pt(0,0),a:pt(.14,peak*.80,-.52),b:pt(.40,peak*1.17,-.85),crest:pt(.59,peak*.86,-.60),c:pt(.76,peak*.68,-.36),d:pt(.88,-droop*.62,-.19),end:pt(1,-droop),e:pt(.84,-droop*.35,.30),f:pt(.69,peak*.60,.76),g:pt(.53,peak*.69,1.09),h:pt(.29,peak*.77,.91),j:pt(.13,peak*.51,.51),vein:pt(.47,peak*.95),tone:i%3,dried:(m.dry??0)>i};
   }).sort((a,b)=>a.crest.depth-b.crest.depth);
   const bez=(a,b,c)=>ctx.bezierCurveTo(a.x,a.y,b.x,b.y,c.x,c.y);
   for(const l of ribbons){
     ctx.beginPath();ctx.moveTo(l.start.x,l.start.y);bez(l.a,l.b,l.crest);bez(l.c,l.d,l.end);bez(l.e,l.f,l.g);bez(l.h,l.j,l.start);ctx.closePath();
     const grad=ctx.createLinearGradient(l.start.x,l.start.y,l.end.x,l.end.y);
-    grad.addColorStop(0,shaded);grad.addColorStop(.40,l.tone===2?shaded:blade);
-    grad.addColorStop(1,hover?'#ffe29a':l.tone===2?'#659249':'#9abc65');
+    grad.addColorStop(0,l.dried&&!hover?'#766034':shaded);
+    grad.addColorStop(.44,l.dried&&!hover?'#b19653':l.tone===2?shaded:blade);
+    grad.addColorStop(1,hover?'#ffe29a':l.dried?'#c9aa6b':l.tone===2?'#659249':'#9abc65');
     ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle=stem;ctx.lineWidth=clamp(scale*.010,.36,.90);ctx.stroke();
     if(scale>69){ctx.beginPath();ctx.moveTo(l.start.x,l.start.y);ctx.quadraticCurveTo(l.vein.x,l.vein.y,l.end.x,l.end.y);ctx.strokeStyle=hover?'#fff1a5':'#e1f2a888';ctx.lineWidth=.65;ctx.stroke();}
   }
+  if(m.ear){
+    const angle=phase+1.45,offset=m.reach*.13;
+    const base=at(angle,offset*.32,h*.49),tip=at(angle,offset*(m.ear===1?1.7:2.12),h*(m.ear===1?.60:.64));
+    stroke([base,tip],hover?'#ffd176':m.ear>=5?'#c4a05d':'#84994d',clamp(scale*(m.ear===1?.027:.046),.85,4.5));
+    if(scale>32)stroke([base,tip],hover?'#fff1a5':m.ear>=5?'#9d8049':'#4e7031',.48);
+    if(m.ear<=4){
+      for(let k=-1;k<=1;k++){
+        const silk=at(angle+.12,offset*(2.2+k*.20),h*(.60+(m.ear===1?.065:.048)+k*.012));
+        stroke([tip,silk],m.ear===1?'#e2c29b':'#a87655',clamp(scale*.007,.45,1.1));
+      }
+    }
+  }
+  if(m.tassel){
+    const tint=hover?'#fff0a2':m.ear>=5?'#dbc393':'#c1ac72';
+    const start=at(phase,0,h*.85);
+    stroke([start,at(phase,.007,h)],tint,clamp(scale*.013,.55,1.85));
+    for(let k=0;k<6;k++){
+      const f=k/5,angle=phase+k*2.4,r=m.reach*(.30-.14*f);
+      stroke([at(angle,0,h*(.86+.07*f)),at(angle,r*.56,h*(.921+.019*f)),at(angle,r,h*(.937+.042*f))],tint,clamp(scale*.012,.48,1.5)*(.72+.28*m.tassel));
+    }
+  }
+
 }
 
 const aerialSprites=new Map();
@@ -287,7 +330,8 @@ function aerialSprite(stage,hover){
     const angle=(i%2)*Math.PI+Math.floor(i/2)*.52+side*.10;
     art.save();art.rotate(angle);
     const color=art.createLinearGradient(0,0,l,0);
-    color.addColorStop(0,tones[0]);color.addColorStop(.23,tones[1]);color.addColorStop(.61,i%3===1?tones[2]:tones[1]);color.addColorStop(1,tones[3]);
+    const dry=!hover&&i<(m.dry??0);
+    color.addColorStop(0,dry?'#795e34':tones[0]);color.addColorStop(.23,dry?'#988252':tones[1]);color.addColorStop(.61,dry?'#c2a871':i%3===1?tones[2]:tones[1]);color.addColorStop(1,dry?'#baa16b':tones[3]);
     art.beginPath();art.moveTo(-1,0);
     art.bezierCurveTo(l*.19,-w*.36,l*.43,-w*.89,l*.66,bend*.32-w*.33);
     const fullTip=stage==='V2'&&i===0;
@@ -303,6 +347,7 @@ function aerialSprite(stage,hover){
   art.beginPath();art.arc(0,0,12.5,0,Math.PI*2);art.fillStyle=tones[0];art.fill();
   art.beginPath();art.arc(0,0,8.9,-.82,Math.PI*1.63);art.strokeStyle=tones[2];art.lineWidth=3.2;art.stroke();
   art.beginPath();art.arc(0,0,4.4,1.15,Math.PI*2.05);art.strokeStyle=tones[3];art.lineWidth=2.6;art.stroke();
+  if(m.tassel){art.strokeStyle=hover?'#ffe6a2':'#ccb884';art.lineWidth=2.8;for(let i=0;i<7;i++){const t=i*2.4;art.beginPath();art.moveTo(0,0);art.quadraticCurveTo(13*Math.cos(t),13*Math.sin(t),24*Math.cos(t+.14),24*Math.sin(t+.14));art.stroke();}}
   aerialSprites.set(key,buffer);return buffer;
 }
 function drawKernel(p,scale,hover,overhead){
@@ -340,7 +385,7 @@ function draw(){
   const a=Math.cos(state.yaw),b=Math.sin(state.yaw),c=Math.sin(state.pitch),d=Math.cos(state.pitch);
   const raw=(x,y,z)=>{const depth=x*b+z*a;return {x:x*a-z*b,y:depth*c-y*d,depth};};
   const v=[];
-  for(const b of bs)for(const x of [-WIDTH/2,WIDTH/2])for(const z of [-LENGTH/2,LENGTH/2])for(const y of [0,1.52])v.push(raw(b.x+x,y,b.z+z));
+  for(const b of bs)for(const x of [-WIDTH/2,WIDTH/2])for(const z of [-LENGTH/2,LENGTH/2])for(const y of [-.075,ROOF_HEIGHT])v.push(raw(b.x+x,y,b.z+z));
   const x0=Math.min(...v.map(p=>p.x)),x1=Math.max(...v.map(p=>p.x)),y0=Math.min(...v.map(p=>p.y)),y1=Math.max(...v.map(p=>p.y));
   const space=w<460?25:43;
   const scale=Math.min((w-space*2)/(x1-x0),(h-space*2)/(y1-y0))*state.zoom;
@@ -386,7 +431,7 @@ function draw(){
     }
   }
   for(const b of bs)for(const p of worldRows){
-    const wx=p.x+b.x,wz=p.z+b.z,obs=observedPlant(b.block,p.row,p.plant),stage=obs?.stage||null,model=displayModel(stage,compact,obs?.heightCm??null);
+    const wx=p.x+b.x,wz=p.z+b.z,obs=observedPlant(b.block,p.row,p.plant),stage=obs?.stage||null,model=displayModel(stage,compact,obs?.heightCm??null,p.x);
     const ground=project(wx,0,wz),tip=project(wx,model.height,wz);
     spots.push({...p,wx,wz,model,stage,screen:tip,ground,block:b.block,hit:Math.max(5,Math.min(12,scale*.12+2))});
   }
@@ -402,7 +447,7 @@ function draw(){
       drawMaize(p,project,scale,isHover||selected);
       if(!p.model.seed){ctx.beginPath();ctx.arc(mark.x,mark.y,isHover?k*.7:Math.max(1,k*.65),0,Math.PI*2);ctx.fillStyle=isHover?'#ca650c':selected?'#8e4b13':p.model.stem;ctx.fill();}
     }
-    if(selected&&!tooltipSelection&&!hoverPoint)label({x:p.screen.x,y:p.screen.y-k-13},tag('P',p.plant),true);
+
   };
   if(materials)for(const p of spots)materials.plantShadow(p,scale,aerial);
   for(const p of spots)if(p!==hovered)paint(p,false);

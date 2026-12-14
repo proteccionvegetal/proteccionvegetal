@@ -1,7 +1,7 @@
 'use strict';
 // Visual skin only. All geometry, hit testing and record handling live in croquis-3d.js.
 globalThis.DalbuMaterials=Object.freeze({
- create(ctx, invalidate, width, length){
+ create(ctx, invalidate, width, length, roofHeight){
   const image=new Image();
   image.onload=invalidate;
   image.src='./referencias/suelo-blender.webp';
@@ -14,8 +14,9 @@ globalThis.DalbuMaterials=Object.freeze({
   const shadow=(p,rx,ry,color)=>{ctx.beginPath();ctx.ellipse(p.x,p.y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();};
   function backdrop(w,h){
     const grd=ctx.createLinearGradient(0,0,0,h);
-    grd.addColorStop(0,'#eff5ed');
-    grd.addColorStop(1,'#dbe7d8');
+    const dark=document.documentElement.dataset.dalTheme==='dark';
+    grd.addColorStop(0,dark?'#26362f':'#eff5ed');
+    grd.addColorStop(1,dark?'#16221e':'#dbe7d8');
     ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
   }
   function ground(bp,quad,scale,aerial){
@@ -42,7 +43,7 @@ globalThis.DalbuMaterials=Object.freeze({
     line(at(0),'#4a3425a3',Math.max(.72,scale*.021));
     if(highlight)line(at(0,.009),'#ffce61',Math.max(1.4,scale*.027));
   }
-  const rise=1.03; // Render silhouette, not a measured height.
+  const rise=roofHeight; // Render silhouette, not a measured height.
   const shellY=t=>Math.sin(t)*rise;
   const shellX=t=>-Math.cos(t)*W;
   const modelArc=(bp,z)=>Array.from({length:33},(_,i)=>{const t=Math.PI*i/32;return bp(shellX(t),shellY(t),z);});

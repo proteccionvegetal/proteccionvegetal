@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const STAGES=new Set(['SEMILLA','VE','V2','V4','V6','V8','V10','V12']);
+const STAGES=new Set(['SEMILLA','VE',...Array.from({length:22},(_,i)=>'V'+(i+1)),'VT','R1','R2','R3','R4','R5','R6']);
 const MATERIALS=new Set(['H1','H2','H3','H4','H5','T']);
 const within=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
 const gKey=(b,r,g)=>[b,r,g].join('/');
@@ -92,7 +92,7 @@ window.dalbuPlantBulk=Object.freeze({attach(frame,{db,preview,refreshStages,putD
     }
     if(mode==='demo')putDemo(selected.rows);
     else{
-     const {error}=await db.from('dalbu_plant_observations').upsert(selected.rows,{onConflict:'batch_key,block,row_no,plant',ignoreDuplicates:true});if(error)throw Error();
+     const {error}=await db.from('dalbu_plant_observations').upsert(selected.rows,{onConflict:'batch_key,block,row_no,plant',ignoreDuplicates:true});if(error){if(error.code==='23514'){fault(id,'La base no admite todavía este estadio; no se guardó la carga.');return;}throw Error();}
     }
     plan=null;send('saved',{id,count:selected.rows.length});void refreshStages();
    }catch{fault(id,'No se confirmó el guardado. Reintentá con esta misma selección para evitar duplicados.');}
