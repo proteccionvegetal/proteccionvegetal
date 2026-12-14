@@ -18,6 +18,13 @@ function sceneBlocks(selected){
   const step=WIDTH+.78;
   return Array.from({length:BLOCKS},(_,i)=>({block:i+1,x:(i-1.5)*step,z:0}));
 }
+const SITE={left:-25.8,right:10.5,rear:-24.0,front:7.7};
+const OTHER_TUNNELS=Object.freeze(sceneBlocks(0).flatMap((t)=>[-9.25,-18.5].map(z=>Object.freeze({x:t.x,z}))));
+const CAMERAS=Object.freeze({
+ perspective:{yaw:INITIAL_YAW,pitch:INITIAL_PITCH},
+ front:{yaw:0,pitch:.24},rear:{yaw:Math.PI,pitch:.24},
+ left:{yaw:-Math.PI/2,pitch:.24},right:{yaw:Math.PI/2,pitch:.24}
+});
 function rawProject(x,y,z,yaw,pitch){
   const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.sin(pitch),d=Math.cos(pitch);
   const depth=x*b+z*a;
@@ -88,7 +95,7 @@ const parseStageRows=rows=>{
  }
  return map;
 };
-const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,rawProject,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,SHOULDER_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
+const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,OTHER_TUNNELS,SITE,CAMERAS,rawProject,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,SHOULDER_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
 if(typeof module!=='undefined'&&module.exports)module.exports=geometry;
 if(typeof document==='undefined')return;
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('croquis-embedded');
@@ -106,7 +113,7 @@ function loadGuide(){
 guide?.addEventListener('toggle',loadGuide);
 if(guide)loadGuide();
 
-const state={block:0,row:0,group:0,plant:0,yaw:INITIAL_YAW,pitch:INITIAL_PITCH,zoom:1,pointers:new Map(),paused:false,moved:false,frame:0};
+const state={block:0,row:0,group:0,plant:0,yaw:INITIAL_YAW,pitch:INITIAL_PITCH,zoom:1,angle:'perspective',pointers:new Map(),paused:false,moved:false,frame:0};
 let cover=true;
 let spots=[],floors=[],recordedStages=new Map(),hoverPoint=null,tooltipSelection=false;
 const infoDock=$('plant-dock');
@@ -183,7 +190,9 @@ function sync(){
   row.disabled=!state.block;group.disabled=!state.row;plant.disabled=!state.row;
   $('view-overall').setAttribute('aria-pressed',String(!state.block));
   $('view-top').setAttribute('aria-pressed',String(state.pitch>=Math.PI/2-.0001));
-  $('stage-title').textContent=state.block?'Bloque B'+state.block:'Vista general';
+  $('stage-title').textContent=state.block?'Bloque B'+state.block:'Predio completo';
+  $('site-camera').value=state.angle;
+  $('site-legend').hidden=Boolean(state.block);
   $('zoom-level').textContent=Math.round(state.zoom*100)+' %';
   if(!state.block){positionKey.textContent='B1–B4';positionInfo.textContent='4 bloques · 784 posiciones';}
   else{
@@ -215,14 +224,32 @@ if(coverButton){
 function refreshCamera(){
   $('view-top').setAttribute('aria-pressed',String(state.pitch>=Math.PI/2-.0001));requestDraw();
 }
-function resetCamera(){state.yaw=INITIAL_YAW;state.pitch=INITIAL_PITCH;state.zoom=1;sync();}
+function orient(which){
+ const c=CAMERAS[which];
+ state.angle=which;
+ if(which==='top'){
+  state.pitch=Math.PI/2;
+  state.yaw=state.block?overheadYaw(canvas.clientWidth,canvas.clientHeight):(canvas.clientWidth>canvas.clientHeight?0:Math.PI/2);
+ }else if(c){state.yaw=c.yaw;state.pitch=c.pitch;}
+ $('site-camera').value=state.angle;
+ refreshCamera();
+}
+function markFreeAngle(){if(state.angle!=='custom'){state.angle='custom';$('site-camera').value='custom';}}
+function resetCamera(){state.zoom=1;orient('perspective');sync();}
+$('site-camera').addEventListener('change',e=>{const angle=e.target.value;if(angle!=='custom')orient(angle);});
+$('site-legend').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-site-block]');if(!button)return;
+ select(Number(button.dataset.siteBlock));resetCamera();
+});
+
 $('zoom-in').addEventListener('click',()=>zoom(1.2));
 $('zoom-out').addEventListener('click',()=>zoom(1/1.2));
 $('view-overall').addEventListener('click',()=>{select(0);resetCamera();});
-$('view-top').addEventListener('click',()=>{if(state.pitch>=Math.PI/2-.0001){state.pitch=INITIAL_PITCH;state.yaw=INITIAL_YAW;}else{state.pitch=Math.PI/2;state.yaw=state.block?overheadYaw(canvas.clientWidth,canvas.clientHeight):(canvas.clientWidth>canvas.clientHeight?0:Math.PI/2);}refreshCamera();});
+$('view-top').addEventListener('click',()=>orient(state.pitch>=Math.PI/2-.0001?'perspective':'top'));
 $('reset').addEventListener('click',resetCamera);
 if(!ctx){
   canvas.setAttribute('aria-label','Croquis no disponible en este navegador');
+  $('site-camera').disabled=true;
   $('scene-help').textContent='El dibujo no está disponible. Usá los selectores para recorrer el croquis.';
   for(const id of ['view-overall','view-top','reset','zoom-out','zoom-in'])if(id!=='view-overall')$(id).disabled=true;
 }
@@ -449,12 +476,24 @@ function draw(){
   const raw=(x,y,z)=>{const depth=x*b+z*a;return {x:x*a-z*b,y:depth*c-y*d,depth};};
   const v=[];
   for(const b of bs)for(const x of [-WIDTH/2,WIDTH/2])for(const z of [-LENGTH/2,LENGTH/2])for(const y of [-.075,ROOF_HEIGHT])v.push(raw(b.x+x,y,b.z+z));
+  if(!state.block)for(const x of [SITE.left,SITE.right])for(const z of [SITE.rear,SITE.front])for(const y of [-.25,ROOF_HEIGHT])v.push(raw(x,y,z));
   const x0=Math.min(...v.map(p=>p.x)),x1=Math.max(...v.map(p=>p.x)),y0=Math.min(...v.map(p=>p.y)),y1=Math.max(...v.map(p=>p.y));
   const space=w<460?25:43;
   const scale=Math.min((w-space*2)/(x1-x0),(h-space*2)/(y1-y0))*state.zoom;
   const project=(x,y,z)=>{const a=raw(x,y,z);return {x:w/2+(a.x-(x0+x1)/2)*scale,y:h/2+(a.y-(y0+y1)/2)*scale,depth:a.depth};};
   spots=[];floors=[];
   ctx.lineJoin='round';ctx.lineCap='round';
+  const refInFront=!aerial&&a<-.33;
+  const drawReferences=()=>{
+    for(const t of [...OTHER_TUNNELS].sort((a,b)=>raw(a.x,0,a.z).depth-raw(b.x,0,b.z).depth)){
+      const bp=(x,y,z)=>project(t.x+x,y,t.z+z);
+      materials.contextTunnel(bp,scale,aerial,cover);
+    }
+  };
+  if(!state.block&&materials){
+    materials.site(project,SITE,scale,aerial);
+    if(!refInFront)drawReferences();
+  }
   for(const b of [...bs].sort((a,b)=>raw(a.x,0,a.z).depth-raw(b.x,0,b.z).depth)){
     const bp=(x,y,z)=>project(b.x+x,y,b.z+z);
     const base=[[-WIDTH/2,-LENGTH/2],[WIDTH/2,-LENGTH/2],[WIDTH/2,LENGTH/2],[-WIDTH/2,LENGTH/2]];
@@ -518,6 +557,7 @@ function draw(){
     for(const b of bs){const bp=(x,y,z)=>project(b.x+x,y,b.z+z);materials.frame(bp,scale,cover,true);}
   }
   if(hovered)paint(hovered,true);
+  if(!state.block&&materials&&refInFront)drawReferences();
   for(const b of bs){
     const lead=project(b.x,0,b.z-LENGTH/2-.23);
     const far=project(b.x,0,b.z+LENGTH/2+.23);
@@ -575,8 +615,9 @@ canvas.addEventListener('pointermove',e=>{
   if(Math.hypot(point.x-p.anchorX,point.y-p.anchorY)>4)state.moved=true;
   if(state.moved){
     canvas.classList.add('dragging');
+    markFreeAngle();
     state.yaw+=dx*.009;
-    state.pitch=clamp(state.pitch+dy*.008,.29,Math.PI/2);refreshCamera();
+    state.pitch=clamp(state.pitch+dy*.008,.16,Math.PI/2);refreshCamera();
   }
 });
 function release(e,cancelled=false){
@@ -599,13 +640,14 @@ canvas.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')state.yaw-=amount;
   else if(e.key==='ArrowRight')state.yaw+=amount;
   else if(e.key==='ArrowUp')state.pitch=clamp(state.pitch+amount,.29,Math.PI/2);
-  else if(e.key==='ArrowDown')state.pitch=clamp(state.pitch-amount,.29,Math.PI/2);
+  else if(e.key==='ArrowDown')state.pitch=clamp(state.pitch-amount,.16,Math.PI/2);
   else if(e.key==='+'||e.key==='=')zoom(1.2);
   else if(e.key==='-'||e.key==='−')zoom(1/1.2);
   else if(e.key==='0')resetCamera();
   else if(e.key==='Escape'){hoverPoint=null;tooltipSelection=false;hideTooltip();return;}
   else if((e.key==='Enter'||e.key===' ')&&state.plant&&!e.repeat){previewPlant(state.block,state.row,state.plant);touchOpen.focus();}
   else return;
+  if(e.key.startsWith('Arrow'))markFreeAngle();
   e.preventDefault();refreshCamera();
 });
 if(typeof ResizeObserver==='function')new ResizeObserver(requestDraw).observe(canvas);

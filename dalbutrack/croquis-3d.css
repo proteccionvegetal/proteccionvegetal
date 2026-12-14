@@ -31,3 +31,12 @@ canvas.plant-pointer:not(.dragging){cursor:pointer}
 #gallery-shortcuts button{min-height:31px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:700 .78rem system-ui;cursor:pointer}
 #gallery-shortcuts button[aria-pressed=true]{border-color:var(--leaf);outline:1px solid var(--leaf)}
 @media(max-width:490px){.gallery-layout{grid-template-columns:1fr}.gallery-layout figure{max-width:230px}.gallery-controls select{max-width:none}}
+
+.camera-choice{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.camera-choice select{font:700 .76rem system-ui,sans-serif;min-height:34px;max-width:150px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px}
+.site-legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:6px 12px;background:var(--card);border-bottom:1px solid var(--line);font-size:.71rem;color:var(--muted)}
+.site-legend span{display:inline-flex;align-items:center;gap:5px}
+.site-legend i{width:10px;height:10px;background:#54856b;border:1px solid #547565;border-radius:2px}
+.site-legend span:nth-child(2) i{background:#a5b4a4}.site-legend span:nth-child(3) i{background:#af986a}
+@media(max-width:480px){.camera-choice select{min-height:38px}.camera-choice span{display:none}}
+.site-blocks button{min-width:28px;min-height:27px;font:700 .7rem system-ui;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;cursor:pointer}

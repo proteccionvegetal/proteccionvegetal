@@ -6,9 +6,9 @@
 <meta name="description" content="Croquis 3D orientativo del diseño de ensayo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Croquis 3D · DalbuTrack</title>
-<link rel="stylesheet" href="croquis-3d.css?v=7">
-<script defer src="croquis-3d-materiales.js?v=3"></script>
-<script defer src="croquis-3d.js?v=12"></script>
+<link rel="stylesheet" href="croquis-3d.css?v=8">
+<script defer src="croquis-3d-materiales.js?v=4"></script>
+<script defer src="croquis-3d.js?v=13"></script>
 <link rel="stylesheet" href="plant-observation.css?v=1">
 <script defer src="plant-observation.js?v=4"></script>
 <link rel="stylesheet" href="plant-bulk.css?v=1">
@@ -24,7 +24,7 @@
 </div></header>
 <main class="container">
 <section class="intro" aria-labelledby="title">
-<div><p class="eyebrow">INFECTIVAS · DISEÑO DEL ENSAYO</p><h1 id="title">Croquis 3D</h1><p>Recorré los cuatro invernaderos del frente y ubicá cada hilera, grupo y planta.</p></div>
+<div><p class="eyebrow">INFECTIVAS · DISEÑO DEL ENSAYO</p><h1 id="title">Croquis 3D</h1><p>Recorré el predio completo o elegí uno de los cuatro invernaderos delanteros para ubicar cada hilera, grupo y planta.</p></div>
 <span class="note-badge">Cuatro del frente · ubicación provisoria</span>
 </section>
 <details class="maize-guide" id="maize-guide">
@@ -50,15 +50,17 @@
 </details>
 <p class="ve-note">Sin sembrar: las posiciones sin registros se dibujan como semillas. VE recién aparece al registrar la emergencia.</p><div class="layout">
 <section class="stage-card" aria-label="Modelo 3D">
-<div class="stage-top"><h2 id="stage-title">Vista general</h2><div class="stage-actions">
+<div class="stage-top"><h2 id="stage-title">Predio completo</h2><div class="stage-actions">
 <button type="button" class="stage-theme" data-dal-theme-toggle aria-pressed="false"><span>Modo oscuro</span></button>
-<button type="button" id="view-overall" aria-pressed="true">Conjunto</button>
+<button type="button" id="view-overall" aria-pressed="true">Predio completo</button>
+<label class="camera-choice" for="site-camera"><span>Ángulo</span><select id="site-camera" aria-label="Ángulo de cámara"><option value="perspective">Perspectiva</option><option value="front">Frente</option><option value="rear">Posterior</option><option value="left">Lateral izquierdo</option><option value="right">Lateral derecho</option><option value="top">Desde arriba</option><option value="custom" disabled>Giro libre</option></select></label>
 <button type="button" id="view-top" aria-pressed="false">Superior</button>
 <button type="button" id="view-cover" hidden aria-pressed="true" title="Mostrar u ocultar la cubierta translúcida">Cubierta</button>
 <button type="button" id="view-gallery">Ver estadios</button>
 <button type="button" id="reset">Restablecer</button>
 </div></div>
 <div class="stage"><canvas id="scene" tabindex="0" aria-label="Croquis interactivo" aria-describedby="scene-help"><p>Tu navegador no puede dibujar el croquis. Podés recorrer sus posiciones usando los selectores.</p></canvas></div>
+<div class="site-legend" id="site-legend"><span class="site-blocks"><i></i><span>Bloques provisorios:</span> <button type="button" data-site-block="1">B1</button> <button type="button" data-site-block="2">B2</button> <button type="button" data-site-block="3">B3</button> <button type="button" data-site-block="4">B4</button></span><span><i></i>Resto del predio · referencia</span><span><i></i>Camino</span></div>
 <div class="plant-dock" id="plant-dock" aria-label="Información de planta"><p id="plant-dock-hint">Pasá el mouse o tocá una planta para ver sus datos acá.</p></div>
 <div class="stage-bottom"><p id="scene-help">Arrastrá para girar; rueda o pellizco para acercar. Con el teclado: flechas, +, − y 0. Seleccioná una planta y elegí Abrir ficha.</p>
 <div class="zoom" aria-label="Zoom del modelo"><button type="button" id="zoom-out" aria-label="Alejar">−</button><output id="zoom-level">100 %</output><button type="button" id="zoom-in" aria-label="Acercar">+</button></div>

@@ -83,10 +83,78 @@ globalThis.DalbuMaterials=Object.freeze({
       line(rail.map(p=>shift(p,0,-.40)),'#dbece0ba',Math.max(.48,scale*.012));
     }
   }
+  function site(bp,area,scale,aerial){
+    const {left,right,rear,front}=area;
+    const turf=plane(bp,left,right,rear,front,-.20);
+    const [p,,r]=turf;
+    const grass=ctx.createLinearGradient(p.x,p.y,r.x===p.x?r.x+.1:r.x,r.y===p.y?r.y+.1:r.y);
+    grass.addColorStop(0,'#718551');grass.addColorStop(.58,'#627846');grass.addColorStop(1,'#4c6d43');
+    if(!aerial)fill(turf.map(q=>shift(q,scale*.14,scale*.19)),'#354d35a0');
+    fill(turf,grass);poly(turf);ctx.strokeStyle='#425938';ctx.lineWidth=1;ctx.stroke();
+    const surface=-.15;
+    // Small, deterministic strokes suggest uneven short grass without photo assets.
+    ctx.save();poly(turf);ctx.clip();
+    let n=3317;const rand=()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296;};
+    for(let i=0;i<580;i++){
+      const x=left+(right-left)*rand(),z=rear+(front-rear)*rand(),a=bp(x,surface,z),b=bp(x+.11+(rand()*.24),surface,z+.08);
+      line([a,b],i%2?'#ced48e24':'#213b2245',Math.max(.60,scale*.025));
+    }
+    ctx.restore();
+    const path=(x0,x1,z0,z1)=>{
+      fill(plane(bp,x0,x1,z0,z1,surface),'#9b845c');
+      fill(plane(bp,x0+.07,x1-.07,z0+.05,z1-.05,surface),'#af986a');
+      if(x1-x0>z1-z0){
+        for(const q of [.28,.68])line([bp(x0,surface,z0+(z1-z0)*q),bp(x1,surface,z0+(z1-z0)*q)],'#785f3c59',Math.max(.55,scale*.048));
+      }else{
+        for(const q of [.26,.72])line([bp(x0+(x1-x0)*q,surface,z0),bp(x0+(x1-x0)*q,surface,z1)],'#785f3c59',Math.max(.55,scale*.041));
+      }
+    };
+    path(left+.12,right-.1,5.0,6.6);path(-11.25,-9.95,rear+.28,5.0);
+    path(left+.28,right-.55,rear+.28,rear+1.15);
+    for(let r=0;r<3;r++)for(let c=0;c<2;c++){
+      const x=-24.25+c*6.42,z=-21.5+r*8.75,w=5.73,l=6.75;
+      fill(plane(bp,x-.12,x+w+.12,z-.10,z+l+.10,surface),'#314c30');
+      fill(plane(bp,x,x+w,z,z+l,surface+.01),r===0?'#918061':'#46653b');
+      for(let k=0;k<9;k++){
+        const start=x+.26+k*.605;
+        fill(plane(bp,start,start+.30,z+.20,z+l-.16,surface+.026),r===0?(k%2?'#b2a16c':'#998458'):(k%2?'#708c48':'#7c9854'));
+        if(scale>12)line([bp(start+.13,surface+.026,z+.25),bp(start+.13,surface+.026,z+l-.26)],r===0?'#cfbc8752':'#b5c7786b',Math.max(.50,scale*.025));
+      }
+    }
+  }
+  function contextTunnel(bp,scale,aerial,cover){
+    const quad=plane(bp,-W,W,-L,L);
+    fill(quad.map(p=>shift(p,scale*.058,scale*.085)),'#233a286e');
+    fill(quad,'#798778');
+    if(aerial){
+      fill(plane(bp,-W+.06,W-.06,-L+.08,L-.08,.025),'#a5b4a4');
+      for(let i=0;i<=5;i++){const z=-L+i*length/5;line([bp(-W+.09,.031,z),bp(W-.09,.031,z)],'#d9e3d0b0',Math.max(.45,scale*.038));}
+      line([bp(0,.034,-L),bp(0,.034,L)],'#e5edd7',Math.max(.50,scale*.026));
+      return;
+    }
+    if(cover){
+      for(const x of [-W,W])fill([bp(x,0,-L),bp(x,shoulderHeight,-L),bp(x,shoulderHeight,L),bp(x,0,L)],'#8f9f8bb5');
+      for(let j=0;j<15;j++){
+        const t=Math.PI*j/15,u=Math.PI*(j+1)/15;
+        const [a,b]=section(bp,t),[c,d]=section(bp,u);
+        const h=Math.sin((t+u)*.5), v=Math.round(131+49*h);
+        fill([a,b,d,c],'rgb('+v+','+(v+13)+','+(v+4)+')');
+      }
+    }
+    const ends=[-L,L].sort((a,b)=>bp(0,0,a).depth-bp(0,0,b).depth);
+    for(let j=0;j<=6;j++){const z=-L+j*length/6;if(z===ends[1])continue;line(modelArc(bp,z),'#dce6d096',Math.max(.45,scale*.033));}
+    const near=ends[1],end=modelArc(bp,near);
+    if(cover)fill(end,'#a3b49f');
+    line(end,'#607966',Math.max(.64,scale*.042));
+    if(cover){
+      const door=[bp(-.38,0,near),bp(-.38,1.54,near),bp(.38,1.54,near),bp(.38,0,near)];
+      fill(door,'#859986');line(door,'#d0dac8',Math.max(.4,scale*.024));
+    }
+  }
   function plantShadow(p,scale,aerial){
     const unit=scale*Math.min(.23,p.model.reach*(aerial?.44:.62));
     shadow(shift(p.ground,unit*.21,unit*.14+.2),Math.max(.85,unit),Math.max(.55,unit*(aerial?.63:.30)),'#261c1639');
   }
-  return Object.freeze({backdrop,ground,bed,frame,plantShadow,plane,fill});
+  return Object.freeze({backdrop,ground,bed,frame,site,contextTunnel,plantShadow,plane,fill});
  }
 });
