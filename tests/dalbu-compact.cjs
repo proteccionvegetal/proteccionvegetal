@@ -47,3 +47,14 @@ const latest=()=>messages.filter(x=>x.type==='stages').at(-1).rows[0];
   console.log('Solar position and online stage updates passed (simulated database; failed read, reload and backdated observation).');
  }finally{close();}
 })().catch(e=>{throw e});
+
+const phenology=require('../dalbutrack/fenologia.js');
+const geom=require('../dalbutrack/croquis-3d.js');
+assert.equal(phenology.codes.length,31);
+for(const stage of phenology.codes)assert(geom.stageModel(stage),stage);
+assert.equal(phenology.normalize(' v-02 '),'V2');
+assert.equal(phenology.normalize('R 06 · madurez'),'R6');
+assert.equal(phenology.normalize('r7'),null);
+assert.equal(geom.parseStageRows([{block:1,row:1,plant:1,stage:' vt ',heightCm:0}]).get(1).stage,'VT');
+assert.equal(geom.renderHeight({heightCm:12,heightOn:'2026-12-01',observedOn:'2026-12-14'}),null);
+assert.equal(geom.renderHeight({heightCm:185,heightOn:'2026-12-14',observedOn:'2026-12-14'}),185);

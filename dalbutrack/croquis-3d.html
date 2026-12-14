@@ -6,16 +6,17 @@
 <meta name="description" content="Croquis 3D orientativo del diseño de ensayo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Croquis 3D · DalbuTrack</title>
-<link rel="stylesheet" href="croquis-3d.css?v=10"><link rel="stylesheet" href="croquis-workspace.css?v=1">
-<script defer src="croquis-3d-materiales.js?v=6"></script>
-<script defer src="croquis-solar.js?v=1"></script><script defer src="croquis-3d.js?v=15"></script>
+<link rel="stylesheet" href="croquis-3d.css?v=10"><link rel="stylesheet" href="croquis-workspace.css?v=2">
+<script defer src="fenologia.js?v=1"></script>
+<script defer src="croquis-3d-materiales.js?v=7"></script>
+<script defer src="croquis-solar.js?v=2"></script><script defer src="croquis-3d.js?v=16"></script>
 <link rel="stylesheet" href="plant-observation.css?v=1">
-<script defer src="plant-observation.js?v=6"></script>
+<script defer src="plant-observation.js?v=7"></script>
 <link rel="stylesheet" href="plant-bulk.css?v=1">
-<script defer src="plant-bulk.js?v=4"></script>
+<script defer src="plant-bulk.js?v=5"></script>
 <link rel="stylesheet" href="field-monitor.css?v=1">
 <script defer src="field-stats.js?v=1"></script>
-<script defer src="field-monitor.js?v=2"></script>
+<script defer src="field-monitor.js?v=3"></script>
 <link rel="stylesheet" href="./tema.css?v=1"><script src="./tema.js?v=1"></script></head>
 <body>
 <header class="top"><div class="container top-inner">
@@ -58,7 +59,7 @@
 <button type="button" id="view-top" aria-pressed="false" hidden>Superior</button>
 <button type="button" id="view-cover" hidden aria-pressed="true" title="Mostrar u ocultar la cubierta translúcida">Cubierta</button>
 <button type="button" id="view-gallery">Estadios</button><button type="button" id="view-locate">Ubicar planta</button>
-<button type="button" id="reset">Centrar</button>
+<button type="button" id="reset">Centrar</button><button type="button" id="view-fullscreen" aria-pressed="false">⛶ <span>Pantalla completa</span></button>
 </div></div>
 <div class="stage"><canvas id="scene" tabindex="0" aria-label="Croquis interactivo" aria-describedby="scene-help"><p>Tu navegador no puede dibujar el croquis. Podés recorrer sus posiciones usando los selectores.</p></canvas><div class="stage-bottom"><div class="navigation-help"><div class="nav-modes" aria-label="Acciones de navegación"><button type="button" id="nav-pan" aria-pressed="false">Mover</button><button type="button" id="nav-rotate" aria-pressed="true">Girar</button></div><p id="scene-help" class="sr-only">Zoom con rueda o dos dedos. Usá Mover para desplazar el croquis o Girar para cambiar el ángulo.</p></div>
 <div class="zoom" aria-label="Zoom del modelo"><button type="button" id="zoom-out" aria-label="Alejar">−</button><output id="zoom-level">100 %</output><button type="button" id="zoom-in" aria-label="Acercar">+</button></div>
@@ -98,11 +99,11 @@
 </section>
 <dialog class="workspace-dialog" id="solar-dialog" aria-label="Simular el recorrido del sol">
  <div class="dialog-bar"><strong>Recorrido solar · Corrientes</strong><button type="button" data-close-workspace>Cerrar</button></div>
- <div class="solar-controls"><label><input type="checkbox" id="solar-enabled" checked> Mostrar sol, recorrido y sombras en el visor</label>
+ <div class="solar-controls"><label><input type="checkbox" id="solar-enabled" checked> Mostrar sombras y datos del sol</label>
  <label>Fecha <input type="date" id="solar-date"></label>
  <label>Hora local <output id="solar-time"></output><input type="range" id="solar-hour" min="0" max="1430" step="10" value="600"></label>
  <div class="solar-actions"><button type="button" id="solar-play">Reproducir día</button><output id="solar-reading"></output></div>
- <p>Edificios y orientación aproximados a partir de la vista satelital. Sombras geométricas orientativas, no incluyen árboles ni nubosidad. <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">Método solar NOAA</a></p></div>
+ <p>Durante la reproducción cambian las sombras; no se dibuja el sol sobre el cultivo. Edificios y orientación aproximados a partir de la vista satelital. Sombras geométricas orientativas, no incluyen árboles ni nubosidad. <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">Método solar NOAA</a></p></div>
  </dialog><noscript><p>Activá JavaScript para explorar el croquis. Hay 4 bloques de 7 hileras × 28 posiciones, con 7 grupos de 4 por hilera.</p></noscript>
 </main>
 <footer class="footer"><div class="container">DalbuTrack · Protección Vegetal · FCA UNNE</div></footer>

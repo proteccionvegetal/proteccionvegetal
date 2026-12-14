@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const validStages=new Set(['SEMILLA','VE',...Array.from({length:22},(_,i)=>'V'+(i+1)),'VT','R1','R2','R3','R4','R5','R6']);
+const {normalize:normalizeStage}=globalThis.DalbuStages||(typeof require==='function'?require('./fenologia.js'):{});
 const validPhoto=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
 const between=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const valid=p=>p&&between(p.block,1,4)&&between(p.row,1,7)&&between(p.plant,1,28);
@@ -13,11 +13,12 @@ const sortByDate=(a,b)=>b.observed_on.localeCompare(a.observed_on)||b.created_at
 function demoLatest(records){
  const map=new Map();
  for(const row of [...records].sort(sortByDate)){
-  if(!row.stage&&row.height_cm===null)continue;
+  const normalized=normalizeStage(row.stage);
+  if(!normalized&&row.height_cm===null)continue;
   const key=[row.block,row.row_no,row.plant].join('/');
   if(!map.has(key))map.set(key,{block:row.block,row_no:row.row_no,plant:row.plant,stage:null,observed_on:null,height_cm:null,height_on:null});
   const x=map.get(key);
-  if(row.stage&&x.stage===null){x.stage=row.stage;x.observed_on=row.observed_on;x.stage_at=row.created_at;}
+  if(normalized&&x.stage===null){x.stage=normalized;x.observed_on=row.observed_on;x.stage_at=row.created_at;}
   if(row.height_cm!==null&&x.height_cm===null){x.height_cm=row.height_cm;x.height_on=row.observed_on;x.height_at=row.created_at;}
  }
  return [...map.values()];
@@ -37,7 +38,7 @@ window.dalbuPlantBridge=Object.freeze({attach(frame,{db,preview}){
    if(r.height_cm!==null&&(!x.height_on||(r.height_on>x.height_on||r.height_on===x.height_on&&(!x.height_at||Date.parse(r.height_at)>=Date.parse(x.height_at))))){x.height_cm=r.height_cm;x.height_on=r.height_on;x.height_at=r.height_at;}
    map.set(key,x);
   }
-  post('stages',{rows:[...map.values()].map(r=>({block:Number(r.block),row:Number(r.row_no),plant:Number(r.plant),stage:validStages.has(r.stage)?r.stage:null,
+  post('stages',{rows:[...map.values()].map(r=>({block:Number(r.block),row:Number(r.row_no),plant:Number(r.plant),stage:normalizeStage(r.stage),
    observedOn:visitOk(r.observed_on)?r.observed_on:null,heightCm:heightOk(number(r.height_cm))?number(r.height_cm):null,heightOn:visitOk(r.height_on)?r.height_on:null})).filter(x=>valid(x)&&(x.stage||x.heightCm!==null))});
  }
  function confirmRows(rows){
@@ -126,7 +127,7 @@ window.dalbuPlantBridge=Object.freeze({attach(frame,{db,preview}){
   const stage=d.stage==null?null:d.stage, observed=d.observedOn, height=d.heightCm==null?null:d.heightCm;
   const notes=typeof d.notes==='string'?d.notes.trim():null;
   const photo=d.photo==null?null:d.photo;
-  if(!visitOk(observed)||(height!==null&&!heightOk(height))||(stage!==null&&!validStages.has(stage))||
+  if(!visitOk(observed)||(height!==null&&!heightOk(height))||(stage!==null&&normalizeStage(stage)!==stage)||
      (notes&&notes.length>1000)||(photo!==null&&(typeof photo!=='string'||photo.length>140000||!validPhoto.test(photo)))||
      (!stage&&!notes&&!photo&&height===null)){
    post('save-error',{req:d.req,message:'Revisá la fecha, la altura o los datos del registro.'});return;
@@ -134,13 +135,13 @@ window.dalbuPlantBridge=Object.freeze({attach(frame,{db,preview}){
   busy=true;
   try{
    const row={block:d.p.block,row_no:d.p.row,plant:d.p.plant,stage,observed_on:observed,height_cm:height,notes:notes||null,photo_data:photo};
-   if(mode==='online'){const {error}=await db.from(table).insert(row);if(error){if(error.code==='23514'){post('save-error',{req:d.req,message:'La base no admite todavía este estadio. El registro no se guardó.'});return;}throw Error();}}
+   if(mode==='online'){const {error}=await db.from(table).insert(row);if(error){if(error.code==='23514'){post('save-error',{req:d.req,message:'La base no admite el estadio '+(stage||'elegido')+'. No se guardó el registro.'});return;}throw Error();}}
    confirmRows([row]);post('saved',{req:d.req});void latest();
   }catch{post('save-error',{req:d.req});}
   finally{busy=false;}
  }
  const stopField=window.dalbuFieldBridge?.attach(frame,{db,preview,onStage(row){
-  if(!validStages.has(row.phenology))return;
+  if(!normalizeStage(row.phenology))return;
   const entry={...row,fromField:true,stage:row.phenology,height_cm:null,created_at:new Date().toISOString()};
   if(mode==='demo')fieldSnapshot=demoLatest([entry,...fieldSnapshot.map(r=>({...r,created_at:r.stage_at||''}))]);
   if(!pending.some(r=>r.fromField&&match(r,{block:entry.block,row:entry.row_no,plant:entry.plant})&&r.observed_on>entry.observed_on))pending=[entry,...pending.filter(r=>!(r.fromField&&match(r,{block:entry.block,row:entry.row_no,plant:entry.plant})&&r.observed_on<=entry.observed_on))].slice(0,6000);

@@ -26,12 +26,7 @@ const time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart
 function update(){
  if(!date.value||!date.validity.valid)return;
  const m=Number(hour.value),p=position(date.value,m);
- if(!sim||sim.date!==date.value){
-  const path=[];
-  for(let i=0;i<1440;i+=10){const sun=position(date.value,i);if(sun.alt>0)path.push(sun);}
-  sim={date:date.value,path};
- }
- sim={...sim,p,shade:p.alt>1};
+ sim={date:date.value,p,shade:p.alt>1};
  const status=p.alt>0?'Azimut '+Math.round(p.az)+'° · altura '+Math.round(p.alt)+'°':'Sol bajo el horizonte';
  $('solar-time').textContent=time(m);$('solar-reading').textContent=status;
  $('solar-badge').textContent=time(m)+' · '+status;
@@ -73,20 +68,16 @@ function building(ctx,p,o){
  const faces=t.map((q,i)=>{const j=(i+1)%4;return {v:[b[i],b[j],t[j],q],color:i%2?'#b7ad96':'#cec2aa'};});
  faces.push({v:[t[0],t[3],ridge[1],ridge[0]],color:o.roof},{v:[ridge[0],ridge[1],t[2],t[1]],color:o.roof},{v:[t[0],t[1],ridge[0]],color:'#b7ad96'},{v:[t[2],t[3],ridge[1]],color:'#b7ad96'});
  faces.sort((a,b)=>a.v.reduce((s,v)=>s+v.depth,0)/a.v.length-b.v.reduce((s,v)=>s+v.depth,0)/b.v.length);
- for(const f of faces)poly(ctx,f.v,f.color,'#534d3980');
-}
-function overlay(ctx,p,s,r,o){
- const sun=a=>p(o.x+a.x*r,Math.max(0,a.up)*r,o.z+a.z*r);
- ctx.save();ctx.lineWidth=1.6;ctx.strokeStyle='#edb934';ctx.setLineDash([4,5]);ctx.beginPath();
- s.path.forEach((a,i)=>{const v=sun(a);if(i)ctx.lineTo(v.x,v.y);else ctx.moveTo(v.x,v.y);});
- ctx.stroke();ctx.setLineDash([]);
- if(s.p.alt>0){
-  const v=sun(s.p);ctx.beginPath();ctx.arc(v.x,v.y,7,0,2*Math.PI);ctx.fillStyle='#ffd674';ctx.fill();ctx.strokeStyle='#825708';ctx.stroke();
+ for(const f of faces)poly(ctx,f.v,f.color,'#6057478a');
+ // Subtle ridge and roof seams follow the projected building geometry.
+ const edge=(a,b,color,w=.65)=>{ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();};
+ edge(...ridge,'#f0eadfb0',1);
+ for(let i=1;i<=7;i++){
+  const z=o.z-o.d/2+i*o.d/8;
+  const hi=p(o.x,o.h+.66,z),l=p(o.x-o.w/2,o.h+.01,z),r=p(o.x+o.w/2,o.h+.01,z);
+  edge(l,hi,'#60584d37');edge(hi,r,'#60584d45');
  }
- const v=p(o.x-Math.sin(AXIS)*r*.6,.04,o.z-Math.cos(AXIS)*r*.6),u=p(o.x,.04,o.z);
- ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(v.x,v.y);ctx.strokeStyle='#f2f9eb';ctx.stroke();
- ctx.font='800 13px system-ui';ctx.strokeStyle='#163a31';ctx.lineWidth=3;ctx.strokeText('N',v.x+4,v.y);ctx.fillStyle='#fff';ctx.fillText('N',v.x+4,v.y);ctx.restore();
 }
-globalThis.DalbuSolar={current:()=>shown&&enabled.checked?sim:null,shade,grounds,building,overlay};
+globalThis.DalbuSolar={current:()=>shown&&enabled.checked?sim:null,shade,grounds,building};
 update();
 })();

@@ -27,7 +27,8 @@ dialog.innerHTML=`<header><h2 id="field-title">Monitoreo de Infectivas</h2><butt
 <p class="field-hint" id="field-legend"></p><div class="field-rows" id="field-map" aria-label="Mapa de posiciones"></div>
 <form id="field-form" class="field-form" hidden><h3 id="field-position" tabindex="-1"></h3>
 <div class="field-form-grid"><label>Fecha observada<input id="field-date" type="date" required min="2000-01-01" max="2100-12-31"></label>
-<label data-assessment>Estadio observado<select id="field-phenology"><option value="NO_REGISTRADO">Sin registrar</option><option>R1</option><option>R2</option><option>R3</option><option>R4</option><option>R5</option><option>R6</option></select></label>
+<label data-assessment>Estadio de evaluación final<select id="field-phenology"><option value="NO_REGISTRADO">Sin registrar</option><option>R1</option><option>R2</option><option>R3</option><option>R4</option><option>R5</option><option>R6</option></select></label>
+<p data-assessment class="field-hint">Para Semilla, VE y V1–VT usá Cargar estado o Carga grupal en el croquis. Esta ficha corresponde a la evaluación final (R1–R6).</p>
 <label data-assessment>Evaluación<select id="field-status"><option value="">Elegí una opción</option></select></label>
 <label data-severity hidden>Severidad (% de tejido afectado)<input id="field-severity" type="number" min="0.1" max="100" step="0.1" placeholder="Sin medir"></label>
 <label data-finding hidden>Categoría<select id="field-category"></select></label>

@@ -9,7 +9,6 @@ const label=(s,x)=>{const l=el('label',s);x.setAttribute('aria-label',s);l.appen
 const range=(n,p)=>Array.from({length:n},(_,i)=>[String(i+1),p+(i+1)]);
 const blockOptions=range(4,'Bloque '),rowOptions=range(7,'Hilera '),groupOptions=range(7,'Grupo ');
 const matOpts=[['H1','Híbrido 1'],['H2','Híbrido 2'],['H3','Híbrido 3'],['H4','Híbrido 4'],['H5','Híbrido 5'],['T','Testigo']];
-const stages=[['','Sin cambio de estado'],['SEMILLA','Semilla (sin sembrar)'],['VE','VE'],...[...Array.from({length:22},(_,i)=>'V'+(i+1)),'VT','R1','R2','R3','R4','R5','R6'].map(x=>[x,x])];
 const strip=el('section');strip.className='bulk-actions';strip.hidden=true;strip.setAttribute('aria-label','Registros grupales');
 const launch=asButton('Carga grupal'),assign=asButton('Híbridos');
 assign.hidden=true;strip.append(launch,assign);
@@ -26,7 +25,7 @@ const kind=sel([['','Elegí el alcance'],['all','Todas las plantas'],['blocks','
 const panel=el('div'),bl=sel(blockOptions),rw=sel(rowOptions),gr=sel(groupOptions),ma=sel(matOpts);
 const blocks=blockOptions.map(([num,txt])=>{const i=el('input');i.type='checkbox';i.value=num;const l=el('label');l.append(i,document.createTextNode(txt));return {l,i};});
 const when=el('input');when.type='date';when.min='2000-01-01';when.required=true;
-const stage=sel(stages);const note=el('textarea');note.rows=3;note.maxLength=1000;note.placeholder='Observación compartida';
+const stage=el('select');globalThis.DalbuStages.populate(stage,'Sin cambio de estado');const note=el('textarea');note.rows=3;note.maxLength=1000;note.placeholder='Observación compartida';
 const prepare=asButton('Preparar carga','submit'), apply=asButton('Guardar');apply.hidden=true;
 form.append(label('Aplicar a',kind),panel,label('Fecha de observación',when),label('Estado observado',stage),label('Nota común',note),prepare,apply);
 const sb=sel(blockOptions),sr=sel(rowOptions),sg=sel(groupOptions),sm=sel([['','Sin asignar'],...matOpts]),store=asButton('Guardar asignación','submit');

@@ -93,13 +93,14 @@ function displayModel(stage,compact,heightCm=null){
 const validPosition=(b,r,n)=>Number.isInteger(b)&&b>=1&&b<=BLOCKS&&Number.isInteger(r)&&r>=1&&r<=ROWS&&Number.isInteger(n)&&n>=1&&n<=PLANTS;
 const plantNumber=(b,r,n)=>(b-1)*ROWS*PLANTS+(r-1)*PLANTS+n;
 const stageModel=stage=>Object.prototype.hasOwnProperty.call(STAGE_MODELS,stage)?STAGE_MODELS[stage]:null;
+const normalizeStage=globalThis.DalbuStages?.normalize||(typeof require==='function'?require('./fenologia.js').normalize:v=>v);
 const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
 const parseStageRows=rows=>{
  const map=new Map();
  if(!Array.isArray(rows))return map;
  for(const item of rows){
    if(!item||!validPosition(item.block,item.row,item.plant))continue;
-   const stage=typeof item.stage==='string'&&stageModel(item.stage)?item.stage:null;
+   const stage=normalizeStage(item.stage);
    const heightCm=Number.isFinite(item.heightCm)&&item.heightCm>=0?item.heightCm:null;
    if(!stage&&heightCm===null)continue;
    map.set(plantNumber(item.block,item.row,item.plant),{stage,heightCm,observedOn:stage?validDate(item.observedOn):null,heightOn:heightCm!==null?validDate(item.heightOn??item.observedOn):null});
@@ -112,7 +113,11 @@ const BUILDINGS=Object.freeze([
  {x:3,z:41,w:7.6,d:17,h:3.2,roof:'#999d99'},
  {x:-22,z:36,w:11,d:16,h:3,roof:'#acaaa3'}
 ]);
-const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,OTHER_TUNNELS,SITE,CAMERAS,rawProject,cameraPoint,zoomPan,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,SHOULDER_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
+// Reuse height only when it was observed in the current stage window.
+function renderHeight(obs){
+ return obs&&Number.isFinite(obs.heightCm)&&obs.heightCm>0&&(!obs.observedOn||obs.heightOn>=obs.observedOn)?obs.heightCm:null;
+}
+const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,OTHER_TUNNELS,SITE,CAMERAS,rawProject,cameraPoint,zoomPan,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,SHOULDER_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows,renderHeight};
 if(typeof module!=='undefined'&&module.exports)module.exports=geometry;
 if(typeof document==='undefined')return;
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('croquis-embedded');
@@ -299,6 +304,24 @@ $('site-legend').addEventListener('click',e=>{
 for(const [id,mode] of [['nav-pan','pan'],['nav-rotate','rotate']])$(id).addEventListener('click',()=>{
  state.interaction=mode;updateInteraction();canvas.focus({preventScroll:true});
 });
+const fullButton=$('view-fullscreen');
+const fullLabel=fullButton.querySelector('span');
+const refreshFull=()=>{
+ const active=Boolean(document.fullscreenElement||document.body.classList.contains('viewer-only'));
+ fullButton.setAttribute('aria-pressed',String(active));
+ fullLabel.textContent=active?'Salir de pantalla completa':'Pantalla completa';
+ requestDraw();
+};
+document.addEventListener('fullscreenchange',refreshFull);
+fullButton.addEventListener('click',async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen();return;}
+ if(document.body.classList.contains('viewer-only')){document.body.classList.remove('viewer-only');refreshFull();return;}
+ try{
+  if(!document.fullscreenEnabled||!document.documentElement.requestFullscreen)throw Error();
+  await document.documentElement.requestFullscreen();
+ }catch{document.body.classList.add('viewer-only');refreshFull();}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('viewer-only')&&!document.querySelector('dialog[open]')){document.body.classList.remove('viewer-only');refreshFull();}});
 const coverButton=$('view-cover');
 addEventListener('dalbu:theme',requestDraw);
 addEventListener('dalbu:solar',()=>{if(!ctx)return;requestDraw();});
@@ -511,7 +534,7 @@ function drawGallery(){
 }
 const gallerySelect=$('gallery-stage');
 if(gallerySelect){
- for(const stage of Object.keys(STAGE_MODELS))gallerySelect.add(new Option(stage==='SEMILLA'?'Semilla':stage,stage));
+ globalThis.DalbuStages.populate(gallerySelect);
  gallerySelect.value='R1';
  gallerySelect.addEventListener('change',drawGallery);
  $('gallery-shortcuts').addEventListener('click',e=>{
@@ -546,7 +569,7 @@ function draw(){
   for(const b of bs)for(const x of [-WIDTH/2,WIDTH/2])for(const z of [-LENGTH/2,LENGTH/2])for(const y of [-.075,ROOF_HEIGHT])v.push(raw(b.x+x,y,b.z+z));
   if(fullSite)for(const x of [SITE.left,SITE.right])for(const z of [SITE.rear,SITE.front])for(const y of [-.25,4.2])v.push(raw(x,y,z));
   const x0=Math.min(...v.map(p=>p.x)),x1=Math.max(...v.map(p=>p.x)),y0=Math.min(...v.map(p=>p.y)),y1=Math.max(...v.map(p=>p.y));
-  const space=w<460?25:43;
+  const space=fullSite?(w<460?22:32):w<460?25:43;
   const scale=Math.max(.05,Math.min((w-space*2)/Math.max(.1,x1-x0),(h-space*2)/Math.max(.1,y1-y0)))*state.zoom;
   const project=(x,y,z)=>{const a=raw(x,y,z);return {x:w/2+(a.x-(x0+x1)/2)*scale+state.pan.x,y:h/2+(a.y-(y0+y1)/2)*scale+state.pan.y,depth:a.depth};};
   spots=[];floors=[];
@@ -608,7 +631,7 @@ function draw(){
     }
   }
   for(const b of bs)for(const p of worldRows){
-    const wx=p.x+b.x,wz=p.z+b.z,obs=observedPlant(b.block,p.row,p.plant),stage=obs?.stage||null,model=displayModel(stage,compact,obs?.heightCm??null);
+    const wx=p.x+b.x,wz=p.z+b.z,obs=observedPlant(b.block,p.row,p.plant),stage=obs?.stage||null,model=displayModel(stage,compact,renderHeight(obs));
     const ground=project(wx,0,wz),tip=project(wx,model.height,wz);
     spots.push({...p,wx,wz,model,stage,screen:tip,ground,block:b.block,hit:Math.max(5,Math.min(12,scale*.12+2))});
   }
@@ -626,19 +649,20 @@ function draw(){
     }
 
   };
-  if(materials)for(const p of spots)materials.plantShadow(p,scale,aerial);
+  if(materials)for(const p of spots)materials.plantShadow(p,scale,aerial,solar,project);
   for(const p of spots)if(p!==hovered)paint(p,false);
   if(materials&&!aerial){
     for(const b of bs){const bp=(x,y,z)=>project(b.x+x,y,b.z+z);materials.frame(bp,scale,cover,true);}
   }
   if(hovered)paint(hovered,true);
   if(fullSite&&materials&&refInFront)drawReferences();
-  if(solar)globalThis.DalbuSolar.overlay(ctx,project,solar,fullSite?12:3.4,fullSite?{x:0,z:7}:{x:0,z:0});
+
+  const labelPoints=[];
   for(const b of bs){
     const lead=project(b.x,0,b.z-LENGTH/2-.23);
     const far=project(b.x,0,b.z+LENGTH/2+.23);
     const nearest=lead.y>far.y?lead:far;
-    if(!fullSite||scale>=10||w>=600)label({x:nearest.x,y:nearest.y+12},'B'+b.block);
+    labelPoints.push({x:nearest.x,y:nearest.y+12,code:'B'+b.block});
     if(state.block&&scale>=30&&w>=410){
       for(let r=1;r<=ROWS;r++){
         const head=project(b.x+rowX(r),0,b.z-LENGTH/2+.12);
@@ -646,6 +670,7 @@ function draw(){
       }
     }
   }
+  if(labelPoints.every((v,i)=>labelPoints.slice(0,i).every(u=>Math.abs(u.x-v.x)>29||Math.abs(u.y-v.y)>22)))for(const p of labelPoints)label(p,p.code);
   const fixed=['front','rear','left','right','top','iso'].includes(state.angle);
   if(fixed||state.angle==='perspective'){
     const info=$('site-camera').selectedOptions[0]?.textContent;
