@@ -14,8 +14,9 @@ const tag=(which,n)=>which+String(n).padStart(2,'0');
 const worldRows=Array.from({length:ROWS},(_,r)=>Array.from({length:PLANTS},(_,p)=>({row:r+1,plant:p+1,group:groupOf(p+1),x:rowX(r+1),z:plantZ(p+1)}))).flat();
 function sceneBlocks(selected){
   if(selected)return [{block:selected,x:0,z:0}];
-  // Separation here is purely for the on-screen arrangement, not a field measurement.
-  return Array.from({length:BLOCKS},(_,i)=>({block:i+1,x:i%2===0?-2.68:2.68,z:i<2?-4.55:4.55}));
+  // Front row seen in the photos. Gaps and numbering remain provisional.
+  const step=WIDTH+.78;
+  return Array.from({length:BLOCKS},(_,i)=>({block:i+1,x:(i-1.5)*step,z:0}));
 }
 function rawProject(x,y,z,yaw,pitch){
   const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.sin(pitch),d=Math.cos(pitch);
@@ -31,7 +32,7 @@ function pointInPolygon(px,py,poly){
   return inside;
 }
 // Heights and the roof are illustrative, not surveyed or estimated field values.
-const ROOF_HEIGHT=2.20, ROOF_CLEARANCE=.075;
+const ROOF_HEIGHT=2.51, SHOULDER_HEIGHT=1.35, ROOF_CLEARANCE=.075;
 const UNRECORDED_MAIZE=Object.freeze({seed:true,leaves:0,height:.026,reach:.072,fill:'#f0ce89',stem:'#977448'});
 const reproductions=[
  ['VT','Panojamiento',0,'#477b38','#305a2e',0,1],
@@ -51,17 +52,21 @@ const STAGE_MODELS=Object.freeze(Object.fromEntries([
  })];}),
  ...reproductions.map(([code,name,ear,fill,stem,dry,tassel])=>[code,Object.freeze({name,ear,fill,stem,dry,tassel,leaves:16,height:1.93,reach:.52})])
 ]));
-function roofY(x){return ROOF_HEIGHT*Math.sqrt(Math.max(0,1-(x/(WIDTH/2))**2));}
+function roofY(x){
+ const ratio=Math.abs(x)/(WIDTH/2);
+ return ratio>1 ? 0 : SHOULDER_HEIGHT+(ROOF_HEIGHT-SHOULDER_HEIGHT)*Math.sqrt(Math.max(0,1-ratio**2));
+}
 const modelCache=new Map();
-function displayModel(stage,compact,heightCm=null,x=0){
+function displayModel(stage,compact,heightCm=null){
  const base=stageModel(stage)||UNRECORDED_MAIZE;
  if(base.seed)return base;
- const label=String(stage)+':'+compact+':'+x+':'+heightCm;
+ const label=String(stage)+':'+compact+':'+heightCm;
  if(modelCache.has(label))return modelCache.get(label);
- const reach=Math.min(base.reach*(compact ? .64 : .92),(WIDTH/2-Math.abs(x)-.12)/1.45);
- const peak=roofY(Math.min(WIDTH/2,Math.abs(x)+1.45*reach)) - ROOF_CLEARANCE;
+ const outerRow=Math.abs(rowX(1));
+ const reach=Math.min(base.reach*(compact ? .64 : .87),(WIDTH/2-outerRow-.10)/1.28);
+ const peak=roofY(outerRow+1.28*reach)-ROOF_CLEARANCE;
  const desired=heightCm===null?base.height:heightCm/100;
- const height=Math.min(Math.max(.025,desired),Math.max(.025,peak));
+ const height=Math.min(Math.max(.025,desired),peak);
  const result={...base,reach,height,scaled:desired>height+.001};
  if(modelCache.size>1600)modelCache.clear();
  modelCache.set(label,result);
@@ -83,14 +88,14 @@ const parseStageRows=rows=>{
  }
  return map;
 };
-const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,rawProject,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
+const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,rawProject,pointInPolygon,STAGE_MODELS,displayModel,roofY,ROOF_HEIGHT,SHOULDER_HEIGHT,overheadYaw,validPosition,plantNumber,stageModel,parseStageRows};
 if(typeof module!=='undefined'&&module.exports)module.exports=geometry;
 if(typeof document==='undefined')return;
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('croquis-embedded');
 const $=id=>document.getElementById(id);
 const canvas=$('scene');
 const ctx=canvas.getContext('2d');
-const materials=ctx&&globalThis.DalbuMaterials?.create(ctx,()=>requestDraw(),WIDTH,LENGTH,ROOF_HEIGHT);
+const materials=ctx&&globalThis.DalbuMaterials?.create(ctx,()=>requestDraw(),WIDTH,LENGTH,ROOF_HEIGHT,SHOULDER_HEIGHT);
 const block=$('block'), row=$('row'), group=$('group'), plant=$('plant');
 const positionKey=$('position-key'),positionInfo=$('position-info');
 const guide=$('maize-guide');
@@ -214,7 +219,7 @@ function resetCamera(){state.yaw=INITIAL_YAW;state.pitch=INITIAL_PITCH;state.zoo
 $('zoom-in').addEventListener('click',()=>zoom(1.2));
 $('zoom-out').addEventListener('click',()=>zoom(1/1.2));
 $('view-overall').addEventListener('click',()=>{select(0);resetCamera();});
-$('view-top').addEventListener('click',()=>{if(state.pitch>=Math.PI/2-.0001){state.pitch=INITIAL_PITCH;state.yaw=INITIAL_YAW;}else{state.pitch=Math.PI/2;state.yaw=overheadYaw(canvas.clientWidth,canvas.clientHeight);}refreshCamera();});
+$('view-top').addEventListener('click',()=>{if(state.pitch>=Math.PI/2-.0001){state.pitch=INITIAL_PITCH;state.yaw=INITIAL_YAW;}else{state.pitch=Math.PI/2;state.yaw=state.block?overheadYaw(canvas.clientWidth,canvas.clientHeight):(canvas.clientWidth>canvas.clientHeight?0:Math.PI/2);}refreshCamera();});
 $('reset').addEventListener('click',resetCamera);
 if(!ctx){
   canvas.setAttribute('aria-label','Croquis no disponible en este navegador');
@@ -241,8 +246,10 @@ function label(point,name,small=false){
   roundRect(x,y,width,height,small?4:8);ctx.fillStyle=small?'#eef6eeed':'#193c30f2';ctx.fill();
   ctx.fillStyle=small?'#28533c':'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(name,x+width/2,y+height/2+.5);
 }
-const plantPhase=p=>(p.plant*1.618+p.row*.49+p.block*.73)%Math.PI;
-function drawMaize(p,project,scale,hover=false){
+const plantPhase=p=>p.phase??((p.plant*1.618+p.row*.49+p.block*.73)%Math.PI);
+function drawMaize(p,project,scale,hover=false,brush=ctx){
+  const ctx=brush;
+  const stroke=(points,color,w)=>{ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);for(const q of points.slice(1))ctx.lineTo(q.x,q.y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();};
   const m=p.model;
   const stem=hover?'#96500a':m.stem, blade=hover?'#ffc63e':m.fill, shaded=hover?'#ed9b17':m.stem;
   const phase=plantPhase(p),h=m.height,lean=m.reach*.08,stalkTop=m.tassel ? .88 : 1;
@@ -369,6 +376,62 @@ function drawAerialMaize(p,scale,hover,compact,overall){
   ctx.rotate(state.yaw+Math.PI/2+plantPhase(p));
   ctx.drawImage(sprite,-diameter/2,-diameter/2,diameter,diameter);ctx.restore();
 }
+function drawGallery(){
+ const selection=$('gallery-stage'),canvas=$('gallery-portrait'),caption=$('gallery-caption');
+ if(!selection||!canvas||!caption)return;
+ const stage=selection.value;
+ const model=stageModel(stage)||UNRECORDED_MAIZE;
+ const art=canvas.getContext('2d'),w=canvas.width,h=canvas.height,floor=h*.865;
+ if(!art)return;
+ const dark=document.documentElement.dataset.dalTheme==='dark';
+ const bg=art.createLinearGradient(0,0,0,h);
+ bg.addColorStop(0,dark?'#243b32':'#eaf3e9');bg.addColorStop(1,dark?'#142821':'#d6e7d6');
+ art.fillStyle=bg;art.fillRect(0,0,w,h);
+ art.beginPath();art.ellipse(w*.50,floor+4,64,10,0,0,2*Math.PI);art.fillStyle=dark?'#081d1480':'#395c3136';art.fill();
+ if(model.seed){
+   art.drawImage(aerialSprite('SEMILLA',false),w/2-32,floor-51,64,64);
+ }else{
+   const kernel=model.ear>=2, scale=119, origin=kernel?w*.396:w*.50;
+   const project=(x,y,z)=>({x:origin+(x*.78-z*.61)*scale,y:floor-y*scale+z*.12*scale,depth:z+x*.22});
+   const spot={row:2,plant:7,block:1,stage,wx:0,wz:0,phase:-.67,ground:project(0,0,0),model};
+   drawMaize(spot,project,scale,false,art);
+   if(kernel){
+    const x=w*.79,y=h*.60, k=model.ear;
+    art.save();art.translate(x,y);
+    art.beginPath();art.arc(0,0,42,0,Math.PI*2);art.fillStyle=dark?'#284c3c':'#f9fbf1';art.fill();
+    art.strokeStyle=dark?'#537665':'#b4cbb8';art.lineWidth=1.3;art.stroke();
+    art.beginPath();art.moveTo(-5,21);art.bezierCurveTo(-11,14,-17,-6,-15,-15);
+    if(k>=5)art.bezierCurveTo(-10,-25,-5,-15,0,-16),art.bezierCurveTo(8,-15,9,-25,16,-18);
+    else art.quadraticCurveTo(1,-27,16,-14);
+    art.bezierCurveTo(18,-6,10,15,5,22);art.quadraticCurveTo(0,25,-5,21);art.closePath();
+    const grain=art.createLinearGradient(-13,-12,14,20);
+    grain.addColorStop(0,k===2?'#fbf5c6':'#ffe082');grain.addColorStop(.70,k===2?'#ede6af':'#e1a74e');grain.addColorStop(1,'#c4914c');
+    art.fillStyle=grain;art.fill();art.strokeStyle='#986f3c';art.stroke();
+    if(k===5){art.beginPath();art.moveTo(-9,7);art.quadraticCurveTo(1,10,9,7);art.strokeStyle='#f7ecbf';art.lineWidth=1.6;art.stroke();}
+    if(k===6){art.beginPath();art.moveTo(-4,21);art.quadraticCurveTo(0,25,5,21);art.strokeStyle='#44352a';art.lineWidth=3;art.stroke();}
+    art.fillStyle=dark?'#e3f1e0':'#2d503c';art.textAlign='center';art.font='700 11px system-ui';art.fillText('GRANO · '+stage,0,57);art.restore();
+   }
+ }
+ const descriptor=model.seed?'Posición sin sembrar':model.name;
+ caption.textContent=(model.seed?'Semilla':stage)+' · '+descriptor+'. Ilustración de referencia, no es un registro.';
+ canvas.setAttribute('aria-label',model.seed?'Ilustración de una semilla de maíz':'Ilustración de maíz en '+stage+': '+descriptor);
+ for(const b of $('gallery-shortcuts').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.stage===stage));
+}
+const gallerySelect=$('gallery-stage');
+if(gallerySelect){
+ for(const stage of Object.keys(STAGE_MODELS))gallerySelect.add(new Option(stage==='SEMILLA'?'Semilla':stage,stage));
+ gallerySelect.value='R1';
+ gallerySelect.addEventListener('change',drawGallery);
+ $('gallery-shortcuts').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-stage]');if(btn){gallerySelect.value=btn.dataset.stage;drawGallery();}
+ });
+ $('view-gallery').addEventListener('click',()=>{
+   guide.open=true;drawGallery();guide.scrollIntoView({block:'start'});gallerySelect.focus({preventScroll:true});
+ });
+ guide.addEventListener('toggle',()=>{if(guide.open)drawGallery();});
+ addEventListener('dalbu:theme',()=>{if(guide.open)drawGallery();});
+ if(guide.open)drawGallery();
+}
 function draw(){
   state.frame=0;
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -431,7 +494,7 @@ function draw(){
     }
   }
   for(const b of bs)for(const p of worldRows){
-    const wx=p.x+b.x,wz=p.z+b.z,obs=observedPlant(b.block,p.row,p.plant),stage=obs?.stage||null,model=displayModel(stage,compact,obs?.heightCm??null,p.x);
+    const wx=p.x+b.x,wz=p.z+b.z,obs=observedPlant(b.block,p.row,p.plant),stage=obs?.stage||null,model=displayModel(stage,compact,obs?.heightCm??null);
     const ground=project(wx,0,wz),tip=project(wx,model.height,wz);
     spots.push({...p,wx,wz,model,stage,screen:tip,ground,block:b.block,hit:Math.max(5,Math.min(12,scale*.12+2))});
   }

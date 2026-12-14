@@ -1,7 +1,7 @@
 'use strict';
 // Visual skin only. All geometry, hit testing and record handling live in croquis-3d.js.
 globalThis.DalbuMaterials=Object.freeze({
- create(ctx, invalidate, width, length, roofHeight){
+ create(ctx, invalidate, width, length, roofHeight, shoulderHeight){
   const image=new Image();
   image.onload=invalidate;
   image.src='./referencias/suelo-blender.webp';
@@ -43,15 +43,17 @@ globalThis.DalbuMaterials=Object.freeze({
     line(at(0),'#4a3425a3',Math.max(.72,scale*.021));
     if(highlight)line(at(0,.009),'#ffce61',Math.max(1.4,scale*.027));
   }
-  const rise=roofHeight; // Render silhouette, not a measured height.
-  const shellY=t=>Math.sin(t)*rise;
+  const rise=roofHeight-shoulderHeight; // Render silhouette, not a measured height.
+  const shellY=t=>shoulderHeight+Math.sin(t)*rise;
   const shellX=t=>-Math.cos(t)*W;
-  const modelArc=(bp,z)=>Array.from({length:33},(_,i)=>{const t=Math.PI*i/32;return bp(shellX(t),shellY(t),z);});
+  const modelArc=(bp,z)=>[bp(-W,0,z),...Array.from({length:33},(_,i)=>{const t=Math.PI*i/32;return bp(shellX(t),shellY(t),z);}),bp(W,0,z)];
   const section=(bp,t)=>[bp(shellX(t),shellY(t),-L),bp(shellX(t),shellY(t),L)];
   function frame(bp,scale,cover,front){
     const near=bp(0,0,-L).depth>bp(0,0,L).depth?-L:L;
     if(front){
       if(cover){
+        // Translucent visual surfaces only, with the proportions of the reference photo.
+        for(const x of [-W,W])fill([bp(x,.07,-L),bp(x,shoulderHeight,-L),bp(x,shoulderHeight,L),bp(x,.07,L)],'#8fbca94a');
         for(let j=0;j<12;j++){
           const t=Math.PI*j/12,u=Math.PI*(j+1)/12;
           const [a,b]=section(bp,t),[c,d]=section(bp,u);
@@ -60,6 +62,10 @@ globalThis.DalbuMaterials=Object.freeze({
         }
       }
       const arch=modelArc(bp,near);
+      if(cover){fill(arch,'#beddd225');
+        const door=[bp(-.37,0,near),bp(-.37,1.50,near),bp(.37,1.50,near),bp(.37,0,near)];
+        fill(door,'#a8cbb049');line(door,'#537964a0',Math.max(.65,scale*.020));
+      }
       line(arch,'#2a514a',Math.max(1.15,scale*.047));
       line(arch.map(p=>shift(p,-.18,-.43)),'#d9eee3',Math.max(.65,scale*.017));
       return;
@@ -70,6 +76,7 @@ globalThis.DalbuMaterials=Object.freeze({
       line(arch,'#395951bc',Math.max(.85,scale*.033));
       line(arch.map(p=>shift(p,-.15,-.38)),'#dceae2d9',Math.max(.50,scale*.012));
     }
+    for(const x of [-W,W])line([bp(x,.07,-L),bp(x,.07,L)],'#395951ac',Math.max(.64,scale*.023));
     for(const t of [0,Math.PI*.27,Math.PI*.5,Math.PI*.73,Math.PI]){
       const rail=section(bp,t);
       line(rail,'#395951ac',Math.max(.8,scale*.031));

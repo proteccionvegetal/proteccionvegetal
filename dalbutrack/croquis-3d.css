@@ -19,3 +19,15 @@
 #plant-touch-info button{font:inherit;font-size:.8rem;font-weight:800;min-height:40px;white-space:nowrap;cursor:pointer;padding:0 9px;border:0;border-radius:9px;background:#17583e;color:#fff}
 #plant-touch-info .plant-touch-dismiss{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:1.16rem}
 canvas.plant-pointer:not(.dragging){cursor:pointer}
+
+.gallery-plant{padding:11px 10px 10px;margin:2px 0 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.gallery-plant h2{margin:0 0 4px;font-size:1.01rem}.gallery-plant>p{color:var(--muted);margin:0 0 10px}
+.gallery-layout{display:grid;grid-template-columns:minmax(135px,240px) minmax(145px,1fr);gap:13px}
+.gallery-layout figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+#gallery-portrait{display:block;width:100%;height:auto;aspect-ratio:1;cursor:default;touch-action:auto}
+.gallery-layout figcaption{min-height:59px;padding:7px;font-size:.75rem;color:var(--muted)}
+.gallery-controls label{display:block;color:var(--ink);font-size:.8rem;font-weight:700;margin-bottom:4px}.gallery-controls select{width:100%;min-height:38px;max-width:260px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:9px;padding:4px 7px}
+#gallery-shortcuts{display:flex;flex-wrap:wrap;gap:5px}
+#gallery-shortcuts button{min-height:31px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:700 .78rem system-ui;cursor:pointer}
+#gallery-shortcuts button[aria-pressed=true]{border-color:var(--leaf);outline:1px solid var(--leaf)}
+@media(max-width:490px){.gallery-layout{grid-template-columns:1fr}.gallery-layout figure{max-width:230px}.gallery-controls select{max-width:none}}
