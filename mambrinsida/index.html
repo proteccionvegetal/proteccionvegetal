@@ -170,6 +170,20 @@ body:has(#mam-intro[open]) #unlock:not([hidden]) .unlock-laser path{animation-pl
 #rep-options article>button:first-child{flex:1}
 #run-toolbar{align-items:center;justify-content:space-between;margin:0 0 .45rem}
 #run-label{max-width:100%;white-space:normal}
+.mam-credit{display:flex;align-items:center;gap:.3rem;min-inline-size:0;overflow:hidden}
+.credit-viewport{flex:1;min-inline-size:0;overflow:hidden;container-type:inline-size}
+.credit-track{display:flex;inline-size:max-content;animation:credit-scroll 42s linear infinite}
+.credit-group{display:flex;align-items:center;justify-content:space-around;min-inline-size:100cqi;flex:none;white-space:nowrap}
+.credit-group>span{display:inline-flex;align-items:center;gap:.68rem;padding-inline-start:.68rem}
+.credit-group>span::before{content:"";inline-size:.23rem;block-size:.23rem;border-radius:50%;background:#b6f469;flex:none}
+@keyframes credit-scroll{to{transform:translateX(-50%)}}
+.credit-a11y,#credit-pause{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0;padding:0}
+.credit-pause-label{display:grid;place-items:center;flex:none;inline-size:24px;block-size:24px;color:#d7e9d2;cursor:pointer;border-radius:6px}
+#credit-pause:focus-visible+.credit-pause-label{outline:2px solid #b6f469;outline-offset:-2px}
+#credit-pause:checked~.credit-viewport .credit-track,.credit-viewport:hover .credit-track{animation-play-state:paused}
+.credit-play-icon,.credit-static,#credit-pause:checked+.credit-pause-label .credit-pause-icon{display:none}
+#credit-pause:checked+.credit-pause-label .credit-play-icon{display:block}
+@media(prefers-reduced-motion:reduce){.mam-credit{justify-content:center;min-height:24px}.mam-credit #credit-pause,.credit-pause-label,.credit-viewport{display:none}.credit-static{display:inline}}
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
 #mam-intro:not([open]){display:none}#mam-intro[open]{display:grid;place-items:center;animation:mi-exit var(--mi-duration) linear both}
@@ -286,7 +300,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 </section>
 <dialog id="reading-detail" aria-labelledby="reading-title"><div class="reading-head"><h3 id="reading-title">Detalle de lectura</h3><button id="close-reading" type="button" aria-label="Cerrar detalle">Cerrar</button></div><div id="reading-body"></div></dialog>
 </section></main>
-<p class="msg" id="msg" role="status" aria-live="polite"></p><nav class="nav mam-dock" aria-label="Vistas"><button id="capture" aria-pressed="false"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg><span>Toma de datos</span></button><button id="ledger" aria-pressed="false"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg><span>Tabla <small id="n"></small></span></button></nav><footer class="mam-credit">© 2026 Protección Vegetal · FCA–UNNE</footer></div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p><nav class="nav mam-dock" aria-label="Vistas"><button id="capture" aria-pressed="false"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg><span>Toma de datos</span></button><button id="ledger" aria-pressed="false"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg><span>Tabla <small id="n"></small></span></button></nav><footer class="mam-credit"><input id="credit-pause" type="checkbox"><label class="credit-pause-label" for="credit-pause"><span class="credit-a11y">Pausar la cinta</span><span class="credit-pause-icon" aria-hidden="true">Ⅱ</span><span class="credit-play-icon" aria-hidden="true">▷</span></label><div class="credit-viewport"><div class="credit-track"><span class="credit-group"><span>© 2026 Protección Vegetal · FCA–UNNE</span><span>MambrinCidex</span><span>Ensayos de eficacia de insecticidas</span><span>Lecturas por maceta y hora</span><span>Vivos, muertos y no encontrados</span><span>Comparación con el testigo</span><span>Registro de datos en equipo</span></span><span class="credit-group" aria-hidden="true"><span>© 2026 Protección Vegetal · FCA–UNNE</span><span>MambrinCidex</span><span>Ensayos de eficacia de insecticidas</span><span>Lecturas por maceta y hora</span><span>Vivos, muertos y no encontrados</span><span>Comparación con el testigo</span><span>Registro de datos en equipo</span></span></div></div><span class="credit-static">© 2026 Protección Vegetal · FCA–UNNE</span></footer></div>
 
 <script>
 (()=>{'use strict';
