@@ -508,8 +508,7 @@ body>header{background:linear-gradient(180deg,#192923,#111d17);border-color:#354
  #start>:is(#run-toolbar,.field-hero,.score-strip,.menu-tiles){flex:none}
 }
 .cidex-pot-showcase::before{background:radial-gradient(ellipse at center,#a4e87936 0%,#89b66713 51%,transparent 76%);box-shadow:none}
-.cidex-pot-photo{transform-origin:50% 92%;filter:drop-shadow(0 .22rem .4rem #07110a35);backface-visibility:visible;animation:cidex-pot-turn 10s linear infinite}
-@keyframes cidex-pot-turn{from{transform:perspective(460px) rotateY(0turn)}to{transform:perspective(460px) rotateY(1turn)}}
+.cidex-pot-photo{filter:drop-shadow(0 .22rem .4rem #07110a35)}
 
 /* Three rolling meter pulses, separate from the ordinary panel queue. */
 .score-strip>.score{--meter-turn:0s}
@@ -534,7 +533,7 @@ button:disabled > svg.cidex-button-edge,[aria-disabled="true"] > svg.cidex-butto
  }
 }
 @media(prefers-reduced-motion:reduce){
- .cidex-pot-photo,.score-strip .cidex-meter-edge .cidex-meter-light,button.cidex-edge-on > .cidex-button-edge rect{animation:none!important}
+ .score-strip .cidex-meter-edge .cidex-meter-light,button.cidex-edge-on > .cidex-button-edge rect{animation:none!important}
  .headtools #fs>svg.cidex-button-edge,.ledger-head #sheet-fs>svg.cidex-button-edge{display:none}
 }
 </style><style id="mam-intro-style">
