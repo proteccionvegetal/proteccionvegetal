@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mambrinsida | Registro táctil</title>
+<style>
+:root{color-scheme:dark;--bg:#101c1b;--panel:#1a2b2a;--stroke:#38504f;--txt:#f1faf6;--muted:#b7ceca;--accent:#b8ec77;--warn:#ffd18a;--bad:#ffbdb3;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt)}button,input,select,textarea{font:inherit}button,input,select{min-height:46px}button{cursor:pointer;border:1px solid var(--stroke);border-radius:.65rem;background:#263c3a;color:var(--txt);padding:.53rem .72rem;font-weight:680}button[aria-pressed=true]{background:var(--accent);color:#142416;border-color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(96%,1120px);margin:auto}header{border-bottom:1px solid var(--stroke);background:#152523}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .35rem}header h1{margin:0;font-size:clamp(1.4rem,5.8vw,2.25rem);letter-spacing:-.055em}.eyebrow{font-size:.75rem;color:var(--muted);font-weight:800;letter-spacing:.11em;text-transform:uppercase}.badge{border:1px solid var(--stroke);border-radius:99px;padding:.35rem .62rem;font-size:.78rem;color:var(--accent);text-align:center}.nav{display:flex;gap:.45rem;padding:.8rem .25rem}.nav button{flex:1}.card{background:var(--panel);border:1px solid var(--stroke);border-radius:1rem;padding:clamp(.65rem,3vw,1.25rem);margin:0 .25rem .7rem}h2,h3,p{margin:.25rem 0 .55rem}h2{font-size:1.24rem;letter-spacing:-.025em}h3{font-size:1rem;color:var(--muted)}p,li{line-height:1.45}.muted{color:var(--muted);font-size:.9rem}
+.cluster{display:flex;flex-wrap:wrap;gap:.38rem}.pots{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}.setup{display:grid;gap:1rem}.time,.formrow{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem}label{display:grid;gap:.26rem;font-size:.87rem;color:var(--muted);font-weight:700}input,select,textarea{background:#102320;color:var(--txt);border:1px solid var(--stroke);border-radius:.55rem;padding:.5rem .65rem;max-width:100%}#moment{width:8.5rem}.insects{display:grid;gap:.48rem}.bug{display:grid;gap:.35rem;padding:.45rem 0;border-top:1px solid var(--stroke)}.bug:first-child{border:0}.buglegend{font-size:.88rem;font-weight:750}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}.choices button,.position button{padding:.38rem .28rem;font-size:.83rem}.position{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}.choices [data-v=dead][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}.choices [data-v=missing][aria-pressed=true]{background:var(--warn);border-color:var(--warn)}.position [aria-pressed=true]{background:#a6e7de;border-color:#a6e7de}.counts{display:flex;gap:.3rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.counts span{background:#142321;border-radius:.4rem;padding:.24rem .42rem}.bar{position:sticky;bottom:0;background:#0f1c1bf7;border-top:1px solid var(--stroke);padding:.46rem max(2vw,.4rem) calc(.46rem + env(safe-area-inset-bottom));z-index:2}.bar .wrap{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center}.primary{background:var(--accent);color:#142416;border-color:var(--accent)}.msg{min-height:1.45em;margin:.18rem .35rem .45rem;color:var(--warn);font-size:.88rem}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:860px}th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--stroke)}thead th{color:var(--muted);font-size:.87rem}td{font-size:.89rem}td button{min-height:42px}details{margin:.4rem 0}summary{cursor:pointer;color:var(--accent);padding:.3rem 0}textarea{width:100%;min-height:54px}#nota{margin-top:.2rem}details:not([open]) textarea{display:none}.stat{flex:1 0 8rem}.shadow{background:#292a21;color:var(--warn);border:1px solid #6c5635;padding:.65rem;border-radius:.7rem;margin:.6rem .25rem 0;font-size:.88rem}#saved h2{margin-bottom:.8rem}
+@media(min-width:760px){.setup{grid-template-columns:1.3fr 1fr 1fr}.bug{grid-template-columns:6rem 1fr 1fr;align-items:center}.nav{max-width:600px}}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="wrap"><div><span class="eyebrow">Ensayo de insecticidas</span><h1>Mambrinsida</h1></div><span class="badge">Prueba local</span></div></header>
+<div class="wrap"><p class="shadow">Versión de prueba: guarda en este navegador. Todavía no comparte datos entre teléfonos.</p>
+<nav class="nav" aria-label="Vistas"><button id="capture" aria-pressed="true">Nueva lectura</button><button id="ledger" aria-pressed="false">Ver planilla <span id="n"></span></button></nav>
+<main><section id="entry" aria-label="Cargar lectura">
+<div class="card setup">
+<div><h3>1. Tratamiento</h3><div class="cluster" id="treatments"></div><details><summary>Editar nombres o agregar un insecticida</summary><div class="formrow"><label>Nombre<input id="name" maxlength="45" placeholder="Insecticida 1"></label><button id="rename">Renombrar elegido</button><button id="add">Agregar</button></div></details></div>
+<div><h3>2. Maceta</h3><div class="pots" id="pots"></div></div>
+<div><h3>3. Tiempo desde el inicio</h3><div class="time"><label>Tiempo<input id="moment" type="number" min="0" step="1" max="99999" inputmode="numeric" placeholder="Ej.: 2"></label><label>Unidad<select id="unit"><option value="60">Horas</option><option value="1">Minutos</option></select></label></div></div>
+</div>
+<div class="card"><h2>4. Revisá los 5 insectos</h2><p class="muted">Si ves cuatro, marcá el quinto como «No encontrado». No lo anotes como muerto. Si la ubicación de un insecto visto no se pudo determinar, tocá «No anotada».</p>
+<div id="insects" class="insects"></div>
+<details><summary>Agregar una nota (opcional)</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details>
+</div></section>
+<section id="saved" class="card" hidden aria-labelledby="table-title"><h2 id="table-title">Planilla de lecturas</h2><div class="formrow"><label>Filtrar por tratamiento<select id="filter"></select></label><button id="csv">Descargar CSV</button></div><p id="empty" class="muted"></p><div class="scroll" tabindex="0" role="region" aria-label="Tabla de lecturas"><table><thead><tr><th>Tratamiento</th><th>Maceta</th><th>Tiempo</th><th>Vivos</th><th>Muertos</th><th>No encontrados</th><th>En planta</th><th>Fuera</th><th>Ubic. no anotada</th><th>Insectos 1–5</th><th>Registro</th><th>Nota</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
+<p class="msg" id="msg" role="status" aria-live="polite"></p></div>
+<div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), key='mambrinsida-demo-v1', bytxt={alive:'Vivo',dead:'Muerto',missing:'No encontrado',on:'En planta',off:'Fuera',unknown:'No anotada'};
+const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,name:'Insecticida '+i}))],r:[]});
+const blank=()=>Array.from({length:5},()=>({s:'',p:''}));
+let db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='entry';
+function read(){const raw=localStorage.getItem(key);if(!raw)return defaults();const x=JSON.parse(raw);if(!Array.isArray(x.t)||!x.t.length||!Array.isArray(x.r))throw Error('Respaldo inválido');return x}
+function persist(x){localStorage.setItem(key,JSON.stringify(x));db=x}
+try{db=read()}catch(e){corrupt=true}
+const tell=s=>{$('msg').textContent=s};
+const el=(tag,txt)=>{const x=document.createElement(tag);if(txt!=null)x.textContent=txt;return x};
+const btn=(txt,fn,pressed)=>{const b=el('button',txt);b.type='button';if(pressed!=null)b.setAttribute('aria-pressed',String(pressed));b.addEventListener('click',fn);return b};
+const uid=()=>crypto.randomUUID();
+const name=id=>db.t.find(t=>t.id===id)?.name||'Sin nombre';
+const keyOf=(t,p,m)=>[t,p,m].join('|');
+const krecord=x=>keyOf(x.t,x.p,x.m);
+const time=m=>m===0?'0 h':(m>=60?Math.floor(m/60)+' h':'')+(m%60?(m>=60?' ':'')+m%60+' min':'');
+function count(v){return {alive:v.filter(x=>x.s==='alive').length,dead:v.filter(x=>x.s==='dead').length,missing:v.filter(x=>x.s==='missing').length,on:v.filter(x=>x.p==='on').length,off:v.filter(x=>x.p==='off').length,unknown:v.filter(x=>x.p==='unknown').length}}
+function updateCounts(){const c=count(bugs);$('counts').replaceChildren(...[c.alive+' vivos',c.dead+' muertos',c.missing+' no encontrados'].map(x=>el('span',x)))}
+function changeSelection(t,p){if((t===treatment&&p===pot))return;if((treatment&&t!==treatment||pot&&p!==pot)&&(editing||bugs.some(b=>b.s)||$('nota').value.trim())){if(!window.confirm('Hay una lectura sin guardar. ¿Descartarla para cambiar la selección?'))return;editing='';bugs=blank();$('nota').value='';paintBugs()}treatment=t;pot=p;paintChoices()}
+function paintChoices(){
+ $('treatments').replaceChildren(...db.t.map(t=>btn(t.name,()=>changeSelection(t.id,pot),treatment===t.id)));
+ $('pots').replaceChildren(...[1,2,3,4,5].map(n=>{const b=btn(n,()=>changeSelection(treatment,n),pot===n);b.setAttribute('aria-label','Maceta '+n);return b}));
+ const f=$('filter').value;const o=(value,text)=>{const a=el('option',text);a.value=value;return a};$('filter').replaceChildren(o('','Todos'),...db.t.map(t=>o(t.id,t.name)));$('filter').value=f;
+}
+function paintBug(row,n){const x=bugs[n];row.textContent='';
+ const label=el('div','Insecto '+(n+1));label.className='buglegend';row.append(label);
+ const ss=el('div');ss.className='choices';ss.setAttribute('role','group');ss.setAttribute('aria-label','Estado del insecto '+(n+1));
+ for(const s of ['alive','dead','missing']){const b=btn(bytxt[s],()=>{const old=x.s;x.s=s;if(s==='missing'||old==='missing')x.p='';paintBug(row,n);row.querySelector('[data-v='+s+']').focus({preventScroll:true});updateCounts()},x.s===s);b.dataset.v=s;ss.append(b)}
+ row.append(ss);
+ const ps=el('div');ps.className='position';ps.setAttribute('role','group');ps.setAttribute('aria-label','Ubicación del insecto '+(n+1));
+ if(x.s==='missing'||!x.s){const p=el('span',x.s==='missing'?'Ubicación: no aplica':'Elegí el estado');p.className='muted';p.style.gridColumn='1/-1';ps.append(p)}
+ else for(const p of ['on','off','unknown']){const b=btn(bytxt[p],()=>{x.p=p;paintBug(row,n);row.querySelector('[data-v='+p+']').focus({preventScroll:true});updateCounts()},x.p===p);b.dataset.v=p;ps.append(b)}
+ row.append(ps);
+}
+function paintBugs(){$('insects').textContent='';bugs.forEach((_,n)=>{const row=el('article');row.className='bug';paintBug(row,n);$('insects').append(row)});updateCounts()}
+const visibleRows=()=>db.r.filter(r=>!$('filter').value||r.t===$('filter').value).sort((a,b)=>a.m-b.m||name(a.t).localeCompare(name(b.t),'es',{numeric:true})||a.p-b.p);
+const one=x=>bytxt[x.s]+(x.p?' · '+bytxt[x.p]:'');
+function rowValues(x){const c=count(x.b);return [name(x.t),x.p,time(x.m),c.alive,c.dead,c.missing,c.on,c.off,c.unknown,x.b.map((b,j)=>(j+1)+': '+one(b)).join(' / '),new Date(x.date).toLocaleString('es-AR'),x.note]}
+function paintRows(){const rows=visibleRows();$('n').textContent=db.r.length?'('+db.r.length+')':'';$('empty').textContent=rows.length?rows.length+' lecturas en vista. Horario = tiempo transcurrido desde el inicio.':'No hay lecturas para mostrar.';$('csv').disabled=!rows.length;
+ $('rows').replaceChildren(...rows.map(x=>{const tr=el('tr');rowValues(x).forEach(v=>tr.append(el('td',v)));const td=el('td');td.append(btn('Editar',()=>{editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));$('moment').value=x.m%60===0?x.m/60:x.m;$('unit').value=x.m%60===0?'60':'1';$('nota').value=x.note||'';paintChoices();paintBugs();show('entry');tell('Editando la lectura de '+name(x.t)+', maceta '+x.p+'.')}));tr.append(td);return tr}));
+}
+function show(mode){view=mode;$('entry').hidden=mode!=='entry';$('savebar').hidden=mode!=='entry';$('saved').hidden=mode!=='saved';$('capture').setAttribute('aria-pressed',mode==='entry');$('ledger').setAttribute('aria-pressed',mode==='saved');paintRows();window.scrollTo(0,0);if(mode==='saved')$('table-title').scrollIntoView({block:'nearest'})}
+function simplePositiveInteger(v){return /^\d{1,5}$/.test(String(v).trim())}
+function validate(t,p,v,u,b){if(!t||!p)return 'Elegí tratamiento y maceta.';if(!simplePositiveInteger(v))return 'Ingresá el tiempo transcurrido como número entero (0 también vale).';if(!['1','60'].includes(u))return 'Elegí horas o minutos.';const l=b.findIndex(x=>!x.s||(x.s!=='missing'&&!x.p));return l<0?'':'Completá el estado y, si corresponde, la ubicación del insecto '+(l+1)+'.'}
+function save(){
+ if(corrupt)return tell('No se puede escribir en el almacenamiento del navegador.');
+ const v=$('moment').value,u=$('unit').value, err=validate(treatment,pot,v,u,bugs);if(err)return tell(err);
+ const m=Number(v)*Number(u), row={id:editing||uid(),t:treatment,p:pot,m,b:bugs.map(b=>({...b})),date:new Date().toISOString(),note:$('nota').value.trim()};
+ try{const x=read();
+ if(!x.t.some(t=>t.id===treatment))return tell('No existe ese tratamiento.');
+ if(x.r.some(r=>r.id!==row.id&&krecord(r)===krecord(row)))return tell('Ya existe una lectura para esta maceta y horario. Abrila en la planilla para corregirla.');
+ const at=x.r.findIndex(r=>r.id===row.id);
+ if(editing&&at<0)return tell('No se encontró la lectura que querés editar.');
+ if(at<0)x.r.push(row);else x.r[at]=row;
+ persist(x);editing='';bugs=blank();$('nota').value='';
+ const next=Array.from({length:5},(_,k)=>k+1).filter(k=>k>pot).find(k=>!x.r.some(r=>krecord(r)===keyOf(treatment,k,m)));pot=next||0;
+ paintChoices();paintBugs();paintRows();
+ tell('Lectura guardada. '+(next?'Siguiente: maceta '+next+'.':'Elegí otra maceta, tratamiento u horario.'));
+ }catch(e){tell('No se pudo guardar. Revisá si el navegador permite almacenar datos.')}
+}
+function mutateName(add){const n=$('name').value.trim();if(!n)return tell('Escribí el nombre del insecticida.');if(!add&&(!treatment||treatment==='t0'))return tell('Elegí un insecticida para renombrar.');try{if(corrupt)throw Error();const x=read();if(x.t.some(t=>t.id!==(add?'':treatment)&&t.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))return tell('Ya hay un tratamiento con ese nombre.');const id=add?uid():treatment;if(add)x.t.push({id,name:n});else x.t.find(t=>t.id===id).name=n;persist(x);treatment=id;$('name').value='';paintChoices();paintRows();tell('Tratamiento guardado.')}catch(e){tell('No se pudo guardar el nombre.')}}
+function csvCell(x){let s=String(x??'');if(/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function exportCsv(){const rows=visibleRows();if(!rows.length)return;const cols=['Tratamiento','Maceta','Momento_min','Vivos','Muertos','No_encontrados','En_planta','Fuera','Ubic_no_anotada',...[1,2,3,4,5].flatMap(j=>['Insecto_'+j+'_Estado','Insecto_'+j+'_Ubicacion']),'Fecha_UTC','Nota'];
+ const out=rows.map(r=>{const c=count(r.b);return [name(r.t),r.p,r.m,c.alive,c.dead,c.missing,c.on,c.off,c.unknown,...r.b.flatMap(b=>[bytxt[b.s],bytxt[b.p]||'']),r.date,r.note]});
+ const link=el('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+[cols,...out].map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='mambrinsida-lecturas.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+ $('save').addEventListener('click',save);$('rename').addEventListener('click',()=>mutateName(false));$('add').addEventListener('click',()=>mutateName(true));$('csv').addEventListener('click',exportCsv);$('filter').addEventListener('change',paintRows);
+ $('capture').addEventListener('click',()=>{if(editing){editing='';bugs=blank();$('nota').value='';paintBugs();tell('Edición descartada. Podés iniciar otra lectura.')}show('entry')});$('ledger').addEventListener('click',()=>show('saved'));
+ window.addEventListener('storage',e=>{if(e.key===key){try{db=read();paintChoices();paintRows()}catch(err){tell('No se pudo leer el cambio del otro tab.')}}});
+ paintChoices();paintBugs();paintRows();if(corrupt)tell('No se pudo leer el respaldo local; no se sobrescribió.');
+})();
+</script></body></html>
