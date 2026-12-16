@@ -78,10 +78,10 @@ label{font-size:.87rem;color:#c7d6c8;font-weight:650}
 .unlock-intro{text-align:center}.unlock-intro .brand-mark{width:68px;height:68px;margin:0 auto .27rem;filter:drop-shadow(0 0 15px #b0f05c34)}
 /* Barrido de acceso: sigue el contorno real del emblema. */
 .unlock-laser path{stroke:#eaffc8;stroke-width:1.45;stroke-linecap:round;stroke-dasharray:12 100;stroke-dashoffset:13;opacity:0;filter:drop-shadow(0 0 1.4px #b7ff69)}
-#unlock:not([hidden]) .unlock-laser path{animation:unlock-laser-sweep 5.6s linear infinite}
+#unlock:not([hidden]) .unlock-laser path{animation:unlock-laser-sweep 8.4s linear infinite;animation-timing-function:cubic-bezier(.32,0,.68,1)}
 #unlock:not([hidden]) .unlock-laser .unlock-leaf{animation-delay:.23s}
 body:has(#mam-intro[open]) #unlock:not([hidden]) .unlock-laser path{animation-play-state:paused}
-@keyframes unlock-laser-sweep{0%{opacity:0;stroke-dashoffset:13}3%{opacity:1;stroke-dashoffset:2}33%{opacity:1;stroke-dashoffset:-96}37%,100%{opacity:0;stroke-dashoffset:-101}}
+@keyframes unlock-laser-sweep{0%,5%{opacity:0;stroke-dashoffset:13}16%{opacity:.60}28%{opacity:.86}40%{opacity:.70}56%,100%{opacity:0;stroke-dashoffset:-101}}
 @media(prefers-reduced-motion:reduce){#unlock .unlock-laser{display:none}}
 .unlock-intro h2{font-size:clamp(1.4rem,5vw,1.8rem);line-height:1.1;letter-spacing:-.045em;margin:.27rem 0}
 #team-unlock{display:grid;gap:.52rem;margin:.8rem auto 0;max-width:25rem}
@@ -268,7 +268,7 @@ button:disabled > svg.cidex-edge,[aria-disabled="true"] > svg.cidex-edge{display
 .score-ring.cidex-edge-host > svg.cidex-edge{opacity:1;--cidex-edge-peak:.95;--cidex-edge-hold:.87}
 .score-ring .cidex-edge-tail{stroke:#baff6d;stroke-width:1.55;filter:blur(.42px) drop-shadow(0 0 1.45px #a6ed61)}
 .score-ring .cidex-edge-tip{stroke:#f0ffd2;stroke-width:1.15;filter:drop-shadow(0 0 1.1px #d9ff91)}
-@keyframes cidex-edge-sweep{0%{opacity:0;stroke-dashoffset:13}11%{opacity:var(--cidex-edge-peak,.31)}77%{opacity:var(--cidex-edge-hold,.28)}100%{opacity:0;stroke-dashoffset:-104}}
+@keyframes cidex-edge-sweep{0%{stroke-dashoffset:13}100%{stroke-dashoffset:-105}}
 @media(prefers-reduced-motion:reduce){.cidex-edge-host > svg.cidex-edge{display:none}.cidex-edge rect{animation:none}}
 
 /* The three counters use lit segments rather than the ordinary perimeter trace. */
@@ -517,7 +517,7 @@ body>header{background:linear-gradient(180deg,#192923,#111d17);border-color:#354
 .score-strip .cidex-meter-edge .cidex-meter-light{
  animation:cidex-meter-quick 5.7s ease-in-out calc(var(--meter-turn,0s) + var(--meter-delay,0s)) infinite
 }
-@keyframes cidex-meter-quick{0%,3%{opacity:0}12%,24%{opacity:.95}30%,100%{opacity:0}}
+@keyframes cidex-meter-quick{0%,2%{opacity:.02}9%{opacity:.23}17%{opacity:.78}21%{opacity:.89}28%{opacity:.32}36%,100%{opacity:.02}}
 
 /* Buttons use the same green, segmented on/off highlights as the meters. */
 button.cidex-edge-host > svg.cidex-button-edge{opacity:.74}
@@ -525,7 +525,7 @@ button.cidex-edge-host > svg.cidex-button-edge{opacity:.74}
 .cidex-button-edge .cidex-edge-tip{stroke:#e2ffa5;stroke-width:.88;stroke-dasharray:4 12 3 31 2 68;stroke-dashoffset:8;filter:drop-shadow(0 0 1px #b7ee76)}
 button.cidex-edge-on > .cidex-button-edge rect{animation:cidex-button-lights 10.8s ease-in-out both}
 button.cidex-edge-on > .cidex-button-edge .cidex-edge-tip{animation-delay:.14s}
-@keyframes cidex-button-lights{0%,44%,53%,100%{opacity:0}12%,28%{opacity:.67}67%,78%{opacity:.52}}
+@keyframes cidex-button-lights{0%,6%{opacity:.04}17%{opacity:.22}31%{opacity:.70}48%{opacity:.76}68%{opacity:.46}84%{opacity:.16}100%{opacity:.04}}
 button:disabled > svg.cidex-button-edge,[aria-disabled="true"] > svg.cidex-button-edge{display:none}
 @media(max-width:530px){
  .headtools #fs>svg.cidex-button-edge,.ledger-head #sheet-fs>svg.cidex-button-edge{
@@ -535,6 +535,36 @@ button:disabled > svg.cidex-button-edge,[aria-disabled="true"] > svg.cidex-butto
 @media(prefers-reduced-motion:reduce){
  .score-strip .cidex-meter-edge .cidex-meter-light,button.cidex-edge-on > .cidex-button-edge rect{animation:none!important}
  .headtools #fs>svg.cidex-button-edge,.ledger-head #sheet-fs>svg.cidex-button-edge{display:none}
+}
+
+/* El núcleo de la luz coincide con la línea del borde del control. */
+.cidex-edge-host > svg.cidex-edge:not(.cidex-meter-edge){
+ inset:calc(0px - var(--edge-top,0px)) calc(0px - var(--edge-right,0px)) calc(0px - var(--edge-bottom,0px)) calc(0px - var(--edge-left,0px));
+ width:calc(100% + var(--edge-left,0px) + var(--edge-right,0px));height:calc(100% + var(--edge-top,0px) + var(--edge-bottom,0px));
+ overflow:visible;border-radius:0;
+ --edge-trace-x:calc(var(--edge-left,0px)/2);--edge-trace-y:calc(var(--edge-top,0px)/2);
+ --edge-trace-r:calc(var(--edge-right,0px)/2);--edge-trace-b:calc(var(--edge-bottom,0px)/2);
+ --edge-trace-radius:max(0px,calc(var(--cidex-edge-radius,.6rem) - var(--edge-trace-x)));
+}
+.cidex-edge-host > svg.cidex-edge.cidex-inset-edge:not(.cidex-meter-edge){
+ inset:0;width:100%;height:100%;
+ --edge-trace-x:.18px;--edge-trace-y:.18px;--edge-trace-r:.18px;--edge-trace-b:.18px;
+ --edge-trace-radius:max(0px,calc(var(--cidex-edge-radius,.6rem) - var(--edge-left,0px)));
+}
+.cidex-edge rect{x:var(--edge-trace-x,.35px);y:var(--edge-trace-y,.35px);width:calc(100% - var(--edge-trace-x,.35px) - var(--edge-trace-r,.35px));height:calc(100% - var(--edge-trace-y,.35px) - var(--edge-trace-b,.35px));rx:var(--edge-trace-radius,.6rem)}
+.cidex-edge-tail,.cidex-button-edge .cidex-edge-tail{stroke:#9add6b;stroke-width:1.65;filter:blur(.82px)}
+.cidex-edge-tip,.cidex-button-edge .cidex-edge-tip{stroke:#dafbab;stroke-width:.83;filter:drop-shadow(0 0 1.35px #acf279)}
+.cidex-edge-on > .cidex-edge:not(.cidex-button-edge) rect{animation:cidex-edge-sweep 10.8s linear both,cidex-neon-envelope 10.8s cubic-bezier(.36,0,.64,1) both}
+@keyframes cidex-neon-envelope{0%,7%{opacity:0}20%{opacity:.16}39%,53%{opacity:.56}70%{opacity:.32}88%{opacity:.08}100%{opacity:0}}
+button.cidex-edge-on > .cidex-button-edge rect{animation-timing-function:cubic-bezier(.37,0,.63,1)}
+@media(max-width:530px){
+ .headtools #fs>svg.cidex-button-edge:not(.cidex-meter-edge),.ledger-head #sheet-fs>svg.cidex-button-edge:not(.cidex-meter-edge){
+  inset:7px 5px;width:calc(100% - 10px);height:calc(100% - 14px);
+  --edge-trace-x:.5px;--edge-trace-y:.5px;--edge-trace-r:.5px;--edge-trace-b:.5px;--edge-trace-radius:.40rem
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .cidex-edge-on > .cidex-edge:not(.cidex-button-edge) rect{animation:none}
 }
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
@@ -600,14 +630,14 @@ button:disabled > svg.cidex-button-edge,[aria-disabled="true"] > svg.cidex-butto
 .mh-solid{animation:mh-emblem-light 14s ease-in-out infinite}
 @keyframes mh-emblem-light{0%,7%,100%{opacity:1}10%,13%{opacity:.12}22%{opacity:1}}
 body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{animation-play-state:paused}
-@keyframes mh-glint{0%{opacity:0;stroke-dashoffset:11}1%{opacity:1;stroke-dashoffset:0}8%{opacity:1;stroke-dashoffset:-92}9%,12%{opacity:0;stroke-dashoffset:-103}13%{opacity:0;stroke-dashoffset:11}14%{opacity:1;stroke-dashoffset:0}22%{opacity:1;stroke-dashoffset:-92}23%,61%{opacity:0;stroke-dashoffset:-103}62%{opacity:0;stroke-dashoffset:11}63%{opacity:1;stroke-dashoffset:0}70%{opacity:1;stroke-dashoffset:-92}71%,100%{opacity:0;stroke-dashoffset:-103}}
+@keyframes mh-glint{0%{opacity:0;stroke-dashoffset:11}3%{opacity:.64}6%{opacity:.78}10%,12%{opacity:0;stroke-dashoffset:-103}13%{opacity:0;stroke-dashoffset:11}16%{opacity:.68}19%{opacity:.78}23%,60%{opacity:0;stroke-dashoffset:-103}61%{opacity:0;stroke-dashoffset:11}65%{opacity:.67}68%{opacity:.81}73%,100%{opacity:0;stroke-dashoffset:-103}}
 @keyframes mi-exit{0%,94%{opacity:1}100%{opacity:0}}
 @keyframes mi-camera{0%{transform:scale(1.12) translateY(3px)}100%{transform:scale(.96) translateY(-3px)}}
 @keyframes mi-depth{0%{transform:scale(.82)}100%{transform:scale(1.25)}}
 @keyframes mi-trace{0%,6%{stroke-dashoffset:100}27%,43%{stroke-dashoffset:0}44%,83%{stroke-dashoffset:100}95%,100%{stroke-dashoffset:0}}
-@keyframes mi-spark{0%,6%{opacity:0;stroke-dashoffset:2.3}6.2%{opacity:1;stroke-dashoffset:0}26.9%{opacity:1;stroke-dashoffset:-98}27%,82.9%{opacity:0;stroke-dashoffset:-100}83%{opacity:0;stroke-dashoffset:2.3}83.3%{opacity:1;stroke-dashoffset:0}94.7%{opacity:1;stroke-dashoffset:-98}95%,100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes mi-spark{0%,6%{opacity:0;stroke-dashoffset:3}12%{opacity:.73}20%{opacity:.87}27%,82%{opacity:0;stroke-dashoffset:-100}83%{opacity:0;stroke-dashoffset:3}87%{opacity:.70}91%{opacity:.83}96%,100%{opacity:0;stroke-dashoffset:-100}}
 @keyframes mi-trace-leaf{0%,20%{stroke-dashoffset:100}27%,43%{stroke-dashoffset:0}44%,89%{stroke-dashoffset:100}95%,100%{stroke-dashoffset:0}}
-@keyframes mi-spark-leaf{0%,20%{opacity:0;stroke-dashoffset:2.3}20.2%{opacity:1;stroke-dashoffset:0}26.9%{opacity:1;stroke-dashoffset:-98}27%,88.9%{opacity:0;stroke-dashoffset:-100}89%{opacity:0;stroke-dashoffset:2.3}89.3%{opacity:1;stroke-dashoffset:0}94.7%{opacity:1;stroke-dashoffset:-98}95%,100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes mi-spark-leaf{0%,18%{opacity:0;stroke-dashoffset:3}21%{opacity:.61}24%{opacity:.80}28%,88%{opacity:0;stroke-dashoffset:-100}89%{opacity:0;stroke-dashoffset:3}91%{opacity:.59}94%{opacity:.74}97%,100%{opacity:0;stroke-dashoffset:-100}}
 @keyframes mi-outline{0%,30%{opacity:1}42%,81%{opacity:0}84%,95%{opacity:1}100%{opacity:0}}
 @keyframes mi-solid{0%,27%{opacity:0}37%,88%{opacity:1}98%,100%{opacity:.13}}
 @media(prefers-reduced-motion:reduce){#mam-intro[open]{display:none}#mam-intro *,.mh-word,.mh-glint{animation:none!important}.mh-glint{opacity:0}}
@@ -1225,6 +1255,7 @@ $('team-remember').addEventListener('click',remember);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const make=name=>document.createElementNS(ns,name);
  let timer=0,current=null,cursor=0;
+ let geometryFrame=0;
  const enabled=n=>n.isConnected&&!n.disabled&&n.getAttribute('aria-disabled')!=='true';
  function finish(){if(current)current.classList.remove('cidex-edge-on');current=null;}
  function stop(){clearTimeout(timer);timer=0;finish();}
@@ -1241,6 +1272,22 @@ $('team-remember').addEventListener('click',remember);
   if(current&&!visible.has(current))stop();
   schedule();
  },{threshold:0}):null;
+ function syncGeometry(node,svg,style=getComputedStyle(node)){
+  const edges=Object.fromEntries(['Top','Right','Bottom','Left'].map(k=>[k,parseFloat(style['border'+k+'Width'])||0]));
+  const clipped=style.overflowX!=='visible'||style.overflowY!=='visible';
+  svg.classList.toggle('cidex-inset-edge',clipped);
+  for(const [key,v] of Object.entries(edges))svg.style.setProperty('--edge-'+key.toLowerCase(),v+'px');
+  svg.style.setProperty('--cidex-edge-radius',style.borderTopLeftRadius.split(' ')[0]||'.6rem');
+ }
+ function syncVisibleGeometry(){
+  cancelAnimationFrame(geometryFrame);
+  geometryFrame=requestAnimationFrame(()=>{
+   for(const node of document.querySelectorAll('.cidex-edge-host')){
+    const svg=mounted.get(node);
+    if(svg&&!node.matches('.score-ring')&&node.getClientRects().length)syncGeometry(node,svg);
+   }
+  });
+ }
  function mount(node){
   const known=mounted.get(node);
   if(known&&known.parentNode===node)return;
@@ -1249,7 +1296,7 @@ $('team-remember').addEventListener('click',remember);
   node.classList.add('cidex-edge-host');
   const svg=make('svg');svg.setAttribute('class','cidex-edge');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
   if(node.matches('button'))svg.classList.add('cidex-button-edge');
-  svg.style.setProperty('--cidex-edge-radius',style.borderTopLeftRadius.split(' ')[0]||'.6rem');
+  syncGeometry(node,svg,style);
   if(node.matches('.score-ring')){
    svg.classList.add('cidex-meter-edge');svg.setAttribute('viewBox','0 0 48 48');
    const xy=deg=>{const a=deg*Math.PI/180;return (24+21.3*Math.sin(a)).toFixed(2)+' '+(24-21.3*Math.cos(a)).toFixed(2);};
@@ -1289,6 +1336,8 @@ $('team-remember').addEventListener('click',remember);
  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-disabled','disabled']});
  reduced.addEventListener?.('change',()=>{stop();schedule();});
  document.addEventListener('visibilitychange',()=>{stop();schedule();});
+ window.addEventListener('resize',syncVisibleGeometry,{passive:true});
+ document.addEventListener('fullscreenchange',syncVisibleGeometry);
 })();
 </script>
 <script>
