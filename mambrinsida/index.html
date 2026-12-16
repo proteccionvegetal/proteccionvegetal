@@ -250,6 +250,19 @@ body:has(#mam-intro[open]) #unlock:not([hidden]) .unlock-laser path{animation-pl
 @keyframes ft-tagolab-orbitar{0%{offset-distance:0%;opacity:0}6%,46%{opacity:1}54%,100%{offset-distance:100%;opacity:0}}
 @keyframes ft-mark-in{from{opacity:0;transform:translateY(6.8px) scale(.58) rotate(-13deg)}to{opacity:1;transform:none}}
 @keyframes ft-orbit{from{transform:rotate(-100deg)}to{transform:rotate(270deg)}}
+
+/* These overlays only decorate; the controls retain their native hit areas. */
+.cidex-edge-anchor{position:relative}
+.cidex-edge-host > svg.cidex-edge{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;z-index:3;overflow:hidden;pointer-events:none;border-radius:inherit;opacity:.86}
+.cidex-edge rect{fill:none;x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:var(--cidex-edge-radius, .6rem);vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:0;animation:cidex-edge-sweep var(--cidex-edge-period, 7s) linear var(--cidex-edge-delay, 0s) infinite;animation-play-state:paused}
+.cidex-edge-on > .cidex-edge rect{animation-play-state:running}
+.cidex-edge-tail{stroke:#a9f45c;stroke-width:1.1;stroke-dasharray:13 100;filter:drop-shadow(0 0 1.25px #a9f45c)}
+.cidex-edge-tip{stroke:#ecffc6;stroke-width:.85;stroke-dasharray:2.6 110;filter:drop-shadow(0 0 1.05px #d8ff86)}
+button.cidex-edge-host > svg.cidex-edge{opacity:.55}
+button.cidex-edge-host:is(:hover,:focus-visible) > svg.cidex-edge{opacity:.94}
+button:disabled > svg.cidex-edge,[aria-disabled="true"] > svg.cidex-edge{display:none}
+@keyframes cidex-edge-sweep{0%{opacity:0;stroke-dashoffset:13}3%{opacity:.9;stroke-dashoffset:7}37%{opacity:.9;stroke-dashoffset:-93}43%,100%{opacity:0;stroke-dashoffset:-104}}
+@media(prefers-reduced-motion:reduce){.cidex-edge-host > svg.cidex-edge{display:none}.cidex-edge rect{animation:none}}
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
 #mam-intro:not([open]){display:none}#mam-intro[open]{display:grid;place-items:center;animation:mi-exit var(--mi-duration) linear both}
@@ -932,4 +945,48 @@ $('team-remember').addEventListener('click',remember);
  }
  motion.addEventListener?.('change',refresh);document.addEventListener('visibilitychange',refresh);refresh();
 })();
-</script></body></html>
+</script><script>
+(()=>{
+ const selector='button,.card,.field-hero,.ledger-card,.ledger-table,.mstats-table,#previous,.score-ring,#reading-detail';
+ const ns='http://www.w3.org/2000/svg',mounted=new WeakMap();
+ let index=0;
+ const intersection='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries) entry.target.classList.toggle('cidex-edge-on',entry.isIntersecting);
+ },{threshold:0}):null;
+ const make=name=>document.createElementNS(ns,name);
+ function mount(node){
+  const known=mounted.get(node);
+  if(known && known.parentNode===node)return;
+  const style=getComputedStyle(node);
+  if(style.position==='static')node.classList.add('cidex-edge-anchor');
+  node.classList.add('cidex-edge-host');
+  const svg=make('svg');svg.setAttribute('class','cidex-edge');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+  svg.style.setProperty('--cidex-edge-radius',style.borderTopLeftRadius.split(' ')[0]||'.6rem');
+  svg.style.setProperty('--cidex-edge-period',node.matches('button')?'7.3s':'6.4s');
+  svg.style.setProperty('--cidex-edge-delay',((index++%9)*.29)+'s');
+  for(const cl of ['cidex-edge-tail','cidex-edge-tip']){
+   const rect=make('rect');rect.setAttribute('class',cl);rect.setAttribute('pathLength','100');rect.setAttribute('x','1');rect.setAttribute('y','1');rect.setAttribute('width','100%');rect.setAttribute('height','100%');svg.append(rect);
+  }
+  mounted.set(node,svg);node.append(svg);
+  if(intersection)intersection.observe(node);else node.classList.add('cidex-edge-on');
+ }
+ function scan(node){
+  if(node.nodeType!==1)return;
+  if(node.matches(selector))mount(node);
+  for(const target of node.querySelectorAll(selector))mount(target);
+ }
+ scan(document.body);
+ new MutationObserver(records=>{
+  for(const record of records){
+   if(record.target.nodeType===1&&record.target.matches(selector))mount(record.target);
+   for(const n of record.addedNodes)scan(n);
+   if(intersection)for(const n of record.removedNodes){
+    if(n.nodeType!==1||n.isConnected)continue;
+    if(n.matches(selector)){intersection.unobserve(n);mounted.get(n)?.remove();mounted.delete(n);}
+    for(const el of n.querySelectorAll(selector)){intersection.unobserve(el);mounted.get(el)?.remove();mounted.delete(el);}
+   }
+  }
+ }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body></html>
