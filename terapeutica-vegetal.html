@@ -1,3 +1,83 @@
 <!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terapéutica vegetal · FCA UNNE</title><link rel="stylesheet" href="portal.css"></head><body><header><div class="strip"><div class="wrap"><span>Universidad Nacional del Nordeste</span><a href="https://www.agr.unne.edu.ar/">Facultad de Ciencias Agrarias ↗</a></div></div>
-<div class="mast"><nav class="wrap" aria-label="Navegación principal"><a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal" title="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv"><span>Protección</span> <span>Vegetal</span></span></a><div class="links"><a href="index.html#areas">Áreas de estudio</a><a href="https://www.agr.unne.edu.ar/index.php/docentes-investigadores/departamentos">Departamento ↗</a></div></nav></div></header><main><section class="hero" style="--foto:url('imagenes/terapeutica.png')"><div class="wrap copy"><div class="eyebrow">Departamento de Protección Vegetal</div><h1>Terapéutica vegetal</h1><p>Prevención y manejo de problemas sanitarios en los cultivos.</p></div></section><section class="wrap detail"><h2>Del monitoreo a la decisión</h2><p>Las trampas adhesivas permiten seguir la presencia de ciertos insectos. Su lectura periódica, junto con la observación de las plantas, aporta información para decidir si hace falta intervenir.</p><a class="cta" href="index.html#areas">← Volver a las áreas</a></section></main><footer><div class="wrap"><span>Departamento de Protección Vegetal · FCA UNNE</span><a href="https://www.agr.unne.edu.ar/">Visitar la Facultad ↗</a></div></footer></body></html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Guía de terapéutica vegetal: monitoreo, diagnóstico, manejo integrado y un caso práctico de trampas adhesivas."><title>Terapéutica vegetal · FCA UNNE</title><link rel="stylesheet" href="portal.css"><style>
+  .tv{--tv-ink:#153d30;--tv-green:#205b45;--tv-acid:#d6ed9e;--tv-line:#cfded1;--tv-bg:#fbfcf7}
+  .tv .hero{position:relative;border-bottom:4px solid var(--tv-acid);min-height:clamp(420px,43vw,610px);background-image:linear-gradient(90deg,#0a231bf5 0%,#0a231bd9 32%,#0a231b3b 74%),var(--foto)}
+  .tv .hero h1{font-size:clamp(2.8rem,7.8vw,7.2rem);max-width:9ch;text-wrap:balance;letter-spacing:-.062em}
+  .tv .hero p{max-width:43ch;margin:0 0 1.25rem;color:#eff7eb}
+  .tv .hero .copy>*{animation:tv-enter .72s cubic-bezier(.22,.8,.32,1) both}
+  .tv .hero .copy>h1{animation-delay:.09s}.tv .hero .copy>p{animation-delay:.17s}.tv .hero .copy>a{animation-delay:.25s}
+  @keyframes tv-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .tv .tv-nav{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:.45rem 1rem;min-height:0;padding:1rem 0}
+  .tv-navbox{background:#e9f0e6;border-bottom:1px solid var(--tv-line)}
+  .tv-nav a{font-weight:650;font-size:.91rem;padding:.25rem 0}.tv-nav a:hover{text-decoration:underline}
+  .tv .tv-block{padding:clamp(2.8rem,7vw,6rem) 0;scroll-margin-top:1rem}
+  .tv h2{font-size:clamp(1.85rem,4.2vw,3.3rem);line-height:1.06;letter-spacing:-.045em;text-transform:none;color:var(--tv-ink);text-wrap:balance}
+  .tv h3{font-size:1.16rem;margin:.55rem 0 .4rem;line-height:1.18}
+  .tv p,.tv li{line-height:1.57}
+  .tv-kicker{display:block;color:var(--tv-green);text-transform:uppercase;font-size:.73rem;letter-spacing:.15em;font-weight:800;margin:0 0 .6rem}
+  .tv-lead{max-width:66ch;margin:.9rem 0 1.5rem}
+  .tv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.8rem;margin:1.6rem 0 0;padding:0;list-style:none}
+  .tv-card{border:1px solid var(--tv-line);border-radius:14px;padding:1.2rem;background:#fff;transition:transform .22s ease,box-shadow .22s ease}
+  .tv-card p{margin:0;font-size:.96rem}.tv-n{display:inline-grid;place-items:center;border-radius:50%;width:2.25rem;height:2.25rem;background:#e7f2dc;color:var(--tv-ink);font-weight:800;font-variant-numeric:tabular-nums}
+  @media(hover:hover){.tv-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #183f3815}}
+  .tv-tint{background:#edf3e9;border-block:1px solid var(--tv-line)}
+  .tv-split{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(1rem,4vw,3rem);align-items:start}
+  .tv details{background:#fff;border:1px solid var(--tv-line);border-radius:12px;margin:.55rem 0}
+  .tv summary{cursor:pointer;font-weight:750;padding:1rem;color:var(--tv-ink)}
+  .tv details p{margin:0;padding:0 1rem 1rem}
+  .tv summary:focus-visible{outline:3px solid #a95d19;outline-offset:2px;border-radius:8px}
+  .tv-casebox{padding:clamp(1rem,4vw,2.5rem);background:#173e33;color:#eff7ed;border-radius:18px}
+  .tv-casebox h2,.tv-casebox>.tv-kicker{color:var(--tv-acid)}.tv-casebox details{color:var(--tv-ink)}
+  .tv-actions{display:flex;gap:.7rem;flex-wrap:wrap}.tv-actions .cta{border:1px solid #aac27c}
+  .tv-footnote{font-size:.89rem;max-width:66ch}
+  @media(max-width:700px){.tv-split{grid-template-columns:1fr}.tv .hero{background-position:64% center;background-image:linear-gradient(90deg,#0a231bf2,#0a231bbd 63%,#0a231b63),var(--foto)}}
+  @media(prefers-reduced-motion:reduce){.tv *, .tv *::before,.tv *::after{animation:none!important;transition:none!important}.tv-card:hover{transform:none}}
+</style>
+</head><body><header><div class="strip"><div class="wrap"><span>Universidad Nacional del Nordeste</span><a href="https://www.agr.unne.edu.ar/">Facultad de Ciencias Agrarias ↗</a></div></div>
+<div class="mast"><nav class="wrap" aria-label="Navegación principal"><a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal" title="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv"><span>Protección</span> <span>Vegetal</span></span></a><div class="links"><a href="index.html#inicio">Áreas de estudio</a><a href="https://www.agr.unne.edu.ar/index.php/docentes-investigadores/departamentos">Departamento ↗</a></div></nav></div></header><main class="tv" id="terapeutica">
+  <section class="hero" style="--foto:url('imagenes/terapeutica.png')" aria-labelledby="tv-titulo">
+    <div class="wrap copy">
+      <div class="eyebrow">Protección Vegetal · FCA UNNE</div>
+      <h1 id="tv-titulo">Terapéutica vegetal</h1>
+      <p>Del monitoreo a la decisión: cómo prevenir, reconocer y manejar problemas sanitarios en los cultivos.</p>
+      <a class="cta" href="#recorrido">Empezar el recorrido <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <div class="tv-navbox"><nav class="wrap tv-nav" aria-label="En esta página">
+    <a href="#recorrido">Recorrido de campo</a><a href="#herramientas">Herramientas de manejo</a><a href="#caso">Caso práctico</a><a href="#recursos">Recursos</a>
+  </nav></div>
+  <section class="wrap tv-block" id="recorrido" aria-labelledby="tv-recorrido">
+    <span class="tv-kicker">01 · Del lote al registro</span>
+    <h2 id="tv-recorrido">Cuatro pasos para decidir</h2>
+    <p class="tv-lead">La terapéutica vegetal no empieza con una aplicación. Empieza observando qué cambió en el cultivo y reuniendo información para decidir si conviene intervenir.</p>
+    <ol class="tv-grid">
+      <li class="tv-card"><span class="tv-n" aria-hidden="true">01</span><h3>Monitorear</h3><p>Recorré el lote y registrá fecha, sector, cultivo, estado fenológico y síntomas. Si usás trampas, anotá también el período de exposición para poder comparar lecturas.</p></li>
+      <li class="tv-card"><span class="tv-n" aria-hidden="true">02</span><h3>Diagnosticar</h3><p>Buscá signos, organismos o patrones de daño. Contrastá posibles plagas o enfermedades con causas no biológicas, como estrés hídrico o fitotoxicidad.</p></li>
+      <li class="tv-card"><span class="tv-n" aria-hidden="true">03</span><h3>Decidir</h3><p>Considerá la evolución, el estado del cultivo y el umbral si existe para ese sistema. Compará las opciones de manejo con la de seguir monitoreando.</p></li>
+      <li class="tv-card"><span class="tv-n" aria-hidden="true">04</span><h3>Evaluar</h3><p>Volvé a observar con el mismo criterio. Registrá qué cambió y qué no; una sola lectura no alcanza para atribuir el cambio a una intervención.</p></li>
+    </ol>
+  </section>
+  <div class="tv-tint"><section class="wrap tv-block tv-split" id="herramientas" aria-labelledby="tv-herramientas">
+    <div><span class="tv-kicker">02 · Manejo integrado</span><h2 id="tv-herramientas">Elegir la herramienta adecuada</h2><p class="tv-lead">El objetivo es reducir el daño con la menor intervención necesaria. Las alternativas se complementan; no todas sirven para el mismo problema.</p></div>
+    <div>
+      <details open><summary>Prevención y manejo cultural</summary><p>Cuando sean pertinentes al problema, considerá rotación, material vegetal sano, cultivares adaptados y prácticas que reduzcan los factores predisponentes.</p></details>
+      <details><summary>Control biológico y físico</summary><p>Considerá el papel de los enemigos naturales y las barreras físicas. Una trampa adhesiva de monitoreo no equivale, por sí sola, a una medida de control.</p></details>
+      <details><summary>Productos fitosanitarios y marbete</summary><p>Si se justifica el uso de un producto, verificá el registro y el uso autorizado para el cultivo y el problema. Revisá las indicaciones de seguridad, el período de carencia y el intervalo de reingreso en el marbete. Esta guía no sustituye el asesoramiento profesional.</p></details>
+      <details><summary>Modos de acción y resistencia</summary><p>Cambiar de marca no necesariamente cambia el modo de acción. Consultá el grupo de modo de acción y usá métodos no químicos para no depender de una sola herramienta.</p></details>
+    </div>
+  </section></div>
+  <section class="wrap tv-block" id="caso" aria-labelledby="tv-caso">
+    <div class="tv-casebox"><span class="tv-kicker">03 · Caso práctico</span><h2 id="tv-caso">Aumentaron las capturas. ¿Aplicás?</h2>
+      <p class="tv-lead">En una trampa adhesiva del borde se contaron más insectos que en la lectura anterior. Todavía no se confirmó su identidad ni se revisaron plantas. Elegí qué harías primero y abrí la devolución.</p>
+      <details name="tv-respuesta"><summary>Aplicar porque subieron las capturas</summary><p><strong>No alcanza para decidir.</strong> Una trampa registra capturas en un sitio y un período. No confirma la especie, el daño al cultivo ni la distribución en el lote.</p></details>
+      <details name="tv-respuesta"><summary>Identificar lo capturado y revisar las plantas</summary><p><strong>Es el mejor primer paso.</strong> Confirmá qué se capturó, compará lecturas tomadas con el mismo criterio y verificá en campo si hay daño y cómo se distribuye. Con esa información podés evaluar si corresponde actuar o seguir monitoreando.</p></details>
+      <details name="tv-respuesta"><summary>Descartar el dato porque la trampa está en el borde</summary><p><strong>El dato sirve, pero tiene un alcance limitado.</strong> Conservá el registro y comparalo con observaciones del interior antes de extrapolarlo a todo el lote.</p></details>
+    </div>
+  </section>
+  <div class="tv-tint"><section class="wrap tv-block" id="recursos" aria-labelledby="tv-recursos">
+    <span class="tv-kicker">04 · Para consultar</span><h2 id="tv-recursos">Recursos para el próximo recorrido</h2>
+    <p class="tv-lead">Consultá el registro oficial y volvé a las otras áreas de Protección Vegetal para profundizar en el reconocimiento del problema.</p>
+    <div class="tv-actions"><a class="cta" href="https://www.argentina.gob.ar/senasa/programas-sanitarios/productosveterinarios-fitosanitarios-y-fertilizantes/registro-nacional-de-terapeutica-vegetal">Registro y vademécum de SENASA ↗</a><a class="cta" href="index.html#inicio">← Volver a Protección Vegetal</a></div>
+    <p class="tv-footnote">Material introductorio para estudiantes. El caso es didáctico; no indica tratamientos ni dosis.</p>
+  </section></div>
+</main><footer><div class="wrap"><span>Departamento de Protección Vegetal · FCA UNNE</span><a href="https://www.agr.unne.edu.ar/">Visitar la Facultad ↗</a></div></footer></body></html>
