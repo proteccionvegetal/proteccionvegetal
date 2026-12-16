@@ -612,6 +612,57 @@ button.cidex-edge-on > .cidex-button-edge rect{animation-timing-function:cubic-b
 @media(prefers-reduced-motion:reduce){.cidex-pot-glint{display:none}}
 
 @media(prefers-reduced-motion:reduce){.cidex-edge-on > .cidex-edge:not(.cidex-meter-edge) rect.cidex-control-neon{animation:none}}
+</style><style id="mam-desktop-analysis">
+/* Opt-in by desktop input and available width. Touch layouts keep the original flow. */
+.desk-only{display:none!important}
+.stats-threshold,.stats-detail{display:contents}
+@media(min-width:960px) and (hover:hover) and (pointer:fine){
+ #work:has(#saved:not([hidden])){width:min(calc(100% - 2rem),1580px);grid-template-rows:minmax(0,1fr) auto}
+ #work:has(#saved:not([hidden]))>.mam-dock{display:none}
+ #saved:not(:fullscreen):not(.sheet-wide){width:100%;margin-inline:0;padding:.95rem 1.1rem}
+ #saved{gap:.62rem}
+ #saved .ledger-head{gap:.65rem;margin:0 0 .12rem}
+ #saved .ledger-head h2{font-size:1.52rem}
+ #saved .ledger-note{display:block;font-size:.83rem!important;margin:.18rem 0 0}
+ #saved .ledger-actions{gap:.45rem}
+ #saved .ledger-actions button{max-width:none;white-space:nowrap}
+ #saved .ledger-actions .desk-only:not([hidden]){display:inline-flex!important;align-items:center}
+ #saved .ledger-actions #desk-new-reading{background:#233c2a;color:#d8f2c7;border-color:#537458}
+ #work #saved .ledger-tabs{align-self:flex-start;margin:0;gap:.25rem;padding:.22rem;width:auto}
+ #saved .ledger-tabs button{flex:none;padding:.38rem 1rem;min-height:36px}
+ #mam-readings{gap:.58rem}
+ #saved .ledger-tools{grid-template-columns:minmax(11rem,17rem) minmax(11rem,17rem) auto auto;justify-content:start;gap:.55rem}
+ #saved .ledger-tools button{padding:.45rem .95rem}
+ #saved .ledger-totals{gap:.45rem}
+ #saved .ledger-totals .statpill{padding:.32rem .57rem}
+ #saved .ledger-table table{min-width:850px}
+ #saved .ledger-table th,#saved .ledger-table td{padding:.46rem .62rem}
+ #saved .ledger-table thead th{background:#21372a!important}
+ #saved .ledger-table tbody tr:hover{background:#a7da8218}
+ #saved .ledger-table button{min-height:32px!important}
+ #mam-stats{padding:.1rem .2rem .65rem;scrollbar-gutter:stable}
+ #mam-stats h3{color:#e0efd9}
+ #stats-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,27%);gap:.82rem;align-items:start}
+ #stats-plot{min-width:0;margin:0;padding:.65rem}
+ #stats-plot svg{max-height:clamp(230px,47dvh,440px)}
+ #stats-plot figcaption{padding:.28rem .4rem 0}
+ #stats-plot .mstats-key{padding:.4rem;gap:.35rem .9rem}
+ #stats-plot .mstats-key li{overflow-wrap:anywhere}
+ .stats-threshold{display:block;background:#17271d;border:1px solid #384f40;border-radius:.72rem;padding:.69rem .78rem;min-width:0}
+ .stats-threshold h3,.stats-detail h3{margin:0 0 .45rem}
+ #stats-speed{padding-left:1.15rem;margin:.44rem 0;font-size:.89rem}
+ #stats-speed li+li{margin-top:.35rem}
+ #desk-export-plot{display:inline-flex!important;align-items:center;min-height:35px;padding:.25rem .55rem;margin-top:.34rem;font-size:.8rem}
+ .stats-detail{display:block;grid-column:1/-1;min-width:0}
+ .stats-detail .mstats-table{max-height:19rem}
+ .stats-detail .mstats-table th{background:#21372a}
+ .stats-detail td,.stats-detail th{padding:.44rem .6rem}
+ #start .menu-tiles{display:flex;flex-wrap:wrap}
+ #start .menu-tiles button{flex:1 1 9rem}
+ #start .menu-tiles #desk-start-stats{display:grid!important;order:2;text-align:left}
+ #start #start-table{order:1}
+ #start #start-data{order:3}
+}
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
 #mam-intro:not([open]){display:none}#mam-intro[open]{display:grid;place-items:center;animation:mi-exit var(--mi-duration) linear both}
@@ -699,7 +750,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 </section><section id="rep-picker" class="card" hidden aria-labelledby="rep-title">
 <h2 id="rep-title">Elegí la repetición</h2><div class="cluster" id="rep-options"></div>
 <div class="cluster"><button id="rep-back" type="button">← Ensayos</button><button id="rep-add" type="button" hidden>Agregar repetición</button></div>
-</section><section id="start" class="card-start" aria-label="Inicio"><div id="run-toolbar" class="cluster" hidden><span id="run-label" class="statpill"></span><button id="change-run" type="button">Cambiar repetición</button></div><div class="field-hero"><figure class="cidex-pot-showcase"><picture class="cidex-pot-shadow" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img src="./media/maceta-loop.webp?v=3" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img class="cidex-pot-photo" src="./media/maceta-loop.webp?v=3" alt="Maceta naranja del ensayo girando, con su cámara de vasos transparentes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><span class="cidex-pot-glint" aria-hidden="true"></span></figure><div class="field-copy"><span class="eyebrow">DalbuTrack / Insecticidas</span><h2>Registro de datos</h2><p>Una lectura por maceta. Una tabla para todo el equipo.</p></div></div><div class="score-strip" aria-label="Resumen de la tabla"><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-readings">0</span></span><span>Lecturas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-pots">0</span></span><span>Macetas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-rounds">0</span></span><span>Rondas</span></div></div><div class="menu-tiles"><button type="button" id="start-data"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg></span><span class="action-copy"><strong>Toma de datos</strong><small>Elegí tu perfil y cargá una lectura</small></span></button><button type="button" id="start-table"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span><span class="action-copy"><strong>Tabla</strong><small>Consultá y descargá las lecturas</small></span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Toma de datos · Equipo</span><h2 id="profile-title">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list" role="group" tabindex="0" aria-label="Lista de perfiles"></div><p id="profile-total" class="muted profile-total"></p><div class="profile-actions"><button type="button" id="profile-back">← Volver</button></div></div></section><section id="entry" hidden aria-label="Cargar lectura">
+</section><section id="start" class="card-start" aria-label="Inicio"><div id="run-toolbar" class="cluster" hidden><span id="run-label" class="statpill"></span><button id="change-run" type="button">Cambiar repetición</button></div><div class="field-hero"><figure class="cidex-pot-showcase"><picture class="cidex-pot-shadow" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img src="./media/maceta-loop.webp?v=3" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img class="cidex-pot-photo" src="./media/maceta-loop.webp?v=3" alt="Maceta naranja del ensayo girando, con su cámara de vasos transparentes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><span class="cidex-pot-glint" aria-hidden="true"></span></figure><div class="field-copy"><span class="eyebrow">DalbuTrack / Insecticidas</span><h2>Registro de datos</h2><p>Una lectura por maceta. Una tabla para todo el equipo.</p></div></div><div class="score-strip" aria-label="Resumen de la tabla"><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-readings">0</span></span><span>Lecturas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-pots">0</span></span><span>Macetas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-rounds">0</span></span><span>Rondas</span></div></div><div class="menu-tiles"><button type="button" id="start-data"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg></span><span class="action-copy"><strong>Toma de datos</strong><small>Elegí tu perfil y cargá una lectura</small></span></button><button type="button" id="start-table"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span><span class="action-copy"><strong>Tabla</strong><small>Consultá y descargá las lecturas</small></span></button><button class="desk-only" id="desk-start-stats" type="button"><span class="action-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-4 3 2 5-6"/></svg></span><span class="action-copy"><strong>Estadísticas y gráficos</strong><small>Compará tratamientos y rondas</small></span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Toma de datos · Equipo</span><h2 id="profile-title" tabindex="-1">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list" role="group" tabindex="0" aria-label="Lista de perfiles"></div><p id="profile-total" class="muted profile-total"></p><div class="profile-actions"><button type="button" id="profile-back">← Volver</button></div></div></section><section id="entry" hidden aria-label="Cargar lectura">
 <div class="msteps"><button id="s0">Día y hora</button><button id="s1">Tratamiento</button><button id="s2">Maceta</button><button id="s3">Insectos</button></div><p class="muted" id="context"></p>
 <section class="card pane" id="p0"><h2>1. Día y hora de observación</h2><div class="cluster" id="days"></div><div class="time"><label>Día del ensayo<input type="number" id="day" min="1" max="999" value="1" inputmode="numeric"></label><label>Hora<input type="time" id="hour" step="60"></label><button class="primary" id="next">Elegir tratamiento</button></div><p class="muted">Ejemplo: Día 1, 14:00. La ronda se mantiene al cambiar de maceta.</p></section>
 <section class="card pane" id="p1" hidden><h2>2. Elegí insecticida o testigo</h2><div class="cluster" id="treatments"></div><details id="treatment-admin"><summary>Editar o agregar insecticida</summary><div class="formrow"><label>Nombre<input id="name" maxlength="45"></label><button id="rename">Renombrar elegido</button><button id="add">Agregar</button></div></details></section>
@@ -707,7 +758,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <section class="card pane" id="p3" hidden><h2>4. Insectos</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
-<div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title">Tabla de lecturas</h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p></div><div class="ledger-actions"><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
+<div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title">Tabla de lecturas</h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p></div><div class="ledger-actions"><button class="desk-only" id="desk-change-run" type="button" hidden>Cambiar repetición</button><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
 <nav class="ledger-tabs" aria-label="Vistas de la tabla"><button id="tab-readings" type="button" aria-pressed="true" aria-controls="mam-readings">Lecturas</button><button id="tab-stats" type="button" aria-pressed="false" aria-controls="mam-stats">Estadísticas y gráficos</button></nav>
 <div id="mam-readings" class="ledger-panel">
 <div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button><button id="xlsx" type="button" aria-label="Descargar Excel XLSX de las lecturas filtradas" title="Descargar Excel (.xlsx)">Excel</button></div>
@@ -720,9 +771,9 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <h3>Mortalidad por insecticida y ronda</h3><p class="muted" id="stats-guide">Cada punto usa únicamente las macetas leídas en esa ronda. Los no encontrados se muestran aparte.</p>
 <p class="muted" id="stats-empty"></p>
 <div id="stats-content" hidden>
-<figure id="stats-plot"></figure><h3>¿En qué ronda llegó al 50%?</h3>
-<p class="muted">Primera ronda con al menos 13 muertes confirmadas de los 25 insectos, y las 5 macetas registradas. Es un indicador descriptivo, no un tiempo letal estimado ni una prueba estadística.</p><ul id="stats-speed"></ul>
-<h3>Detalle por ronda</h3><div class="mstats-table" role="region" tabindex="0" aria-label="Detalle de mortalidad por ronda"><table><thead><tr><th>Insecticida / testigo</th><th>Ronda</th><th>Macetas</th><th>Vivos</th><th>Muertos</th><th>No encontrados</th><th>Muertos / encontrados</th></tr></thead><tbody id="stats-by-round"></tbody></table></div>
+<figure id="stats-plot"></figure><div class="stats-threshold"><h3>¿En qué ronda llegó al 50%?</h3>
+<p class="muted">Primera ronda con al menos 13 muertes confirmadas de los 25 insectos, y las 5 macetas registradas. Es un indicador descriptivo, no un tiempo letal estimado ni una prueba estadística.</p><ul id="stats-speed"></ul><button class="desk-only" id="desk-export-plot" type="button">Descargar gráfico SVG</button></div>
+<div class="stats-detail"><h3>Detalle por ronda</h3><div class="mstats-table" role="region" tabindex="0" aria-label="Detalle de mortalidad por ronda"><table><thead><tr><th>Insecticida / testigo</th><th>Ronda</th><th>Macetas</th><th>Vivos</th><th>Muertos</th><th>No encontrados</th><th>Muertos / encontrados</th></tr></thead><tbody id="stats-by-round"></tbody></table></div></div>
 </div>
 <h3>Analizar en TagoLab™</h3>
 <p class="muted">Cargá el CSV con separador punto y coma y decimal punto. Después pegá el código R en el editor de TagoLab y ejecutalo. El CSV no incluye perfiles ni notas. Cada maceta es una unidad, medida varias veces.</p>
@@ -741,6 +792,7 @@ const $=id=>document.getElementById(id), oldKey='mambrinsida-demo-v1', key=oldKe
 const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,name:'Insecticida '+i}))],r:[]});
 const blank=()=>Array.from({length:5},()=>({s:'',p:''}));
 let tableReturn='start', profileReturn='start';
+const desktopAnalysis=matchMedia('(min-width:960px) and (hover:hover) and (pointer:fine)');
 let roster=[], observer='', pendingEdit=null, pendingArchive=null, canArchive=false, db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='start',step=0,current=0,session=null;
 function read(){
  const own=localStorage.getItem(key),old=own?null:localStorage.getItem(oldKey),raw=own||old;
@@ -979,6 +1031,7 @@ function show(mode, returning=false){
  $('study-picker').hidden=mode!=='studies';$('rep-picker').hidden=mode!=='repetitions';
  if(picking){$('capture').disabled=true;$('ledger').disabled=true;}
  $('run-toolbar').hidden=!catalog||!selectedRun;
+ $('desk-change-run').hidden=$('run-toolbar').hidden;
  $('run-label').textContent=selectedRun?selectedLabel()+' · Repetición '+selectedRun:'';
  $('treatment-admin').hidden=!!catalog&&!isScopeAdmin;
  if(picking)paintStudyPicker();
@@ -1073,6 +1126,27 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
   $(nextView==='saved'?'table-back':'start-data').focus();
  });
  const take=()=>{tell('');pendingEdit=null;pendingArchive=null;show('entry')};const table=()=>{tell('');pendingEdit=null;pendingArchive=null;show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
+ $('desk-new-reading').addEventListener('click',()=>{take();if(view==='profiles')$('profile-title').focus();else if(view==='entry')$('s0').focus();});
+ $('desk-start-stats').addEventListener('click',()=>{table();if(view==='saved'){mamStatTab(true);$('tab-stats').focus();}});
+ $('desk-change-run').addEventListener('click',()=>$('change-run').click());
+ $('desk-export-plot').addEventListener('click',()=>{
+  const rendered=$('stats-plot').querySelector('svg');if(!rendered||$('stats-content').hidden)return;
+  const svg=rendered.cloneNode(true);const box=rendered.viewBox.baseVal;
+  const svgNode=(tag,attrs,text)=>{const node=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));if(text)node.textContent=text;return node};
+  const items=[...$('stats-plot').querySelectorAll('.mstats-key li')];
+  let y=box.height+12;
+  for(const item of items){
+   const color=item.querySelector('i')?.style.backgroundColor||'#ddd';
+   const lines=item.textContent.match(/.{1,65}(?:\s|$)|.{1,65}/gu)||[];
+   svg.append(svgNode('circle',{cx:63,cy:y-4,r:3.5,fill:color}));
+   for(const line of lines){svg.append(svgNode('text',{x:76,y,'font-size':12,fill:'#d2dfd2'},line.trim()));y+=17;}
+  }
+  const height=y+7;
+  svg.setAttribute('viewBox','0 0 '+box.width+' '+height);
+  svg.setAttribute('width',box.width);svg.setAttribute('height',height);svg.setAttribute('font-family','system-ui, sans-serif');
+  svg.prepend(svgNode('rect',{width:'100%',height:'100%',fill:'#121c15'}));
+  download([new XMLSerializer().serializeToString(svg)],'mambrincidex-mortalidad'+scopeSuffix()+'.svg','image/svg+xml;charset=utf-8');
+ });
  $('next').addEventListener('click',chooseTime);$('day').addEventListener('input',days);
  for(let k=0;k<4;k++)$('s'+k).addEventListener('click',()=>{stage(k);tell('')});
  const fs=$('fs'),root=document.documentElement;
@@ -1147,7 +1221,10 @@ async function loadRepetition(n){
  if(busy||syncing)return;
  busy=true;epoch++;selectedRun=n;rev=-1;observer='';
  clearDraft();session=null;treatment='';pot=0;step=0;
- try{await refresh(true);if(rev<0)throw Error('No se pudieron cargar las lecturas.');show('start');tell('');}
+ try{await refresh(true);if(rev<0)throw Error('No se pudieron cargar las lecturas.');
+  if(desktopAnalysis.matches){mamStatTab(false);show('saved');$('tab-readings').focus({preventScroll:true});}
+  else show('start');
+  tell('');}
  catch(e){selectedRun=0;if(liveReady)show('repetitions');tell(e.message||'No se pudo abrir esta repetición.');}
  finally{busy=false;}
 }
