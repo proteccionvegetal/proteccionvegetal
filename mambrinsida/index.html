@@ -27,7 +27,7 @@ body>.wrap{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .ledger-card{border:1px solid var(--stroke);border-radius:.66rem;padding:.5rem .6rem;margin:.35rem 0;background:var(--sheet)}.ledger-card h3{color:var(--txt);margin:.08rem 0 .18rem}.ledger-card .ledger-badges{margin:.28rem 0}.ledger-card .muted{font-size:.79rem}.ledger-card button{min-height:42px;font-size:.84rem;margin-top:.28rem}
 #reading-detail{color:var(--txt);background:var(--panel);border:1px solid var(--stroke);border-radius:.8rem;max-width:min(94vw,41rem);width:100%;max-height:88dvh;overflow:auto;padding:.8rem}#reading-detail::backdrop{background:#071110bf}#reading-detail h3{margin:.18rem 0;color:var(--txt)}#reading-detail ul{list-style:none;padding:0;margin:.4rem 0}#reading-detail li{padding:.3rem .1rem;border-top:1px solid var(--stroke)}#reading-detail .note-text{white-space:pre-wrap;overflow-wrap:anywhere}#reading-detail button{min-height:42px}
 @media(max-width:720px){#saved .ledger-table{display:none}#saved .ledger-cards{display:block}}
-@media(max-height:525px){.ledger-head .eyebrow,.ledger-note{display:none}.ledger-tools label{font-size:.71rem}.ledger-tools select,.ledger-tools button,.ledger-head button{min-height:34px}.ledger-totals .statpill{padding:.16rem .34rem}}</style></head><body>
+@media(max-height:525px){.ledger-head .eyebrow,.ledger-note{display:none}.ledger-tools label{font-size:.71rem}.ledger-tools select,.ledger-tools button,.ledger-head button{min-height:34px}.ledger-totals .statpill{padding:.16rem .34rem}}.ledger-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto} @media(max-width:345px){.ledger-tools{gap:.2rem}.ledger-tools select,.ledger-tools button{font-size:.75rem;padding:.24rem}} </style></head><body>
 <header><div class="wrap"><div><span class="eyebrow">Ensayo de insecticidas</span><h1>Mambrinsida</h1></div><div class="headtools"><span class="badge">Prueba local</span><button id="fs" type="button" aria-pressed="false">Pantalla completa</button></div></div></header>
 <div class="wrap">
 <nav class="nav" aria-label="Vistas"><button id="capture" aria-pressed="true">Nueva lectura</button><button id="ledger" aria-pressed="false">Ver planilla <span id="n"></span></button></nav>
@@ -40,7 +40,7 @@ body>.wrap{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
 <div class="ledger-head"><div><span class="eyebrow">Mambrinsida</span><h2 id="table-title">Planilla de lecturas</h2><p class="muted ledger-note">Guardado local en este navegador</p></div><button id="sheet-fs" type="button" aria-pressed="false">Pantalla completa</button></div>
-<div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button></div>
+<div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button><button id="xlsx" type="button" aria-label="Descargar Excel XLSX de las lecturas filtradas" title="Descargar Excel (.xlsx)">Excel</button></div>
 <div class="ledger-totals" aria-label="Totales de las lecturas filtradas" id="ledger-totals"></div>
 <p id="empty" class="muted" aria-live="polite"></p>
 <div class="scroll ledger-table" id="ledger-table" tabindex="0" role="region" aria-label="Tabla de lecturas"><table><thead><tr><th scope="col">Día y hora</th><th scope="col">Tratamiento</th><th scope="col">Maceta</th><th scope="col">Vivos</th><th scope="col">Muertos</th><th scope="col">No encontrados</th><th scope="col">En planta</th><th scope="col">Fuera</th><th scope="col">Ficha</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -118,7 +118,7 @@ function showReading(r){
  if(r.note){const note=el('p',r.note);note.className='note-text';b.append(el('h3','Nota'),note)}
  b.append(btn('Editar lectura',()=>{if(draft()&&!window.confirm('¿Descartar la lectura sin guardar antes de editar esta ficha?'))return;d.close();closeSheet();openRecord(r)}));d.showModal();
 }
-function paintRows(){rounds();const rows=visibleRows();$('n').textContent=db.r.length?'('+db.r.length+')':'';$('empty').textContent=rows.length?rows.length+(rows.length===1?' lectura en vista.':' lecturas en vista.')+' Totales por lectura.':(db.r.length?'No hay lecturas con estos filtros.':'Todavía no hay lecturas guardadas.');$('csv').disabled=!rows.length;
+function paintRows(){rounds();const rows=visibleRows();$('n').textContent=db.r.length?'('+db.r.length+')':'';$('empty').textContent=rows.length?rows.length+(rows.length===1?' lectura en vista.':' lecturas en vista.')+' Totales por lectura.':(db.r.length?'No hay lecturas con estos filtros.':'Todavía no hay lecturas guardadas.');$('csv').disabled=!rows.length;$('xlsx').disabled=!rows.length;
  const sum={alive:0,dead:0,missing:0};for(const r of rows){const c=count(r.b);for(const k of Object.keys(sum))sum[k]+=c[k]}
  $('ledger-totals').replaceChildren(...(rows.length?totalsPills(sum):[]));$('ledger-table').hidden=!rows.length;$('ledger-cards').hidden=!rows.length;
  $('rows').replaceChildren(...rows.map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([3,4,5].includes(i))td.className=['alive-n','dead-n','missing-n'][i-3];tr.append(td)});const td=el('td');const link=btn('Ver ficha',()=>showReading(r));link.setAttribute('aria-label','Ver '+name(r.t)+', maceta '+r.p+', '+momentText(r));td.append(link);tr.append(td);return tr}));
@@ -145,9 +145,48 @@ function save(){
 }
 function mutateName(add){const n=$('name').value.trim();if(!n)return tell('Escribí el nombre del insecticida.');if(!add&&(!treatment||treatment==='t0'))return tell('Elegí un insecticida para renombrar.');try{if(corrupt)throw Error();const x=read();if(x.t.some(t=>t.id!==(add?'':treatment)&&t.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))return tell('Ya hay un tratamiento con ese nombre.');const id=add?uid():treatment;if(add)x.t.push({id,name:n});else x.t.find(t=>t.id===id).name=n;persist(x);if(add&&!draft()){treatment=id;pot=0;stage(2)}$('name').value='';paintChoices();paintRows();tell('Tratamiento guardado.')}catch(e){tell('No se pudo guardar el nombre.')}}
 function csvCell(x){let s=String(x??'');if(/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
-function exportCsv(){const rows=visibleRows();if(!rows.length)return;const cols=['Tratamiento','Maceta','Dia','Hora','Tiempo_transcurrido_min_legado','Vivos','Muertos','No_encontrados','En_planta','Fuera','Ubic_no_anotada',...[1,2,3,4,5].flatMap(j=>['Insecto_'+j+'_Estado','Insecto_'+j+'_Ubicacion']),'Fecha_UTC','Nota'];
- const out=rows.map(r=>{const c=count(r.b);return [name(r.t),r.p,r.day??'',r.hour??'',r.m??'',c.alive,c.dead,c.missing,c.on,c.off,c.unknown,...r.b.flatMap(b=>[bytxt[b.s],bytxt[b.p]||'']),r.date,r.note]});
- const link=el('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+[cols,...out].map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='mambrinsida-lecturas.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+function exportData(){
+ const cols=['Tratamiento','Maceta','Dia','Hora','Tiempo_transcurrido_min_legado','Vivos','Muertos','No_encontrados','En_planta','Fuera','Ubic_no_anotada',...[1,2,3,4,5].flatMap(j=>['Insecto_'+j+'_Estado','Insecto_'+j+'_Ubicacion']),'Fecha_UTC','Nota'];
+ return [cols,...visibleRows().map(r=>{const c=count(r.b);return [name(r.t),r.p,r.day??'',r.hour??'',r.m??'',c.alive,c.dead,c.missing,c.on,c.off,c.unknown,...r.b.flatMap(b=>[bytxt[b.s],bytxt[b.p]||'']),r.date,r.note]})];
+}
+function download(content,filename,type){const a=el('a');const url=URL.createObjectURL(new Blob(content,{type}));a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function exportCsv(){const data=exportData();if(data.length<=1)return;download(['\ufeff'+data.map(r=>r.map(csvCell).join(';')).join('\r\n')],'mambrinsida-lecturas.csv','text/csv;charset=utf-8')}
+const xml=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udfff]/gu,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function xlCol(n){let c='';for(;n>0;n=Math.floor((n-1)/26))c=String.fromCharCode(65+(n-1)%26)+c;return c}
+const xlMain='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const xlRel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+function workbookParts(rows){
+ const content='http://schemas.openxmlformats.org/package/2006/content-types',pkgRel='http://schemas.openxmlformats.org/package/2006/relationships';
+ const celldata=rows.map((row,j)=>'<row r="'+(j+1)+'">'+row.map((v,i)=>{
+  const ref=xlCol(i+1)+(j+1),base='<c r="'+ref+'"'+(j===0?' s="1"':'');
+  if(typeof v==='number'&&Number.isFinite(v))return base+'><v>'+v+'</v></c>';
+  if(v===''||v==null)return '';return base+' t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';
+ }).join('')+'</row>').join('');
+ const end=xlCol(rows[0].length)+rows.length;
+ return {
+ '[Content_Types].xml':'<Types xmlns="'+content+'"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+ '_rels/.rels':'<Relationships xmlns="'+pkgRel+'"><Relationship Id="rId1" Type="'+xlRel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':'<workbook xmlns="'+xlMain+'" xmlns:r="'+xlRel+'"><sheets><sheet name="Lecturas" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pkgRel+'"><Relationship Id="rId1" Type="'+xlRel+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+xlRel+'/styles" Target="styles.xml"/></Relationships>',
+ 'xl/styles.xml':'<styleSheet xmlns="'+xlMain+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF205B45"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+ 'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+xlMain+'"><dimension ref="A1:'+end+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+rows[0].map((n,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(36,Math.max(n.length+4,i===0?25:i===rows[0].length-1?34:12))+'" customWidth="1"/>').join('')+'</cols><sheetData>'+celldata+'</sheetData><autoFilter ref="A1:'+end+'"/></worksheet>'
+ };
+}
+// ZIP sin compresión: estructura OOXML compatible con Excel, sin dependencias externas.
+const crcTable=Uint32Array.from({length:256},(_,c)=>{for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);return c>>>0});
+function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zipParts(files){
+ const enc=new TextEncoder(), chunks=[], central=[];let off=0, size=0, n=0;
+ for(const [path,xmlText] of Object.entries(files)){
+  const nameBytes=enc.encode(path),data=enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+xmlText),len=data.length,crc=crc32(data);
+  const l=new Uint8Array(30),v=new DataView(l.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);v.setUint32(18,len,true);v.setUint32(22,len,true);v.setUint16(26,nameBytes.length,true);
+  const c=new Uint8Array(46),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint16(14,33,true);w.setUint32(16,crc,true);w.setUint32(20,len,true);w.setUint32(24,len,true);w.setUint16(28,nameBytes.length,true);w.setUint32(42,off,true);
+  chunks.push(l,nameBytes,data);central.push(c,nameBytes);off+=l.length+nameBytes.length+len;size+=c.length+nameBytes.length;n++;
+ }
+ const e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,n,true);v.setUint16(10,n,true);v.setUint32(12,size,true);v.setUint32(16,off,true);
+ return [...chunks,...central,e];
+}
+function exportXlsx(){const data=exportData();if(data.length<=1)return;try{download(zipParts(workbookParts(data)),'mambrinsida-lecturas.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}catch(err){tell('No se pudo generar el Excel. El CSV sigue disponible.')}}
  function sheetOn(){return document.fullscreenElement===$('saved')||$('saved').classList.contains('sheet-wide')}
  function syncSheet(){const on=sheetOn();const b=$('sheet-fs');b.textContent=on?'Salir de pantalla completa':'Pantalla completa';b.setAttribute('aria-pressed',String(on))}
  function closeSheet(){const s=$('saved');s.classList.remove('sheet-wide');if(document.fullscreenElement===s)document.exitFullscreen().catch(()=>{});syncSheet()}
@@ -155,7 +194,7 @@ function exportCsv(){const rows=visibleRows();if(!rows.length)return;const cols=
  document.addEventListener('fullscreenchange',syncSheet);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reading-detail').open&&$('saved').classList.contains('sheet-wide'))closeSheet()});
  $('close-reading').addEventListener('click',()=>$('reading-detail').close());$('round-filter').addEventListener('change',paintRows);
- $('save').addEventListener('click',save);$('rename').addEventListener('click',()=>mutateName(false));$('add').addEventListener('click',()=>mutateName(true));$('csv').addEventListener('click',exportCsv);$('filter').addEventListener('change',paintRows);
+ $('save').addEventListener('click',save);$('rename').addEventListener('click',()=>mutateName(false));$('add').addEventListener('click',()=>mutateName(true));$('csv').addEventListener('click',exportCsv);$('xlsx').addEventListener('click',exportXlsx);$('filter').addEventListener('change',paintRows);
  $('capture').addEventListener('click',()=>{tell('');show('entry')});$('ledger').addEventListener('click',()=>{tell('');show('saved')});
  $('next').addEventListener('click',chooseTime);$('day').addEventListener('input',days);
  for(let k=0;k<4;k++)$('s'+k).addEventListener('click',()=>{stage(k);tell('')});
