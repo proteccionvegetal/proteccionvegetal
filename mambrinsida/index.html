@@ -128,7 +128,7 @@ label{font-size:.87rem;color:#c7d6c8;font-weight:650}
 .headtools #active-profile:hover{background:#24412b;border-color:#75a068}.headtools #team-lock:hover{background:#34302c;border-color:#786451}
 @media(max-width:460px){.headtools #active-profile,.headtools #team-lock{min-height:40px;gap:.22rem;font-size:.76rem}.headtools #active-profile{max-width:105px;padding-inline:.22rem .34rem}.headtools #team-lock{padding-inline:.37rem}.profile-initials{width:23px;height:23px;flex-basis:23px}.profile-chevron{width:10px}.close-icon{width:13px}}
 @media(max-width:350px){.close-icon,.profile-chevron{display:none}.headtools #active-profile{max-width:81px}.app-brand .brand-mark{width:24px}header h1{font-size:1rem}}
-</style></head><body>
+.ledger-table table{min-width:890px}.row-actions{display:flex;align-items:center;gap:.28rem;flex-wrap:wrap}.ledger-table .row-actions{min-width:9.5rem}.row-actions button{min-height:40px!important;padding:.31rem .44rem;font-size:.81rem}.row-actions button.archive{color:#ffc4bc;background:#352623;border-color:#6b4942}.row-actions button.archive:hover{background:#46302d;border-color:#e39d91}.ledger-card .row-actions{margin-top:.24rem}.ledger-card .row-actions button{margin-top:0}@media(max-width:370px){.row-actions button{font-size:.75rem;padding-inline:.37rem}}</style></head><body>
 <header><div class="wrap"><div class="app-brand"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><path fill="url(#mam-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></svg><div><span class="eyebrow">DalbuTrack · Insecticidas</span><h1>Mambrin<span>sida</span></h1></div></div><div class="headtools"><span class="badge" id="mode-badge">Equipo</span><button id="team-remember" type="button" hidden>Recordar dispositivo</button><button id="active-profile" type="button" class="profile-chip" aria-label="Cambiar perfil" hidden><span class="profile-initials" id="active-initials" aria-hidden="true"></span><span id="active-name">Perfil</span><svg class="profile-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button id="team-lock" type="button" class="close-chip" title="Cerrar acceso al equipo" hidden><svg class="close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7V4H4v16h6v-3m-1-5h11m-4-4 4 4-4 4"/></svg><span>Cerrar</span></button><button id="fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div></header>
 
 <div class="wrap" id="work">
@@ -156,7 +156,7 @@ const embedded=window.parent!==window&&new URLSearchParams(location.search).get(
 const $=id=>document.getElementById(id), oldKey='mambrinsida-demo-v1', key=oldKey+(embedded?':equipo':':visita'), bytxt={alive:'Vivo',dead:'Muerto',missing:'No encontrado',on:'En planta',off:'Fuera',unknown:'No anotada'};
 const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,name:'Insecticida '+i}))],r:[]});
 const blank=()=>Array.from({length:5},()=>({s:'',p:''}));
-let roster=[], observer='', pendingEdit=null, db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='start',step=0,current=0,session=null;
+let roster=[], observer='', pendingEdit=null, pendingArchive=null, canArchive=false, db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='start',step=0,current=0,session=null;
 function read(){
  const own=localStorage.getItem(key),old=own?null:localStorage.getItem(oldKey),raw=own||old;
  if(!raw)return defaults();const x=JSON.parse(raw);if(!Array.isArray(x.t)||!x.t.length||!Array.isArray(x.r))throw Error('Respaldo inválido');
@@ -168,7 +168,7 @@ try{db=read()}catch(e){corrupt=true}
 const tell=s=>{$('msg').textContent=s};
 
 function authorLabel(r){return r.observer||'Sin perfil (anterior)'}
-function chooseObserver(name){if(!roster.includes(name))return;observer=name;const b=$('active-profile');b.hidden=false;$('active-name').textContent=name;$('active-initials').textContent=name.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]||'').join('').toLocaleUpperCase('es');b.title='Cambiar perfil · '+name;b.setAttribute('aria-label','Cambiar perfil de '+name);if(pendingEdit){const x=pendingEdit;pendingEdit=null;openRecord(x)}else show('entry')}
+function chooseObserver(name){if(!roster.includes(name))return;observer=name;const b=$('active-profile');b.hidden=false;$('active-name').textContent=name;$('active-initials').textContent=name.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]||'').join('').toLocaleUpperCase('es');b.title='Cambiar perfil · '+name;b.setAttribute('aria-label','Cambiar perfil de '+name);if(pendingArchive){const x=pendingArchive;pendingArchive=null;show('saved');void archiveReading(x)}else if(pendingEdit){const x=pendingEdit;pendingEdit=null;openRecord(x)}else show('entry')}
 function paintProfiles(){const list=$('profile-list'),hover=list.scrollTop;list.replaceChildren(...roster.map(name=>{const b=btn(name,()=>chooseObserver(name));b.className='profile-name';return b}));list.scrollTop=hover;$('profile-total').textContent=roster.length?roster.length+' perfiles · Deslizá dentro de la lista para verlos todos.':'';}
 function initProfiles(){$('profile-msg').textContent='Tocá quién toma la lectura.';$('profile-back').hidden=true;paintProfiles()}
 /* perfiles provistos únicamente por la base compartida */
@@ -246,6 +246,30 @@ function paintHistory(){
 function fsLabel(b,on){const label=on?'Salir de pantalla completa':'Pantalla completa';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(on));}
 
 function totalsPills(c){return [pill(c.alive+' vivos','alive'),pill(c.dead+' muertos','dead'),pill(c.missing+' no encontrados','missing')]}
+function readingActions(r,withView=true){
+ const bar=el('div');bar.className='row-actions';
+ const edit=btn('Modificar',()=>{if(draft()&&!window.confirm('¿Descartar la captura sin guardar para editar esta lectura?'))return;clearDraft();const d=$('reading-detail');if(d.open)d.close();closeSheet();openRecord(r)});
+ const del=btn('Borrar',()=>{const d=$('reading-detail');if(d.open)d.close();void archiveReading(r)});del.className='archive';
+ if(withView)bar.append(btn('Ver ficha',()=>showReading(r)));
+ bar.append(edit);if(canArchive)bar.append(del);return bar;
+}
+async function archiveReading(r){
+ if(!liveReady||busy){tell('La tabla compartida no está disponible. No se borró la lectura.');return;}
+ if(!observer){closeSheet();pendingEdit=null;pendingArchive=r;show('profiles');tell('Elegí tu perfil para registrar quién borra la lectura.');return;}
+ if(!window.confirm('¿Borrar '+name(r.t)+', maceta '+r.p+', '+momentText(r)+'? Se quitará de la tabla y de las descargas. Quedará una copia de auditoría.'))return;
+ const own=epoch;busy=true;
+ try{const result=await rpc('mam_archive',{rid:r.id,expected:r.version,actor:observer});
+  if(own!==epoch)return;if(!result?.id||result.id!==r.id)throw Error('No se confirmó la operación.');
+  db.r=db.r.filter(x=>x.id!==r.id);if(editing===r.id)clearDraft();paintChoices();paintRows();tell('Lectura borrada de la tabla.');void refresh(true).catch(()=>{});
+ }catch(e){
+  if(own!==epoch)return;
+  if(e.code==='40001')tell('La lectura cambió o ya fue borrada. Volvé a revisar la tabla.');
+  else if(e.code==='28000'||e.code==='401'||e.code==='403'){lock();$('team-status').textContent='Volvé a ingresar el código del equipo.';}
+  else tell('No se confirmó el borrado. Actualizá la tabla antes de reintentar.');
+  if(liveReady)void refresh(true).catch(()=>{});
+ }finally {busy=false;}
+}
+
 function showReading(r){
  const c=count(r.b),b=$('reading-body'),d=$('reading-detail');$('reading-title').textContent=name(r.t)+' · Maceta '+r.p;
  const when=el('p',momentText(r));when.className='muted';const totals=el('div');totals.className='ledger-badges';totals.append(...totalsPills(c));
@@ -253,13 +277,13 @@ function showReading(r){
  const loc=el('p','En planta: '+c.on+' · Fuera: '+c.off+' · Ubicación no anotada: '+c.unknown);
  const stamp=el('p','Registró: '+authorLabel(r)+' · '+new Date(r.date).toLocaleString('es-AR')+(r.edited_by?' · Última edición: '+r.edited_by:''));stamp.className='muted';b.replaceChildren(when,totals,loc,list,stamp);
  if(r.note){const note=el('p',r.note);note.className='note-text';b.append(el('h3','Nota'),note)}
- b.append(btn('Editar lectura',()=>{if(draft()&&!window.confirm('¿Descartar la lectura sin guardar antes de editar esta ficha?'))return;d.close();closeSheet();openRecord(r)}));d.showModal();
+ b.append(readingActions(r,false));d.showModal();
 }
 function paintRows(){rounds();const total=db.r;$('score-readings').textContent=total.length;$('score-pots').textContent=new Set(total.map(r=>r.t+'|'+r.p)).size;$('score-rounds').textContent=new Set(total.map(slot)).size;const rows=visibleRows();$('n').textContent=db.r.length?'('+db.r.length+')':'';$('empty').textContent=rows.length?rows.length+(rows.length===1?' lectura en vista.':' lecturas en vista.')+' Totales por lectura.':(db.r.length?'No hay lecturas con estos filtros.':'Todavía no hay lecturas guardadas.');$('csv').disabled=!rows.length;$('xlsx').disabled=!rows.length;
  const sum={alive:0,dead:0,missing:0};for(const r of rows){const c=count(r.b);for(const k of Object.keys(sum))sum[k]+=c[k]}
  $('ledger-totals').replaceChildren(...(rows.length?totalsPills(sum):[]));$('ledger-table').hidden=!rows.length;$('ledger-cards').hidden=!rows.length;
- $('rows').replaceChildren(...rows.map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');const link=btn('Ver ficha',()=>showReading(r));link.setAttribute('aria-label','Ver '+name(r.t)+', maceta '+r.p+', '+momentText(r));td.append(link);tr.append(td);return tr}));
- $('ledger-cards').replaceChildren(...rows.map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,btn('Ver ficha',()=>showReading(r)));return a}));
+ $('rows').replaceChildren(...rows.map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
+ $('ledger-cards').replaceChildren(...rows.map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,readingActions(r));return a}));
 }
 function openRecord(x){revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
 function show(mode){
@@ -339,7 +363,7 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reading-detail').open&&$('saved').classList.contains('sheet-wide'))closeSheet()});
  $('close-reading').addEventListener('click',()=>$('reading-detail').close());$('round-filter').addEventListener('change',paintRows);
  $('save').addEventListener('click',save);$('rename').addEventListener('click',()=>mutateName(false));$('add').addEventListener('click',()=>mutateName(true));$('csv').addEventListener('click',exportCsv);$('xlsx').addEventListener('click',exportXlsx);$('filter').addEventListener('change',paintRows);
- const take=()=>{tell('');pendingEdit=null;show('entry')};const table=()=>{tell('');pendingEdit=null;show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
+ const take=()=>{tell('');pendingEdit=null;pendingArchive=null;show('entry')};const table=()=>{tell('');pendingEdit=null;pendingArchive=null;show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
  $('next').addEventListener('click',chooseTime);$('day').addEventListener('input',days);
  for(let k=0;k<4;k++)$('s'+k).addEventListener('click',()=>{stage(k);tell('')});
  const fs=$('fs'),root=document.documentElement;
@@ -364,14 +388,14 @@ function remember(){if(!liveReady||!invite)return;try{localStorage.setItem(devic
 function setNet(s){$('data-status').textContent=s}
 async function rpc(fn,args){const res=await fetch(endpoint+fn,{method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},body:JSON.stringify({inv:invite,pin:livePin,...args}),cache:'no-store',signal:AbortSignal.timeout(11000)});const raw=await res.text();let data;try{data=raw?JSON.parse(raw):null}catch{data=null}
  if(!res.ok){const e=new Error(data?.message||'No hay conexión con la base.');e.code=data?.code||String(res.status);throw e}return data}
-function lock(){epoch++;liveReady=false;livePin='';rev=-1;observer='';roster=[];db={t:[],r:[]};clearDraft();treatment='';pot=0;session=null;step=0;try{sessionStorage.removeItem(teamKey+':pin')}catch{}$('team-pin').value='';$('active-profile').hidden=true;$('team-lock').hidden=true;updateRemember();setNet('Sin conexión al equipo');show('unlock')}
+function lock(){epoch++;liveReady=false;livePin='';rev=-1;observer='';roster=[];pendingArchive=null;pendingEdit=null;db={t:[],r:[]};clearDraft();treatment='';pot=0;session=null;step=0;try{sessionStorage.removeItem(teamKey+':pin')}catch{}$('team-pin').value='';$('active-profile').hidden=true;$('team-lock').hidden=true;updateRemember();setNet('Sin conexión al equipo');show('unlock')}
 async function refresh(force=false){
  if(!livePin||syncing)return;syncing=true;const own=epoch;
  try{
   const data=await rpc('mam_sync',{known:force?-1:rev});if(own!==epoch)return;
   if(!data||typeof data.rev!=='number')throw new Error('Respuesta inválida de la base.');
   if(!liveReady||data.rev>=rev){
-   if(Array.isArray(data.r)&&Array.isArray(data.t)&&Array.isArray(data.profiles)){db={t:data.t,r:data.r};roster=data.profiles;rev=data.rev;paintChoices();paintRows();if(view==='profiles')paintProfiles();if(view==='entry'&&step===3)paintHistory()}
+   if(Array.isArray(data.r)&&Array.isArray(data.t)&&Array.isArray(data.profiles)){canArchive=data.archive===true;db={t:data.t,r:data.r};roster=data.profiles;rev=data.rev;paintChoices();paintRows();if(view==='profiles')paintProfiles();if(view==='entry'&&step===3)paintHistory()}
    if(data.rev===rev){liveReady=true;setNet('Tabla compartida · actualizada '+new Date().toLocaleTimeString('es-AR'))}
   }
  }catch(e){if(own!==epoch)return;if(e.code==='28000'||e.code==='401'||e.code==='403'){lock();$('team-status').textContent='El enlace o el código no son válidos.'}else setNet('Conexión interrumpida · no hay datos nuevos.');throw e}
