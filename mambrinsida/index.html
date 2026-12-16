@@ -699,7 +699,11 @@ button.cidex-edge-on > .cidex-button-edge rect{animation-timing-function:cubic-b
  #work #start .menu-tiles{align-content:start}
 
  #work,#work:has(#saved:not([hidden])){grid-template-rows:minmax(0,1fr) auto auto auto}
- #work>.mam-credit{margin:.42rem 0 0;border:1px solid #334a3c;border-bottom:0;border-radius:.65rem .65rem 0 0;background:#101d17;padding:.33rem .58rem}
+ #work>.mam-credit{
+  position:relative;left:50%;transform:translateX(-50%);width:100vw;max-width:none;
+  margin:.42rem 0 0;border:0;border-top:1px solid #334a3c;border-radius:0;
+  background:#101d17;padding:.33rem 0
+ }
  #work:has(#start:not([hidden]))>.mam-dock{display:none}
  #work>.mam-credit .credit-viewport{overflow:hidden}
  #work>.mam-credit .credit-group{min-inline-size:100cqi;flex:none;white-space:nowrap}
