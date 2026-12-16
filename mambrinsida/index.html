@@ -265,7 +265,10 @@ body:has(#mam-intro[open]) #unlock:not([hidden]) .unlock-laser path{animation-pl
 .cidex-edge-tip{stroke:#c3e3aa;stroke-width:.8;stroke-dasharray:3.5 110;filter:blur(.48px)}
 button.cidex-edge-host > svg.cidex-edge{opacity:.49}
 button:disabled > svg.cidex-edge,[aria-disabled="true"] > svg.cidex-edge{display:none}
-@keyframes cidex-edge-sweep{0%{opacity:0;stroke-dashoffset:13}11%{opacity:.31}77%{opacity:.28}100%{opacity:0;stroke-dashoffset:-104}}
+.score-ring.cidex-edge-host > svg.cidex-edge{opacity:1;--cidex-edge-peak:.95;--cidex-edge-hold:.87}
+.score-ring .cidex-edge-tail{stroke:#baff6d;stroke-width:1.55;filter:blur(.42px) drop-shadow(0 0 1.45px #a6ed61)}
+.score-ring .cidex-edge-tip{stroke:#f0ffd2;stroke-width:1.15;filter:drop-shadow(0 0 1.1px #d9ff91)}
+@keyframes cidex-edge-sweep{0%{opacity:0;stroke-dashoffset:13}11%{opacity:var(--cidex-edge-peak,.31)}77%{opacity:var(--cidex-edge-hold,.28)}100%{opacity:0;stroke-dashoffset:-104}}
 @media(prefers-reduced-motion:reduce){.cidex-edge-host > svg.cidex-edge{display:none}.cidex-edge rect{animation:none}}
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
