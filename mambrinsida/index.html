@@ -29,7 +29,7 @@ body>.wrap{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 @media(max-width:720px){#saved .ledger-table{display:none}#saved .ledger-cards{display:block}}
 @media(max-height:525px){.ledger-head .eyebrow,.ledger-note{display:none}.ledger-tools label{font-size:.71rem}.ledger-tools select,.ledger-tools button,.ledger-head button{min-height:34px}.ledger-totals .statpill{padding:.16rem .34rem}}.ledger-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto} @media(max-width:345px){.ledger-tools{gap:.2rem}.ledger-tools select,.ledger-tools button{font-size:.75rem;padding:.24rem}} body.profile-gate #work,body:not(.profile-gate) #profile-page{display:none}#profile-page{overflow:auto;min-height:0;padding:.55rem 0}#profile-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.4rem;margin:.5rem 0}.profile-name{text-align:left;min-height:48px}.profile-back{color:var(--accent)}#active-profile{max-width:17ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ledger-table table{min-width:785px}</style></head><body class="profile-gate">
 <header><div class="wrap"><div><span class="eyebrow">Ensayo de insecticidas</span><h1>Mambrinsida</h1></div><div class="headtools"><span class="badge">Prueba local</span><button id="active-profile" type="button" hidden>Cambiar perfil</button><button id="fs" type="button" aria-pressed="false">Pantalla completa</button></div></div></header>
-<section class="wrap" id="profile-page" aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Antes de registrar</span><h2 id="profile-title">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list"></div><a class="profile-back" id="profile-back" href="../dalbutrack/">Ir a DalbuTrack → Insecticidas</a></div></section>
+<section class="wrap" id="profile-page" aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Antes de registrar</span><h2 id="profile-title">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list"></div><form id="guest-profile" hidden><div class="formrow"><label>Tu nombre<input id="guest-name" maxlength="60" autocomplete="name" placeholder="Nombre y apellido" required></label><button class="primary" type="submit">Continuar</button></div><p id="guest-error" class="muted" role="status"></p></form><a class="profile-back" id="profile-back" href="../dalbutrack/">Volver a DalbuTrack</a></div></section>
 <div class="wrap" id="work"><nav class="nav" aria-label="Vistas"><button id="capture" aria-pressed="true">Nueva lectura</button><button id="ledger" aria-pressed="false">Ver planilla <span id="n"></span></button></nav>
 <main><section id="entry" aria-label="Cargar lectura">
 <div class="msteps"><button id="s0">Día y hora</button><button id="s1">Tratamiento</button><button id="s2">Maceta</button><button id="s3">Insectos</button></div><p class="muted" id="context"></p>
@@ -51,20 +51,29 @@ body>.wrap{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), key='mambrinsida-demo-v1', bytxt={alive:'Vivo',dead:'Muerto',missing:'No encontrado',on:'En planta',off:'Fuera',unknown:'No anotada'};
+const embedded=window.parent!==window&&new URLSearchParams(location.search).get('dalbu')==='1';
+const $=id=>document.getElementById(id), oldKey='mambrinsida-demo-v1', key=oldKey+(embedded?':equipo':':visita'), bytxt={alive:'Vivo',dead:'Muerto',missing:'No encontrado',on:'En planta',off:'Fuera',unknown:'No anotada'};
 const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,name:'Insecticida '+i}))],r:[]});
 const blank=()=>Array.from({length:5},()=>({s:'',p:''}));
 let roster=[], observer='', db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='entry',step=0,current=0,session=null;
-function read(){const raw=localStorage.getItem(key);if(!raw)return defaults();const x=JSON.parse(raw);if(!Array.isArray(x.t)||!x.t.length||!Array.isArray(x.r))throw Error('Respaldo inválido');return x}
+function read(){
+ const own=localStorage.getItem(key),old=own?null:localStorage.getItem(oldKey),raw=own||old;
+ if(!raw)return defaults();const x=JSON.parse(raw);if(!Array.isArray(x.t)||!x.t.length||!Array.isArray(x.r))throw Error('Respaldo inválido');
+ if(old){const isTeam=r=>!!r.observer&&r.observer!=='Perfil de prueba';x.r=x.r.filter(r=>embedded===isTeam(r));}
+ return x;
+}
 function persist(x){localStorage.setItem(key,JSON.stringify(x));db=x}
 try{db=read()}catch(e){corrupt=true}
 const tell=s=>{$('msg').textContent=s};
-const embedded=window.parent!==window&&new URLSearchParams(location.search).get('dalbu')==='1';
+
 function authorLabel(r){return r.observer||'Sin perfil (anterior)'}
 function chooseObserver(name){if(!roster.includes(name))return;observer=name;document.body.classList.remove('profile-gate');const b=$('active-profile');b.hidden=false;b.textContent=name;b.title='Cambiar perfil · '+name;show('entry')}
-function paintProfiles(){$('profile-list').replaceChildren(...roster.map(name=>{const b=btn(name,()=>chooseObserver(name));b.className='profile-name';return b}));}
+function paintProfiles(){if(!embedded){$('profile-list').replaceChildren();return}$('profile-list').replaceChildren(...roster.map(name=>{const b=btn(name,()=>chooseObserver(name));b.className='profile-name';return b}));}
 function initProfiles(){const m=$('profile-msg'),back=$('profile-back');
- if(!embedded){m.textContent='Para usar los perfiles reales, ingresá desde Insecticidas en DalbuTrack. Este enlace permite probar el flujo con un perfil de demostración.';roster=['Perfil de prueba'];paintProfiles();return}
+ if(!embedded){m.textContent='No necesitás cuenta. Escribí el nombre que debe quedar en la lectura. Los datos de invitado quedan en este navegador.';$('guest-profile').hidden=false;
+  $('guest-profile').addEventListener('submit',e=>{e.preventDefault();const n=$('guest-name').value.trim().replace(/\s+/g,' ');if(n.length<2||n.length>60||/[\u0000-\u001f\u007f]/.test(n)){$('guest-error').textContent='Escribí un nombre de 2 a 60 caracteres.';return}
+   $('guest-error').textContent='';roster=[n];chooseObserver(n);
+  });return}
  back.hidden=true;m.textContent='Buscando los perfiles habilitados…';
  window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='mambrinsida:profiles'||!Array.isArray(e.data.names))return;
   roster=[...new Set(e.data.names.filter(n=>typeof n==='string').map(n=>n.trim()).filter(n=>n&&n.length<=100))];m.textContent=roster.length?'El perfil elegido se guarda en las nuevas lecturas de este dispositivo.':'No se pudieron cargar perfiles. Volvé a abrir Mambrinsida desde Insecticidas.';paintProfiles()});
@@ -143,13 +152,13 @@ function validate(){if(!observer)return 'Elegí quién toma la lectura.';if(!ses
 function save(){
  if(corrupt)return tell('No se puede escribir en el almacenamiento del navegador.');
  const err=validate();if(err)return tell(err);
- const row={id:editing||uid(),observer,t:treatment,p:pot,...session,b:bugs.map(b=>({...b})),date:new Date().toISOString(),note:$('nota').value.trim()};
+ const row={id:editing||uid(),observer,observer_source:embedded?'equipo':'invitado',t:treatment,p:pot,...session,b:bugs.map(b=>({...b})),date:new Date().toISOString(),note:$('nota').value.trim()};
  try{const x=read();
  if(!x.t.some(t=>t.id===treatment))return tell('No existe ese tratamiento.');
  if(x.r.some(r=>r.id!==row.id&&krecord(r)===krecord(row)))return tell('Ya existe una lectura para esta maceta y horario. Abrila en la planilla para corregirla.');
  const at=x.r.findIndex(r=>r.id===row.id);
  if(editing&&at<0)return tell('No se encontró la lectura que querés editar.');
- if(at<0)x.r.push(row);else x.r[at]={...row,observer:x.r[at].observer??null,edited_by:observer};
+ if(at<0)x.r.push(row);else x.r[at]={...row,observer:x.r[at].observer??null,observer_source:x.r[at].observer_source??null,edited_by:observer};
  persist(x);clearDraft();
  const next=Array.from({length:5},(_,k)=>k+1).filter(k=>k>pot).find(k=>!x.r.some(r=>krecord(r)===keyOf(treatment,k,slot(session))));pot=0;
  paintChoices();paintRows();stage(2);
