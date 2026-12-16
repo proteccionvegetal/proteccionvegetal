@@ -508,8 +508,8 @@ body>header{background:linear-gradient(180deg,#192923,#111d17);border-color:#354
  #start>:is(#run-toolbar,.field-hero,.score-strip,.menu-tiles){flex:none}
 }
 .cidex-pot-showcase::before{background:radial-gradient(ellipse at center,#a4e87936 0%,#89b66713 51%,transparent 76%);box-shadow:none}
-.cidex-pot-photo{transform-origin:50% 92%;filter:drop-shadow(0 .22rem .4rem #07110a35);animation:cidex-pot-turn 9s ease-in-out infinite}
-@keyframes cidex-pot-turn{0%,100%{transform:perspective(460px) rotateY(0)}25%{transform:perspective(460px) rotateY(-27deg)}75%{transform:perspective(460px) rotateY(27deg)}}
+.cidex-pot-photo{transform-origin:50% 92%;filter:drop-shadow(0 .22rem .4rem #07110a35);backface-visibility:visible;animation:cidex-pot-turn 10s linear infinite}
+@keyframes cidex-pot-turn{from{transform:perspective(460px) rotateY(0turn)}to{transform:perspective(460px) rotateY(1turn)}}
 
 /* Three rolling meter pulses, separate from the ordinary panel queue. */
 .score-strip>.score{--meter-turn:0s}
