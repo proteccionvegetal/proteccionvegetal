@@ -500,6 +500,43 @@ body>header{background:linear-gradient(180deg,#192923,#111d17);border-color:#354
 #work :is(#study-picker,#rep-picker)::after{margin-block-end:calc(0px - var(--study-floor));background-position:center calc(100% + clamp(17px,4.5vh,35px));opacity:.66;mask-image:linear-gradient(180deg,#000 0%,#000 50%,#000c 69%,#0005 88%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,#000c 69%,#0005 88%,transparent 100%)}
 #work>main:has(>#unlock:not([hidden])){display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding-block:var(--mam-card-gap)}
 #work #unlock{margin:0 auto!important;max-height:100%;min-height:0}
+
+/* The dashboard stays centered, with safe overflow in short viewports. */
+#start:not([hidden]){align-content:safe center}
+@media(max-width:739px), (max-height:534px){
+ #start:not([hidden]){display:flex;flex-direction:column;justify-content:flex-start;justify-content:safe center}
+ #start>:is(#run-toolbar,.field-hero,.score-strip,.menu-tiles){flex:none}
+}
+.cidex-pot-showcase::before{background:radial-gradient(ellipse at center,#a4e87936 0%,#89b66713 51%,transparent 76%);box-shadow:none}
+.cidex-pot-photo{transform-origin:50% 92%;filter:drop-shadow(0 .22rem .4rem #07110a35);animation:cidex-pot-turn 9s ease-in-out infinite}
+@keyframes cidex-pot-turn{0%,100%{transform:perspective(460px) rotateY(0)}25%{transform:perspective(460px) rotateY(-27deg)}75%{transform:perspective(460px) rotateY(27deg)}}
+
+/* Three rolling meter pulses, separate from the ordinary panel queue. */
+.score-strip>.score{--meter-turn:0s}
+.score-strip>.score:nth-child(2){--meter-turn:1.9s}
+.score-strip>.score:nth-child(3){--meter-turn:3.8s}
+.score-strip .cidex-meter-edge .cidex-meter-light{
+ animation:cidex-meter-quick 5.7s ease-in-out calc(var(--meter-turn,0s) + var(--meter-delay,0s)) infinite
+}
+@keyframes cidex-meter-quick{0%,3%{opacity:0}12%,24%{opacity:.95}30%,100%{opacity:0}}
+
+/* Buttons use the same green, segmented on/off highlights as the meters. */
+button.cidex-edge-host > svg.cidex-button-edge{opacity:.74}
+.cidex-button-edge .cidex-edge-tail{stroke:#a0da65;stroke-width:1.15;stroke-dasharray:11 5 6 18 9 5 4 62;stroke-dashoffset:8;filter:blur(.32px) drop-shadow(0 0 1.05px #abe777)}
+.cidex-button-edge .cidex-edge-tip{stroke:#e2ffa5;stroke-width:.88;stroke-dasharray:4 12 3 31 2 68;stroke-dashoffset:8;filter:drop-shadow(0 0 1px #b7ee76)}
+button.cidex-edge-on > .cidex-button-edge rect{animation:cidex-button-lights 10.8s ease-in-out both}
+button.cidex-edge-on > .cidex-button-edge .cidex-edge-tip{animation-delay:.14s}
+@keyframes cidex-button-lights{0%,44%,53%,100%{opacity:0}12%,28%{opacity:.67}67%,78%{opacity:.52}}
+button:disabled > svg.cidex-button-edge,[aria-disabled="true"] > svg.cidex-button-edge{display:none}
+@media(max-width:530px){
+ .headtools #fs>svg.cidex-button-edge,.ledger-head #sheet-fs>svg.cidex-button-edge{
+  display:block;inset:7px 5px;width:calc(100% - 10px);height:calc(100% - 14px);border-radius:.44rem
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .cidex-pot-photo,.score-strip .cidex-meter-edge .cidex-meter-light,button.cidex-edge-on > .cidex-button-edge rect{animation:none!important}
+ .headtools #fs>svg.cidex-button-edge,.ledger-head #sheet-fs>svg.cidex-button-edge{display:none}
+}
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
 #mam-intro:not([open]){display:none}#mam-intro[open]{display:grid;place-items:center;animation:mi-exit var(--mi-duration) linear both}
@@ -1212,6 +1249,7 @@ $('team-remember').addEventListener('click',remember);
   if(style.position==='static')node.classList.add('cidex-edge-anchor');
   node.classList.add('cidex-edge-host');
   const svg=make('svg');svg.setAttribute('class','cidex-edge');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+  if(node.matches('button'))svg.classList.add('cidex-button-edge');
   svg.style.setProperty('--cidex-edge-radius',style.borderTopLeftRadius.split(' ')[0]||'.6rem');
   if(node.matches('.score-ring')){
    svg.classList.add('cidex-meter-edge');svg.setAttribute('viewBox','0 0 48 48');
@@ -1219,7 +1257,7 @@ $('team-remember').addEventListener('click',remember);
    [[-135,-12],[-1,102],[115,131],[-162,-150]].forEach(([from,to],i)=>{
     const d='M'+xy(from)+' A21.3 21.3 0 0 1 '+xy(to);
     const slot=make('path');slot.setAttribute('d',d);slot.setAttribute('class','cidex-meter-slot');
-    const light=make('path');light.setAttribute('d',d);light.setAttribute('class','cidex-meter-light');light.style.setProperty('--meter-delay',(i*.23)+'s');
+    const light=make('path');light.setAttribute('d',d);light.setAttribute('class','cidex-meter-light');light.style.setProperty('--meter-delay',(i*.055)+'s');
     svg.append(slot,light);
    });
   }else{
@@ -1228,7 +1266,7 @@ $('team-remember').addEventListener('click',remember);
   }
   }
   mounted.set(node,svg);node.append(svg);
-  if(observer)observer.observe(node);
+  if(observer&&!node.matches('.score-ring'))observer.observe(node);
  }
  function scan(node){
   if(node.nodeType!==1)return;
