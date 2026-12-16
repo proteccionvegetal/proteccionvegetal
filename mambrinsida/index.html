@@ -698,10 +698,14 @@ button.cidex-edge-on > .cidex-button-edge rect{animation-timing-function:cubic-b
  #work #start .field-hero{min-height:clamp(210px,36vh,360px)}
  #work #start .menu-tiles{align-content:start}
 
- #work,#work:has(#saved:not([hidden])){grid-template-rows:minmax(0,1fr) auto auto auto}
+ #work,#work:has(#saved:not([hidden])){
+  --desk-footer-height:2.3rem;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
+  padding-bottom:var(--desk-footer-height)
+ }
  #work>.mam-credit{
-  position:relative;left:50%;transform:translateX(-50%);width:100vw;max-width:none;
-  margin:.42rem 0 0;border:0;border-top:1px solid #334a3c;border-radius:0;
+  position:fixed;inset:auto 0 0;width:auto;height:var(--desk-footer-height);
+  z-index:3;margin:0;border:0;border-top:1px solid #334a3c;border-radius:0;
   background:#101d17;padding:.33rem 0
  }
  #work:has(#start:not([hidden]))>.mam-dock{display:none}
