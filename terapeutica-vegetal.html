@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Guía de terapéutica vegetal: monitoreo, diagnóstico, manejo integrado y un caso práctico de trampas adhesivas."><title>Terapéutica vegetal · FCA UNNE</title><link rel="stylesheet" href="portal.css"><style>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Guía de terapéutica vegetal: malezas, enfermedades, plagas, herbicidas, fungicidas, insecticidas y aplicación agrícola con drones."><title>Terapéutica vegetal · FCA UNNE</title><link rel="stylesheet" href="portal.css"><style>
   .tv{--tv-ink:#153d30;--tv-green:#205b45;--tv-acid:#d6ed9e;--tv-line:#cfded1;--tv-bg:#fbfcf7}
   .tv .hero{position:relative;border-bottom:4px solid var(--tv-acid);min-height:clamp(420px,43vw,610px);background-image:linear-gradient(90deg,#0a231bf5 0%,#0a231bd9 32%,#0a231b3b 74%),var(--foto)}
   .tv .hero h1{font-size:clamp(2.8rem,7.8vw,7.2rem);max-width:9ch;text-wrap:balance;letter-spacing:-.062em}
@@ -32,6 +32,21 @@
   .tv-footnote{font-size:.89rem;max-width:66ch}
   @media(max-width:700px){.tv-split{grid-template-columns:1fr}.tv .hero{background-position:64% center;background-image:linear-gradient(90deg,#0a231bf2,#0a231bbd 63%,#0a231b63),var(--foto)}}
   @media(prefers-reduced-motion:reduce){.tv *, .tv *::before,.tv *::after{animation:none!important;transition:none!important}.tv-card:hover{transform:none}}
+
+  .tv .tv-index{padding:clamp(2.3rem,5vw,4rem) 0}
+  .tv-index a.tv-card{display:block}.tv-index a.tv-card h3{color:var(--tv-ink)}
+  .tv .tv-chapter{border-top:1px solid var(--tv-line);padding:clamp(2.5rem,6vw,5rem) 0;scroll-margin-top:1rem}
+  .tv-chapter h3{margin-top:1rem}.tv-chapter p{max-width:80ch}
+  .tv-callout{background:#eaf2e6;border-inline-start:4px solid #4c7b54;padding:.9rem 1rem;margin:1rem 0;border-radius:0 8px 8px 0}
+  .tv .tv-source{font-size:.92rem}.tv .tv-source a,.tv .tv-callout a{text-decoration:underline;text-underline-offset:.19em}.tv .tv-table{overflow:auto;margin:.75rem 0;padding:0 1rem 1rem}
+  .tv table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.94rem}
+  .tv caption{text-align:left;font-weight:740;padding:.35rem 0 .65rem}
+  .tv td,.tv th{text-align:left;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--tv-line);line-height:1.42}
+  .tv thead{background:#e7f0e4}.tv tbody tr:nth-child(even){background:#f5f8f2}
+  .tv details[open]>.tv-table{animation:tv-enter .24s ease-out both}
+  .tv .tv-spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+  .tv .tv-inset{list-style-position:outside;padding:0 1.3rem 1rem 2.3rem;margin:0}
+  .tv .tv-table:focus-visible{outline:3px solid #a95d19;outline-offset:-3px}
 </style>
 </head><body><header><div class="strip"><div class="wrap"><span>Universidad Nacional del Nordeste</span><a href="https://www.agr.unne.edu.ar/">Facultad de Ciencias Agrarias ↗</a></div></div>
 <div class="mast"><nav class="wrap" aria-label="Navegación principal"><a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal" title="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv"><span>Protección</span> <span>Vegetal</span></span></a><div class="links"><a href="index.html#inicio">Áreas de estudio</a><a href="https://www.agr.unne.edu.ar/index.php/docentes-investigadores/departamentos">Departamento ↗</a></div></nav></div></header><main class="tv" id="terapeutica">
@@ -44,7 +59,7 @@
     </div>
   </section>
   <div class="tv-navbox"><nav class="wrap tv-nav" aria-label="En esta página">
-    <a href="#recorrido">Recorrido de campo</a><a href="#herramientas">Herramientas de manejo</a><a href="#caso">Caso práctico</a><a href="#recursos">Recursos</a>
+    <a href="#recorrido">Recorrido de campo</a><a href="#herramientas">Manejo integrado</a><a href="#biblioteca">Biblioteca fitosanitaria</a><a href="#drones">Drones y aplicación</a><a href="#caso">Caso práctico</a><a href="#recursos">Recursos</a>
   </nav></div>
   <section class="wrap tv-block" id="recorrido" aria-labelledby="tv-recorrido">
     <span class="tv-kicker">01 · Del lote al registro</span>
@@ -66,8 +81,67 @@
       <details><summary>Modos de acción y resistencia</summary><p>Cambiar de marca no necesariamente cambia el modo de acción. Consultá el grupo de modo de acción y usá métodos no químicos para no depender de una sola herramienta.</p></details>
     </div>
   </section></div>
+
+  <div class="tv-tint">
+    <section class="wrap tv-index" id="biblioteca" aria-labelledby="tv-biblioteca">
+      <span class="tv-kicker">03 · Biblioteca fitosanitaria</span><h2 id="tv-biblioteca">Reconocer el problema antes de elegir el producto</h2>
+      <p class="tv-lead">Entrá por el problema que estás viendo. Las tablas explican familias y modos de acción con ejemplos, y enlazan a los catálogos completos. Que un ingrediente figure como ejemplo no significa que esté autorizado para tu cultivo, blanco o método de aplicación.</p>
+      <div class="tv-grid">
+        <a class="tv-card" href="#malezas"><span class="tv-n" aria-hidden="true">01</span><h3>Malezas y herbicidas</h3><p>Reconocer especies, entender la selectividad y leer los grupos HRAC.</p></a>
+        <a class="tv-card" href="#enfermedades"><span class="tv-n" aria-hidden="true">02</span><h3>Enfermedades y fungicidas</h3><p>Distinguir los síntomas y comparar los principales grupos FRAC.</p></a>
+        <a class="tv-card" href="#plagas"><span class="tv-n" aria-hidden="true">03</span><h3>Plagas e insecticidas</h3><p>Distinguir el insecto del daño y consultar clases IRAC.</p></a>
+        <a class="tv-card" href="#drones"><span class="tv-n" aria-hidden="true">04</span><h3>Pulverización y drones</h3><p>Entender cobertura, deriva, verificación y autorizaciones.</p></a>
+      </div>
+    </section>
+  </div>
+  <section class="wrap tv-chapter" id="malezas" aria-labelledby="tv-malezas">
+    <span class="tv-kicker">Biblioteca · 01</span><h2 id="tv-malezas">Malezas y herbicidas</h2>
+    <p>Una maleza compite con el cultivo o dificulta su manejo. Para reconocerla, mirá si es gramínea, ciperácea o latifoliada; observá hojas, tallos, lígula, flores y forma de rebrotes. Registrá si está en un borde, en manchones o distribuida en todo el lote.</p>
+    <div class="tv-spread">
+      <article class="tv-card"><h3>Ejemplos en cultivos extensivos</h3><p><strong>Yuyo colorado:</strong> el nombre abarca especies de <i>Amaranthus</i>, por lo que conviene confirmar la identidad. <strong>Rama negra:</strong> distinguí la roseta de la planta elongada. <strong>Sorgo de Alepo:</strong> es perenne y puede rebrotar de rizomas; que se seque la parte aérea no demuestra control de toda la planta.</p></article>
+      <article class="tv-card"><h3>Qué significa lo que leés en el marbete</h3><p><strong>Preemergente</strong> y <strong>postemergente</strong> indican momento: verificá si se refiere al cultivo, a la maleza o a ambos. <strong>Residual</strong> describe actividad que persiste en el suelo. <strong>Contacto</strong> y <strong>sistémico</strong> distinguen acción localizada de translocación. <strong>Selectivo</strong> no significa inocuo en cualquier cultivo o estado.</p></article>
+    </div>
+    <details><summary>Ver 10 grupos HRAC con ejemplos</summary><div class="tv-table" tabindex="0" role="region" aria-label="Herbicidas: sitios de acción representativos"><table><caption>Herbicidas: sitios de acción representativos</caption><thead><tr><th scope="col">Grupo HRAC</th><th scope="col">Qué altera</th><th scope="col">Ejemplos de activos</th></tr></thead><tbody><tr><th scope="row">1 · ACCasa</th><td>La síntesis de ácidos grasos en gramíneas sensibles.</td><td>Cletodim, haloxifop.</td></tr><tr><th scope="row">2 · ALS</th><td>La síntesis de aminoácidos ramificados.</td><td>Imazetapir, metsulfurón-metil.</td></tr><tr><th scope="row">3 · Microtúbulos</th><td>La división celular y el desarrollo de plántulas.</td><td>Pendimetalina, trifluralina.</td></tr><tr><th scope="row">4 · Auxinas sintéticas</th><td>La regulación del crecimiento.</td><td>2,4-D, dicamba.</td></tr><tr><th scope="row">5 · Fotosistema II</th><td>El transporte de electrones durante la fotosíntesis.</td><td>Atrazina, metribuzina.</td></tr><tr><th scope="row">9 · EPSPS</th><td>Una ruta de síntesis de aminoácidos aromáticos.</td><td>Glifosato.</td></tr><tr><th scope="row">10 · Glutamina sintetasa</th><td>La asimilación del nitrógeno; se acumula amonio.</td><td>Glufosinato.</td></tr><tr><th scope="row">14 · PPO</th><td>Se produce daño oxidativo de membranas.</td><td>Fomesafen, flumioxazina.</td></tr><tr><th scope="row">15 · VLCFA</th><td>La síntesis de ácidos grasos de cadena muy larga.</td><td>S-metolacloro, piroxasulfona.</td></tr><tr><th scope="row">27 · HPPD</th><td>Se afecta la formación de pigmentos protectores; puede aparecer blanqueamiento.</td><td>Mesotriona, tembotriona.</td></tr></tbody></table></div></details>
+    <aside class="tv-callout"><strong>Si quedan plantas vivas, no asumas resistencia.</strong> Confirmá la especie y revisá el estado al momento de la intervención, las fallas de cobertura y si aparecieron nuevas emergencias. Sumá rotación, cultivos de cobertura y medidas para reducir el retorno de semillas al suelo. No dependas solo de cambiar de marca.</aside>
+    <p class="tv-source">Para profundizar: <a href="https://hracglobal.com/tools/classification-lookup">clasificación completa HRAC</a> · <a href="https://www.argentina.gob.ar/sites/default/files/2024/09/las_malezas_en_la_produccion_algodonera_que_es_lo_que_sabemos.pdf">INTA: malezas en la producción algodonera</a> · <a href="https://www.argentina.gob.ar/noticias/recomendaciones-para-el-manejo-integrado-de-malezas">INTA: manejo integrado</a>.</p>
+  </section>
+  <section class="wrap tv-chapter" id="enfermedades" aria-labelledby="tv-enfermedades">
+    <span class="tv-kicker">Biblioteca · 02</span><h2 id="tv-enfermedades">Enfermedades y fungicidas</h2>
+    <p>Una mancha, clorosis o marchitez es un <strong>síntoma</strong>; una estructura del organismo causante, como el polvillo de una pústula que está esporulando, es un <strong>signo</strong>. En maíz, las pústulas orientan a roya, pero una foto aislada no basta para descartar otras causas. Evaluá susceptibilidad del híbrido, ambiente y distribución; si el diagnóstico cambia la decisión, confirmalo con asesoramiento o laboratorio.</p>
+    <div class="tv-spread">
+      <article class="tv-card"><h3>Incidencia no es severidad</h3><p>Si observás síntomas en 8 de 20 plantas, la incidencia es 40%. La severidad mide cuánto tejido está afectado en la unidad evaluada. Dos lotes con la misma incidencia pueden tener severidades muy distintas. Usá el mismo método para comparar fechas.</p></article>
+      <article class="tv-card"><h3>Protección no es reparación</h3><p>Un protector actúa antes de la infección. Algunos activos tienen acción sobre infecciones recientes, según el patógeno y el producto; no recuperan tejido necrosado. Los oomicetos son distintos de los hongos y los fungicidas no tratan virosis ni daños de origen abiótico.</p></article>
+    </div>
+    <details><summary>Ver grupos FRAC y ejemplos</summary><div class="tv-table" tabindex="0" role="region" aria-label="Fungicidas: modos de acción representativos"><table><caption>Fungicidas: modos de acción representativos</caption><thead><tr><th scope="col">Grupo FRAC</th><th scope="col">Qué altera</th><th scope="col">Ejemplos de activos</th></tr></thead><tbody><tr><th scope="row">1 · MBC</th><td>La formación de microtúbulos y la división celular.</td><td>Carbendazim.</td></tr><tr><th scope="row">3 · DMI</th><td>La síntesis de esteroles de membrana.</td><td>Tebuconazol, propiconazol.</td></tr><tr><th scope="row">4 · Fenilamidas</th><td>La síntesis de ARN ribosomal en oomicetos sensibles.</td><td>Metalaxil-M.</td></tr><tr><th scope="row">7 · SDHI</th><td>La succinato deshidrogenasa en la respiración mitocondrial.</td><td>Boscalid, fluxapiroxad.</td></tr><tr><th scope="row">11 · QoI</th><td>El sitio Qo del complejo III de la respiración mitocondrial.</td><td>Azoxistrobina, piraclostrobina.</td></tr><tr><th scope="row">12 · Fenilpirroles</th><td>La señalización osmótica.</td><td>Fludioxonil.</td></tr><tr><th scope="row">40 · CAA</th><td>Procesos vinculados con la síntesis de celulosa en oomicetos.</td><td>Mandipropamid, dimetomorf.</td></tr><tr><th scope="row">M01 / M03 · Multisitio</th><td>Distintos procesos a la vez; menor probabilidad relativa de resistencia que muchos sitios únicos.</td><td>Compuestos de cobre / mancozeb, respectivamente.</td></tr></tbody></table></div></details>
+    <aside class="tv-callout"><strong>La movilidad y el modo de acción son cosas distintas.</strong> Un producto de contacto queda principalmente sobre la superficie; otros atraviesan la hoja o se mueven dentro de ella en distinta medida. Para resistencia, revisá el código FRAC y la estrategia autorizada para el cultivo, sin interpretar una mezcla como permiso para repetir siempre los mismos grupos.</aside>
+    <p class="tv-source">Para profundizar: <a href="https://www.frac.info/fungicide-resistance-management/by-frac-mode-of-action-group/">clasificación FRAC</a> · <a href="https://www.argentina.gob.ar/noticias/claves-para-manejar-las-principales-enfermedades-del-maiz">INTA: enfermedades del maíz</a>.</p>
+  </section>
+  <section class="wrap tv-chapter" id="plagas" aria-labelledby="tv-plagas">
+    <span class="tv-kicker">Biblioteca · 03</span><h2 id="tv-plagas">Plagas e insecticidas</h2>
+    <p>Encontrar un insecto no equivale a encontrar daño que justifique intervenir. Identificá la especie y su estado (huevo, ninfa, larva o adulto, según corresponda), mirá si el daño es reciente y registrá qué parte de la planta está afectada. Anotá también enemigos naturales. El umbral, cuando existe, depende del cultivo, la etapa y la plaga.</p>
+    <div class="tv-spread">
+      <article class="tv-card"><h3>Maíz: cogollero y chicharrita</h3><p>Para cogollero, diferenciá lesiones recientes y presencia de larvas de cicatrices viejas. En chicharrita, un conteo de adultos informa presencia y tendencia; no mide por sí solo infección ni incidencia de achaparramiento.</p></article>
+      <article class="tv-card"><h3>Algodón: observá el órgano afectado</h3><p>Registrá si el daño se concentra en hojas, pimpollos o cápsulas, y buscá la causa antes de atribuirlo a un insecto. Si hay sospecha de una plaga bajo control oficial, verificá las instrucciones de SENASA. Los ácaros no son insectos y requieren identificación y productos específicos si corresponde.</p></article>
+    </div>
+    <details><summary>Ver 9 grupos IRAC con ejemplos</summary><div class="tv-table" tabindex="0" role="region" aria-label="Insecticidas: modos de acción representativos"><table><caption>Insecticidas: modos de acción representativos</caption><thead><tr><th scope="col">Grupo IRAC</th><th scope="col">Qué altera</th><th scope="col">Ejemplos de activos</th></tr></thead><tbody><tr><th scope="row">1A · Carbamatos</th><td>Inhiben la acetilcolinesterasa.</td><td>Tiodicarb.</td></tr><tr><th scope="row">3A · Piretroides</th><td>Modulan los canales de sodio.</td><td>Lambda-cihalotrina, deltametrina.</td></tr><tr><th scope="row">4A · Neonicotinoides</th><td>Actúan sobre receptores nicotínicos de acetilcolina.</td><td>Imidacloprid, tiametoxam, clotianidina.</td></tr><tr><th scope="row">5 · Espinosinas</th><td>Modulan alostéricamente receptores nicotínicos.</td><td>Espinosad.</td></tr><tr><th scope="row">6 · Avermectinas</th><td>Modulan canales de cloro regulados por glutamato.</td><td>Abamectina, benzoato de emamectina.</td></tr><tr><th scope="row">11A · Bt</th><td>Proteínas insecticidas que alteran la membrana del intestino medio en larvas sensibles.</td><td>Formulados de Bacillus thuringiensis.</td></tr><tr><th scope="row">15 · Reguladores del crecimiento</th><td>Afectan la formación de quitina.</td><td>Lufenurón.</td></tr><tr><th scope="row">22A · Oxadiazinas</th><td>Bloquean canales de sodio.</td><td>Indoxacarb.</td></tr><tr><th scope="row">28 · Diamidas</th><td>Modulan los receptores de rianodina y afectan la función muscular.</td><td>Clorantraniliprol.</td></tr></tbody></table></div></details>
+    <aside class="tv-callout"><strong>Ejemplo de rotación aparente:</strong> pasar de imidacloprid a tiametoxam cambia el ingrediente, pero ambos son IRAC 4A. El código ayuda a distinguir un cambio real de modo de acción. Considerá el impacto sobre polinizadores y enemigos naturales y las restricciones del marbete.</aside>
+    <p class="tv-source">Para profundizar: <a href="https://irac-online.org/mode-of-action/">clasificación completa IRAC</a> · <a href="https://www.argentina.gob.ar/senasa/programas-sanitarios/productosveterinarios-fitosanitarios-y-fertilizantes/registro-nacional-de-terapeutica-vegetal">usos y autorizaciones de SENASA</a>.</p>
+  </section>
+  <section class="wrap tv-chapter" id="drones" aria-labelledby="tv-drones">
+    <span class="tv-kicker">Biblioteca · 04</span><h2 id="tv-drones">Pulverización y drones: medir antes de dar por hecho</h2>
+    <p>Un dron de monitoreo puede ayudar a encontrar manchones; esos mapas no identifican por sí solos la causa. Un dron aplicador deposita gotas y debe evaluarse como cualquier equipo: llegar al blanco previsto, lograr cobertura suficiente y minimizar el movimiento fuera del área. No es automáticamente más preciso ni reemplaza al terrestre en todos los casos.</p>
+    <div class="tv-spread">
+      <article class="tv-card"><h3>Volumen, dosis y cobertura</h3><p>Los litros por hectárea son volumen de caldo, no cantidad de ingrediente activo. La cobertura describe cuánto del blanco reciben las gotas; depósito y uniformidad requieren verificación. Un mapa de vuelo confirma dónde pasó el equipo, no que el interior del canopeo haya recibido una deposición pareja.</p></article>
+      <article class="tv-card"><h3>Deriva y decisión de no aplicar</h3><p>La deriva es el movimiento fuera del objetivo. Considerá viento y su dirección, inversión térmica, evaporación, barreras, cursos de agua, viviendas y cultivos sensibles. Si no podés cumplir el marbete, las restricciones locales o las condiciones de operación segura, no apliques.</p></article>
+    </div>
+    <details><summary>Lista de chequeo antes y después de una aplicación agrícola</summary>
+      <ol class="tv-inset"><li>Confirmar el problema, la necesidad y los límites del área a tratar.</li><li>Revisar el producto formulado, el uso y el método autorizado; consultar al profesional responsable y verificar los requisitos de operador, aeronave, espacio aéreo y normativa provincial y municipal.</li><li>Verificar cobertura y uniformidad con una prueba de agua limpia y colectores apropiados, en condiciones seguras y con personal habilitado. Las tarjetas hidrosensibles muestran impactos, no cuantifican por sí solas la masa de ingrediente activo.</li><li>Documentar equipo, fecha, sector, condiciones, incidencias y el resultado del monitoreo posterior. Respetar las condiciones de seguridad y reingreso del marbete.</li></ol>
+    </details>
+    <aside class="tv-callout"><strong>En Argentina, la autorización del vuelo y la del producto son distintas.</strong> Revisá las RAAC vigentes de ANAC, el listado actualizado de SENASA para VANT y las restricciones de la jurisdicción donde se trabajaría. La Resolución SENASA 869/2026 prevé un procedimiento excepcional para nuevos métodos; no habilita automáticamente cualquier producto para drones.</aside>
+    <p class="tv-source">Para profundizar: <a href="https://www.argentina.gob.ar/senasa/programas-sanitarios/productosveterinarios-fitosanitarios-y-fertilizantes/registro-nacional-de-terapeutica-vegetal">SENASA: listado para VANT</a> · <a href="https://www.argentina.gob.ar/anac/vant-svant/reglamento-vant-svant/referencia-normativa">ANAC: normativa para drones</a> · <a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/347901/20260924">Resolución SENASA 869/2026</a> · <a href="https://www.argentina.gob.ar/node/499456">INTA: evaluación de deriva</a>.</p>
+  </section>
   <section class="wrap tv-block" id="caso" aria-labelledby="tv-caso">
-    <div class="tv-casebox"><span class="tv-kicker">03 · Caso práctico</span><h2 id="tv-caso">Aumentaron las capturas. ¿Aplicás?</h2>
+    <div class="tv-casebox"><span class="tv-kicker">04 · Caso práctico</span><h2 id="tv-caso">Aumentaron las capturas. ¿Aplicás?</h2>
       <p class="tv-lead">En una trampa adhesiva del borde se contaron más insectos que en la lectura anterior. Todavía no se confirmó su identidad ni se revisaron plantas. Elegí qué harías primero y abrí la devolución.</p>
       <details name="tv-respuesta"><summary>Aplicar porque subieron las capturas</summary><p><strong>No alcanza para decidir.</strong> Una trampa registra capturas en un sitio y un período. No confirma la especie, el daño al cultivo ni la distribución en el lote.</p></details>
       <details name="tv-respuesta"><summary>Identificar lo capturado y revisar las plantas</summary><p><strong>Es el mejor primer paso.</strong> Confirmá qué se capturó, compará lecturas tomadas con el mismo criterio y verificá en campo si hay daño y cómo se distribuye. Con esa información podés evaluar si corresponde actuar o seguir monitoreando.</p></details>
@@ -75,7 +149,7 @@
     </div>
   </section>
   <div class="tv-tint"><section class="wrap tv-block" id="recursos" aria-labelledby="tv-recursos">
-    <span class="tv-kicker">04 · Para consultar</span><h2 id="tv-recursos">Recursos para el próximo recorrido</h2>
+    <span class="tv-kicker">05 · Para consultar</span><h2 id="tv-recursos">Recursos para el próximo recorrido</h2>
     <p class="tv-lead">Consultá el registro oficial y volvé a las otras áreas de Protección Vegetal para profundizar en el reconocimiento del problema.</p>
     <div class="tv-actions"><a class="cta" href="https://www.argentina.gob.ar/senasa/programas-sanitarios/productosveterinarios-fitosanitarios-y-fertilizantes/registro-nacional-de-terapeutica-vegetal">Registro y vademécum de SENASA ↗</a><a class="cta" href="index.html#inicio">← Volver a Protección Vegetal</a></div>
     <p class="tv-footnote">Material introductorio para estudiantes. El caso es didáctico; no indica tratamientos ni dosis.</p>
