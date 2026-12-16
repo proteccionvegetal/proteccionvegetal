@@ -28,10 +28,10 @@ body>.wrap{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #reading-detail{color:var(--txt);background:var(--panel);border:1px solid var(--stroke);border-radius:.8rem;max-width:min(94vw,41rem);width:100%;max-height:88dvh;overflow:auto;padding:.8rem}#reading-detail::backdrop{background:#071110bf}#reading-detail h3{margin:.18rem 0;color:var(--txt)}#reading-detail ul{list-style:none;padding:0;margin:.4rem 0}#reading-detail li{padding:.3rem .1rem;border-top:1px solid var(--stroke)}#reading-detail .note-text{white-space:pre-wrap;overflow-wrap:anywhere}#reading-detail button{min-height:42px}
 @media(max-width:720px){#saved .ledger-table{display:none}#saved .ledger-cards{display:block}}
 @media(max-height:525px){.ledger-head .eyebrow,.ledger-note{display:none}.ledger-tools label{font-size:.71rem}.ledger-tools select,.ledger-tools button,.ledger-head button{min-height:34px}.ledger-totals .statpill{padding:.16rem .34rem}}.ledger-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto} @media(max-width:345px){.ledger-tools{gap:.2rem}.ledger-tools select,.ledger-tools button{font-size:.75rem;padding:.24rem}} #profile-page{overflow:auto;min-height:0;padding:.55rem 0}#profile-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.4rem;margin:.5rem 0}.profile-name{text-align:left;min-height:48px}.profile-back{color:var(--accent)}#active-profile{max-width:17ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ledger-table table{min-width:785px}#profile-page{height:100%;min-height:0;overflow:auto;padding:0}#profile-page .card{margin-bottom:0}#start{padding:clamp(.8rem,4vw,1.4rem)}.menu-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem;margin-top:.75rem}.menu-tiles button{text-align:left;min-height:76px;padding:.7rem}.menu-tiles strong,.menu-tiles span{display:block}.menu-tiles span{font-size:.84rem;color:var(--muted);font-weight:500;margin-top:.24rem}.menu-tiles #start-data{background:#305238} </style></head><body>
-<header><div class="wrap"><div><span class="eyebrow">Ensayo de insecticidas</span><h1>Mambrinsida</h1></div><div class="headtools"><span class="badge">Prueba local</span><button id="active-profile" type="button" hidden>Cambiar perfil</button><button id="fs" type="button" aria-pressed="false">Pantalla completa</button></div></div></header>
+<header><div class="wrap"><div><span class="eyebrow">Ensayo de insecticidas</span><h1>Mambrinsida</h1></div><div class="headtools"><span class="badge" id="mode-badge">Prueba local</span><button id="team-lock" type="button" hidden>Cerrar acceso</button><button id="active-profile" type="button" hidden>Cambiar perfil</button><button id="fs" type="button" aria-pressed="false">Pantalla completa</button></div></div></header>
 
 <div class="wrap" id="work"><nav class="nav" aria-label="Vistas"><button id="capture" aria-pressed="false">Toma de datos</button><button id="ledger" aria-pressed="false">Tabla <span id="n"></span></button></nav>
-<main><section id="start" class="card card-start" aria-label="Inicio"><span class="eyebrow">Ensayo de insecticidas</span><h2>¿Qué querés hacer?</h2><div class="menu-tiles"><button type="button" id="start-data"><strong>Toma de datos</strong><span>Elegí un perfil y cargá una lectura</span></button><button type="button" id="start-table"><strong>Tabla</strong><span>Consultá las lecturas de este navegador</span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Antes de registrar</span><h2 id="profile-title">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list"></div><a class="profile-back" id="profile-back" href="../dalbutrack/">Ir a DalbuTrack</a></div></section><section id="entry" hidden aria-label="Cargar lectura">
+<main><section id="unlock" class="card card-start" hidden><h2>Acceso del equipo</h2><form id="team-unlock"><div class="formrow"><label>Código de equipo<input id="team-pin" type="password" pattern="[0-9]{4}" inputmode="numeric" maxlength="4" autocomplete="off" required></label><button id="team-connect" class="primary" type="submit">Entrar</button></div><p id="team-status" class="muted" role="status">Ingresá el PIN de 4 dígitos. No necesitás cuenta.</p></form></section><section id="start" class="card card-start" aria-label="Inicio"><span class="eyebrow">Ensayo de insecticidas</span><h2>¿Qué querés hacer?</h2><div class="menu-tiles"><button type="button" id="start-data"><strong>Toma de datos</strong><span>Elegí un perfil y cargá una lectura</span></button><button type="button" id="start-table"><strong>Tabla</strong><span>Consultá y descargá las lecturas</span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Antes de registrar</span><h2 id="profile-title">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list"></div><a class="profile-back" id="profile-back" href="../dalbutrack/">Ir a DalbuTrack</a></div></section><section id="entry" hidden aria-label="Cargar lectura">
 <div class="msteps"><button id="s0">Día y hora</button><button id="s1">Tratamiento</button><button id="s2">Maceta</button><button id="s3">Insectos</button></div><p class="muted" id="context"></p>
 <section class="card pane" id="p0"><h2>1. Día y hora de observación</h2><div class="cluster" id="days"></div><div class="time"><label>Día del ensayo<input type="number" id="day" min="1" max="999" value="1" inputmode="numeric"></label><label>Hora<input type="time" id="hour" step="60"></label><button class="primary" id="next">Elegir tratamiento</button></div><p class="muted">Ejemplo: Día 1, 14:00. La ronda se mantiene al cambiar de maceta.</p></section>
 <section class="card pane" id="p1" hidden><h2>2. Elegí insecticida o testigo</h2><div class="cluster" id="treatments"></div><details><summary>Editar o agregar insecticida</summary><div class="formrow"><label>Nombre<input id="name" maxlength="45"></label><button id="rename">Renombrar elegido</button><button id="add">Agregar</button></div></details></section>
@@ -39,7 +39,7 @@ body>.wrap{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 <section class="card pane" id="p3" hidden><h2>4. Insectos</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
-<div class="ledger-head"><div><span class="eyebrow">Mambrinsida</span><h2 id="table-title">Planilla de lecturas</h2><p class="muted ledger-note">Guardado local en este navegador</p></div><button id="sheet-fs" type="button" aria-pressed="false">Pantalla completa</button></div>
+<div class="ledger-head"><div><span class="eyebrow">Mambrinsida</span><h2 id="table-title">Planilla de lecturas</h2><p class="muted ledger-note" id="data-status">Guardado local en este navegador</p></div><button id="sheet-fs" type="button" aria-pressed="false">Pantalla completa</button></div>
 <div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button><button id="xlsx" type="button" aria-label="Descargar Excel XLSX de las lecturas filtradas" title="Descargar Excel (.xlsx)">Excel</button></div>
 <div class="ledger-totals" aria-label="Totales de las lecturas filtradas" id="ledger-totals"></div>
 <p id="empty" class="muted" aria-live="polite"></p>
@@ -69,7 +69,7 @@ const tell=s=>{$('msg').textContent=s};
 function authorLabel(r){return r.observer||'Sin perfil (anterior)'}
 function chooseObserver(name){if(!roster.includes(name))return;observer=name;const b=$('active-profile');b.hidden=false;b.textContent=name;b.title='Cambiar perfil · '+name;if(pendingEdit){const x=pendingEdit;pendingEdit=null;openRecord(x)}else show('entry')}
 function paintProfiles(){$('profile-list').replaceChildren(...roster.map(name=>{const b=btn(name,()=>chooseObserver(name));b.className='profile-name';return b}));}
-function initProfiles(){const m=$('profile-msg'),back=$('profile-back');
+function initProfiles(){const m=$('profile-msg'),back=$('profile-back');if(live){m.textContent='Tocá quién toma la lectura.';back.hidden=true;paintProfiles();return}
  if(!embedded){m.textContent='Para cargar con un perfil real, abrí Insecticidas desde tu sesión de DalbuTrack. Sin sesión podés tocar el perfil de prueba.';roster=['Perfil de prueba'];paintProfiles();return}
 
  back.hidden=true;m.textContent='Buscando los perfiles habilitados…';
@@ -144,18 +144,20 @@ function paintRows(){rounds();const rows=visibleRows();$('n').textContent=db.r.l
  $('rows').replaceChildren(...rows.map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');const link=btn('Ver ficha',()=>showReading(r));link.setAttribute('aria-label','Ver '+name(r.t)+', maceta '+r.p+', '+momentText(r));td.append(link);tr.append(td);return tr}));
  $('ledger-cards').replaceChildren(...rows.map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,btn('Ver ficha',()=>showReading(r)));return a}));
 }
-function openRecord(x){if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
+function openRecord(x){revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
 function show(mode){
+ if(live&&!liveReady)mode='unlock';$('unlock').hidden=mode!=='unlock';$('capture').disabled=mode==='unlock';$('ledger').disabled=mode==='unlock';
  if(mode==='entry'&&!observer)mode='profiles';if(mode!=='saved')closeSheet();view=mode;
  $('start').hidden=mode!=='start';$('profile-page').hidden=mode!=='profiles';$('entry').hidden=mode!=='entry';$('saved').hidden=mode!=='saved';
  $('capture').setAttribute('aria-pressed',String(mode==='entry'||mode==='profiles'));$('ledger').setAttribute('aria-pressed',String(mode==='saved'));
- if(mode==='saved')paintRows();if(mode==='entry')stage(step);if(mode==='profiles')paintProfiles();
+ if(mode==='saved'){paintRows();if(live&&liveReady)void refresh().catch(()=>{});}if(mode==='entry')stage(step);if(mode==='profiles')paintProfiles();
 }
 function validate(){if(!observer)return 'Elegí quién toma la lectura.';if(!session)return 'Seleccioná día y hora.';if(!treatment||!pot)return 'Elegí tratamiento y maceta.';const n=bugs.findIndex(b=>!done(b));if(n<0)return '';current=n;paintBugs();return 'Completá el insecto '+(n+1)+'.'}
 function save(){
- if(corrupt)return tell('No se puede escribir en el almacenamiento del navegador.');
+ if(corrupt&&!live)return tell('No se puede escribir en el almacenamiento del navegador.');
  const err=validate();if(err)return tell(err);
  const row={id:editing||uid(),observer,observer_source:embedded?'equipo':'invitado',t:treatment,p:pot,...session,b:bugs.map(b=>({...b})),date:new Date().toISOString(),note:$('nota').value.trim()};
+ if(live){if(session.day==null)return tell('Usá una ronda con día y hora para guardar en equipo.');void saveLive(row);return;}
  try{const x=read();
  if(!x.t.some(t=>t.id===treatment))return tell('No existe ese tratamiento.');
  if(x.r.some(r=>r.id!==row.id&&krecord(r)===krecord(row)))return tell('Ya existe una lectura para esta maceta y horario. Abrila en la planilla para corregirla.');
@@ -168,7 +170,7 @@ function save(){
  tell('Lectura guardada. '+(next?'Siguiente: maceta '+next+'.':'Elegí otra maceta, tratamiento u horario.'));
  }catch(e){tell('No se pudo guardar. Revisá si el navegador permite almacenar datos.')}
 }
-function mutateName(add){const n=$('name').value.trim();if(!n)return tell('Escribí el nombre del insecticida.');if(!add&&(!treatment||treatment==='t0'))return tell('Elegí un insecticida para renombrar.');try{if(corrupt)throw Error();const x=read();if(x.t.some(t=>t.id!==(add?'':treatment)&&t.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))return tell('Ya hay un tratamiento con ese nombre.');const id=add?uid():treatment;if(add)x.t.push({id,name:n});else x.t.find(t=>t.id===id).name=n;persist(x);if(add&&!draft()){treatment=id;pot=0;stage(2)}$('name').value='';paintChoices();paintRows();tell('Tratamiento guardado.')}catch(e){tell('No se pudo guardar el nombre.')}}
+function mutateName(add){const n=$('name').value.trim();if(!n)return tell('Escribí el nombre del insecticida.');if(!add&&(!treatment||treatment==='t0'))return tell('Elegí un insecticida para renombrar.');if(live){void liveName(add,n);return;}try{if(corrupt)throw Error();const x=read();if(x.t.some(t=>t.id!==(add?'':treatment)&&t.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))return tell('Ya hay un tratamiento con ese nombre.');const id=add?uid():treatment;if(add)x.t.push({id,name:n});else x.t.find(t=>t.id===id).name=n;persist(x);if(add&&!draft()){treatment=id;pot=0;stage(2)}$('name').value='';paintChoices();paintRows();tell('Tratamiento guardado.')}catch(e){tell('No se pudo guardar el nombre.')}}
 function csvCell(x){let s=String(x??'');if(/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function exportData(){
  const cols=['Tratamiento','Maceta','Dia','Hora','Tiempo_transcurrido_min_legado','Registró','Última_edición_por','Vivos','Muertos','No_encontrados','En_planta','Fuera','Ubic_no_anotada',...[1,2,3,4,5].flatMap(j=>['Insecto_'+j+'_Estado','Insecto_'+j+'_Ubicacion']),'Fecha_UTC','Nota'];
@@ -227,7 +229,64 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
  function sync(){const on=!!document.fullscreenElement||document.body.classList.contains('immersive');fs.setAttribute('aria-pressed',String(on));fs.textContent=on?'Salir de pantalla completa':'Pantalla completa'}
  fs.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.body.classList.contains('immersive'))document.body.classList.remove('immersive');else if(root.requestFullscreen)await root.requestFullscreen();else document.body.classList.add('immersive')}catch(e){document.body.classList.toggle('immersive')}sync()});
  document.addEventListener('fullscreenchange',sync);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('immersive')){document.body.classList.remove('immersive');sync()}});
- window.addEventListener('storage',e=>{if(e.key===key){try{db=read();paintChoices();paintRows()}catch(err){tell('No se pudo leer el cambio del otro tab.')}}});
- days();paintChoices();paintBugs();paintRows();stage(0);sync();show('start');initProfiles();if(corrupt)tell('No se pudo leer el respaldo local; no se sobrescribió.');
+ window.addEventListener('storage',e=>{if(!live&&e.key===key){try{db=read();paintChoices();paintRows()}catch(err){tell('No se pudo leer el cambio del otro tab.')}}});
+const endpoint='https://jsbhrkfzccbzmapkqjcv.supabase.co/rest/v1/rpc/';
+const apiKey='sb_publishable_V_mqLxPTTcSkXspLXiktWA_fe1uQ9Yh';
+const teamKey='mambrinsida-live-tab-v1';
+const urlInvite=new URLSearchParams(location.hash.slice(1)).get('equipo');
+let invite='',livePin='',rev=-1,liveReady=false,busy=false,syncing=false,epoch=0,revisionToEdit=null;
+try{invite=/^[a-f0-9]{48}$/.test(urlInvite||'')?urlInvite:sessionStorage.getItem(teamKey+':invite')||'';if(invite&&!/^[a-f0-9]{48}$/.test(invite))invite='';if(urlInvite===null&&invite)livePin=sessionStorage.getItem(teamKey+':pin')||'';if(urlInvite!==null){if(invite)sessionStorage.setItem(teamKey+':invite',invite);sessionStorage.removeItem(teamKey+':pin');history.replaceState(null,'',location.pathname+location.search)}}catch{}
+const live=!!invite;
+function setNet(s){$('data-status').textContent=s}
+async function rpc(fn,args){const res=await fetch(endpoint+fn,{method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},body:JSON.stringify({inv:invite,pin:livePin,...args}),cache:'no-store',signal:AbortSignal.timeout(11000)});const raw=await res.text();let data;try{data=raw?JSON.parse(raw):null}catch{data=null}
+ if(!res.ok){const e=new Error(data?.message||'No hay conexión con la base.');e.code=data?.code||String(res.status);throw e}return data}
+function lock(){epoch++;liveReady=false;livePin='';rev=-1;observer='';roster=[];db={t:[],r:[]};clearDraft();treatment='';pot=0;session=null;step=0;try{sessionStorage.removeItem(teamKey+':pin')}catch{}$('team-pin').value='';$('active-profile').hidden=true;$('team-lock').hidden=true;setNet('Sin conexión al equipo');show('unlock')}
+async function refresh(force=false){
+ if(!livePin||syncing)return;syncing=true;const own=epoch;
+ try{
+  const data=await rpc('mam_sync',{known:force?-1:rev});if(own!==epoch)return;
+  if(!data||typeof data.rev!=='number')throw new Error('Respuesta inválida de la base.');
+  if(!liveReady||data.rev>=rev){
+   if(Array.isArray(data.r)&&Array.isArray(data.t)&&Array.isArray(data.profiles)){db={t:data.t,r:data.r};roster=data.profiles;rev=data.rev;paintChoices();paintRows();if(view==='profiles')paintProfiles()}
+   if(data.rev===rev){liveReady=true;setNet('Tabla compartida · actualizada '+new Date().toLocaleTimeString('es-AR'))}
+  }
+ }catch(e){if(own!==epoch)return;if(e.code==='28000'||e.code==='401'||e.code==='403'){lock();$('team-status').textContent='El enlace o el código no son válidos.'}else setNet('Conexión interrumpida · no hay datos nuevos.');throw e}
+ finally{syncing=false}
+}
+async function connect(pin){
+ if(busy||!/^[0-9]{4}$/.test(pin))return;
+ busy=true;$('team-connect').disabled=true;livePin=pin;$('team-status').textContent='Conectando al equipo…';
+ try{await refresh(true);if(!liveReady)throw Error();
+  try{sessionStorage.setItem(teamKey+':pin',pin)}catch{}
+  $('team-pin').value='';$('team-lock').hidden=false;show('start');tell('Acceso al equipo habilitado.');
+ }catch(e){if(livePin){livePin='';$('team-status').textContent='No se pudo conectar. Revisá el código o la conexión e intentá de nuevo.'}}
+ finally{busy=false;$('team-connect').disabled=false}
+}
+async function saveLive(row){
+ if(busy||!liveReady){tell('La tabla compartida no está disponible. No se guardó.');return}
+ busy=true;$('save').disabled=true;const own=epoch;
+ try{
+   const saved=await rpc('mam_save',{payload:row,expected:editing?revisionToEdit:null});if(own!==epoch)return;
+   if(!saved?.id)throw Error('No se confirmó el guardado.');
+   const n=db.r.findIndex(x=>x.id===saved.id);if(n<0)db.r.push(saved);else if(db.r[n].version<=saved.version)db.r[n]=saved;
+   clearDraft();pot=0;paintChoices();paintRows();stage(2);tell('Lectura guardada en la tabla del equipo.');
+   void refresh(true).catch(()=>{});
+ }catch(e){
+   if(own!==epoch)return;
+   if(e.code==='23505')tell('Ya existe esa maceta en este día y hora. Abrí la ficha para revisar.');
+   else if(e.code==='40001')tell('Otra persona editó esta fila. Volvé a abrirla antes de corregir.');
+   else if(e.code==='28000'||e.code==='401'||e.code==='403'){lock();$('team-status').textContent='El acceso al equipo terminó. Volvé a ingresar el código.';}
+   else tell('No se confirmó el guardado. La lectura sigue en pantalla para reintentar.');
+   if(liveReady)void refresh(true).catch(()=>{});
+ }finally{busy=false;$('save').disabled=false}
+}
+async function liveName(add,n){if(busy||!liveReady)return;busy=true;
+ try{const id=add?uid():treatment;await rpc('mam_name',{tid:id,label:n,isnew:add});$('name').value='';await refresh(true);if(add&&!draft()){treatment=id;pot=0;paintChoices();stage(2)}tell('Tratamiento guardado para el equipo.')}
+ catch(e){tell(e.code==='23505'?'Ya existe ese nombre en el equipo.':'No se pudo guardar el tratamiento en la tabla compartida.')}
+ finally{busy=false}}
+
+ $('team-unlock').addEventListener('submit',e=>{e.preventDefault();void connect($('team-pin').value.trim())});$('team-lock').addEventListener('click',()=>{if(!draft()||window.confirm('¿Cerrar el acceso y descartar la lectura sin guardar?')){lock();$('team-status').textContent='Volvé a ingresar el código del equipo.'}});
+ if(live){db={t:[],r:[]};$('mode-badge').textContent='Equipo';setNet('Sin conexión al equipo');setInterval(()=>{if(liveReady&&document.visibilityState!=='hidden'&&!busy)void refresh().catch(()=>{})},4000)}
+ days();paintChoices();paintBugs();paintRows();stage(0);sync();show('start');initProfiles();if(live&&livePin)void connect(livePin);if(corrupt&&!live)tell('No se pudo leer el respaldo local; no se sobrescribió.');
 })();
 </script></body></html>
