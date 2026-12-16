@@ -593,6 +593,8 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
 const endpoint='https://jsbhrkfzccbzmapkqjcv.supabase.co/rest/v1/rpc/';
 let catalog=null, selectedStudy='', selectedRun=0, adminTicket='', isScopeAdmin=false;
 const selectedLabel=()=>catalog?.find(g=>g.id===selectedStudy)?.label||'';
+// Current capture window; keep dormant trials out of the app while closed.
+const activeStudyCatalog=studies=>studies.filter(g=>g.id==='tesis').map(g=>({...g,repetitions:g.repetitions.filter(n=>n===2)})).filter(g=>g.repetitions.length);
 const scopeSuffix=()=>selectedRun?'-'+selectedStudy+'-r'+selectedRun:'';
 const apiKey='sb_publishable_V_mqLxPTTcSkXspLXiktWA_fe1uQ9Yh';
 const teamKey='mambrinsida-live-tab-v1';
@@ -648,7 +650,7 @@ function paintStudyPicker(){
 async function changeRepetitions(op,n){
  if(!isScopeAdmin||busy)return;
  busy=true;
- try{await experiment(op,{study:selectedStudy,n});const c=await experiment('catalog');catalog=c.studies;paintStudyPicker();tell(op==='rep_add'?'Repetición agregada.':'Repetición archivada.');}
+ try{await experiment(op,{study:selectedStudy,n});const c=await experiment('catalog');catalog=activeStudyCatalog(c.studies);paintStudyPicker();tell(op==='rep_add'?'Repetición agregada.':'Repetición archivada.');}
  catch(e){tell(e.message||'No se confirmó el cambio.');}finally{busy=false;}
 }
 async function loadRepetition(n){
@@ -675,7 +677,7 @@ if(embedded){
     if(liveReady){
       try{ const c=await experiment('catalog',{},e.data.ticket);
        if(c.admin!==true||!Array.isArray(c.studies))return;
-       adminTicket=e.data.ticket;catalog=c.studies;isScopeAdmin=true;canArchive=true;
+       adminTicket=e.data.ticket;catalog=activeStudyCatalog(c.studies);isScopeAdmin=true;canArchive=true;
        updateRemember();show(selectedRun?view:'studies');if(view==='saved')paintRows();
       }catch{}
       return;
@@ -692,7 +694,7 @@ async function connect(pin){
  try{
   const fresh=await experiment('catalog');
   if(!Array.isArray(fresh?.studies))throw Error('No se pudieron leer los ensayos.');
-  catalog=fresh.studies;isScopeAdmin=fresh.admin===true;liveReady=true;
+  catalog=activeStudyCatalog(fresh.studies);isScopeAdmin=fresh.admin===true;liveReady=true;
   if(!adminTicket)try{sessionStorage.setItem(teamKey+':pin',pin)}catch{}
   $('team-pin').value='';$('team-lock').hidden=false;if(!adminTicket&&$('remember-device').checked)remember();updateRemember();show(catalog?'studies':'start');tell(isScopeAdmin?'Sesión de Lemar.':'Acceso al equipo habilitado.');
  }catch(e){livePin='';adminTicket='';$('team-status').textContent='No se pudo conectar. Revisá el código o la conexión e intentá de nuevo.'}
