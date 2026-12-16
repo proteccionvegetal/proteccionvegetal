@@ -663,6 +663,72 @@ button.cidex-edge-on > .cidex-button-edge rect{animation-timing-function:cubic-b
  #start #start-table{order:1}
  #start #start-data{order:3}
 }
+</style><style id="mam-desktop-workspace">
+@media(min-width:960px) and (hover:hover) and (pointer:fine){
+ body>header{background:linear-gradient(125deg,#1a2c23,#101b16);border-color:#385144}
+ body>header>.wrap,#work,#work:has(#saved:not([hidden])){width:min(calc(100% - 2.5rem),1880px)}
+ body>header>.wrap{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,1.45fr) minmax(220px,1fr);align-items:center;gap:1.25rem;padding:.68rem .1rem}
+ body>header .app-brand .eyebrow{display:block;letter-spacing:.13em;font-size:.65rem}
+ body>header .app-brand{justify-self:start}
+ body>header .headtools{justify-self:end;gap:.65rem}
+ body>header .headtools>.cidex-lemar-m{inline-size:53px}
+ body>header .headtools #active-profile{max-width:14rem}
+ #desk-header-context{display:grid!important;gap:.08rem;min-width:0;text-align:center}
+ #desk-header-context strong{color:#e2f1de;font-size:.94rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #desk-header-context small{color:#a8bcae;font-size:.69rem;letter-spacing:.10em;text-transform:uppercase}
+ #work,#work:has(#saved:not([hidden])){grid-template-rows:minmax(0,1fr) auto auto auto}
+ #work>.mam-credit{margin:.42rem 0 0;border:1px solid #334a3c;border-bottom:0;border-radius:.65rem .65rem 0 0;background:#101d17;padding:.33rem .58rem}
+ #work>.mam-credit .credit-track{display:block;width:100%;animation:none;transform:none}
+ #work>.mam-credit .credit-viewport{overflow:visible}
+ #work>.mam-credit .credit-group{
+  width:100%;min-inline-size:0;flex-wrap:wrap;justify-content:center;column-gap:.85rem;row-gap:.05rem;white-space:normal
+ }
+ #work>.mam-credit .credit-group[aria-hidden=true]{display:none}
+ #work>.mam-credit .credit-token{font-size:.685rem;padding:0;gap:.40rem;min-block-size:1.4rem}
+ #work>.mam-credit .credit-token:first-child::before,#work>.mam-credit .credit-brand::before{display:none}
+ #work>.mam-credit .credit-brand{margin-inline-start:.15rem}
+ #work #saved>.ledger-tabs{display:none}
+ #saved:not(:fullscreen):not(.sheet-wide){padding:.8rem}
+ #saved{display:block;overflow:auto;overscroll-behavior:contain}
+ #saved>.ledger-head{margin:0 0 .58rem;padding:0 .1rem .5rem;border-bottom:1px solid #354c3c}
+ #saved .desk-workspace-title{display:inline!important}
+ #saved .mobile-ledger-title{display:none}
+ #saved .ledger-head h2{font-size:1.42rem}
+ #desk-readings-heading,#desk-stats-heading{display:flex!important;margin:0 0 .32rem;min-height:1.48rem;align-items:baseline;gap:.55rem}
+ #desk-readings-heading span,#desk-stats-heading span{color:#94b39a;text-transform:uppercase;letter-spacing:.12em;font-weight:500;font-size:.63rem}
+ #saved>:is(#mam-readings,#mam-stats){min-width:0;background:#14241a;border:1px solid #385040;border-radius:.76rem;padding:.74rem;scrollbar-gutter:auto}
+ #mam-readings{margin-bottom:.62rem}
+ #saved .ledger-tools{grid-template-columns:minmax(6.5rem,1fr) minmax(6.5rem,1fr) auto auto;justify-content:stretch;gap:.36rem}
+ #saved .ledger-tools button{padding:.38rem .60rem}
+ #saved .ledger-table{max-height:55dvh}
+ #saved .ledger-table table{min-width:580px}
+ #saved .ledger-table th,#saved .ledger-table td{padding:.37rem .4rem}
+ #saved .ledger-table td:nth-child(2),#saved .ledger-table td:nth-child(4){max-width:11rem;overflow-wrap:anywhere}
+ #saved .ledger-table td:nth-child(1){white-space:nowrap}
+ #saved .ledger-table th[scope=col]{line-height:1.16}
+ #saved #stats-content{grid-template-columns:minmax(0,1fr);gap:.54rem}
+ #saved #stats-plot{background:#111d15;max-width:none}
+ #saved #stats-plot svg{max-height:34dvh}
+ #mam-stats>#desk-stats-heading+h3{display:none}
+ #saved .stats-threshold{padding:.56rem .66rem}
+ #saved .stats-detail .mstats-table{max-height:15rem}
+ #saved .stats-detail .mstats-table table{min-width:520px}
+ #saved .mstats-actions button{min-height:37px}
+ #work:has(#study-picker:not([hidden])):not(:has(#rep-picker:not([hidden])))>main{display:grid;align-content:center;justify-items:center}
+ #work:has(#study-picker:not([hidden])):not(:has(#rep-picker:not([hidden]))) #study-picker{width:min(100%,54rem);height:min(100%,26rem)}
+ #work>main:has(>#study-picker:not([hidden]) + #rep-picker:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:.7rem;align-items:center;max-width:80rem;margin:auto;height:100%
+ }
+ #work main:has(>#study-picker:not([hidden]) + #rep-picker:not([hidden])) :is(#study-picker,#rep-picker){height:min(84%,28rem);margin:0;padding:1.05rem}
+ #work main:has(>#rep-picker:not([hidden])) #study-picker::after{opacity:.34}
+}
+@media(min-width:1160px) and (hover:hover) and (pointer:fine){
+ #saved{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:.66rem;overflow:hidden}
+ #saved>.ledger-head{grid-column:1/-1;margin:0}
+ #saved>:is(#mam-readings,#mam-stats){margin:0;overflow:auto}
+ #saved #mam-readings .ledger-table{max-height:none}
+ #saved #mam-stats{scrollbar-gutter:stable}
+}
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
 #mam-intro:not([open]){display:none}#mam-intro[open]{display:grid;place-items:center;animation:mi-exit var(--mi-duration) linear both}
@@ -741,7 +807,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 </style></head><body>
 <dialog id="mam-intro" aria-label="Presentación de MambrinCidex"><div class="mi-depth" aria-hidden="true"></div><div class="mi-stage" tabindex="-1" autofocus><p class="mi-name mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-intro-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mi-solid"><path fill="url(#mam-intro-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mi-outline"><path pathLength="100" class="mi-trace" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path pathLength="100" class="mi-spark" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/></g><g class="mi-outline mi-secondary"><path pathLength="100" class="mi-trace" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path pathLength="100" class="mi-spark" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></p></div></dialog>
 
-<header><div class="wrap"><div class="app-brand"><div><span class="eyebrow">DalbuTrack · Insecticidas</span><h1 class="mh-word mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mh-solid"><path fill="url(#mam-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mh-laser" fill="none" aria-hidden="true"><path class="mh-glint" pathLength="100" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path class="mh-glint mh-leaf" pathLength="100" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></h1></div></div><div class="headtools"><span class="badge" id="mode-badge">Equipo</span><button id="team-remember" type="button" hidden>Recordar dispositivo</button><button id="active-profile" type="button" class="profile-chip" aria-label="Cambiar perfil" hidden><span class="profile-initials" id="active-initials" aria-hidden="true"></span><span class="profile-name-window"><span id="active-name">Perfil</span></span><svg class="profile-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button id="team-lock" type="button" class="close-chip" title="Cerrar acceso al equipo" hidden><svg class="close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7V4H4v16h6v-3m-1-5h11m-4-4 4 4-4 4"/></svg><span>Cerrar</span></button><svg class="cidex-lemar-m" viewBox="53 -1 74 55" role="img" aria-label="LemarScience" focusable="false" data-origin-orbit="header"><g class="m-reveal"><g transform="translate(-1.0 0) translate(64.2 10.22) scale(0.8794116) translate(-262.4 -71.6)"><g id="cidex-original-head-intro-m-molecular" aria-label="M molecular" mask="url(#cidex-original-head-intro-hoja-calado)">
+<header><div class="wrap"><div class="app-brand"><div><span class="eyebrow">DalbuTrack · Insecticidas</span><h1 class="mh-word mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mh-solid"><path fill="url(#mam-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mh-laser" fill="none" aria-hidden="true"><path class="mh-glint" pathLength="100" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path class="mh-glint mh-leaf" pathLength="100" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></h1></div></div><div class="desk-only" id="desk-header-context"><small>DalbuTrack · Cuaderno de ensayo</small><strong id="desk-active-scope">MambrinCidex</strong></div><div class="headtools"><span class="badge" id="mode-badge">Equipo</span><button id="team-remember" type="button" hidden>Recordar dispositivo</button><button id="active-profile" type="button" class="profile-chip" aria-label="Cambiar perfil" hidden><span class="profile-initials" id="active-initials" aria-hidden="true"></span><span class="profile-name-window"><span id="active-name">Perfil</span></span><svg class="profile-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button id="team-lock" type="button" class="close-chip" title="Cerrar acceso al equipo" hidden><svg class="close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7V4H4v16h6v-3m-1-5h11m-4-4 4 4-4 4"/></svg><span>Cerrar</span></button><svg class="cidex-lemar-m" viewBox="53 -1 74 55" role="img" aria-label="LemarScience" focusable="false" data-origin-orbit="header"><g class="m-reveal"><g transform="translate(-1.0 0) translate(64.2 10.22) scale(0.8794116) translate(-262.4 -71.6)"><g id="cidex-original-head-intro-m-molecular" aria-label="M molecular" mask="url(#cidex-original-head-intro-hoja-calado)">
 <defs><mask id="cidex-original-head-intro-hoja-calado" maskUnits="userSpaceOnUse" x="255" y="69" width="66" height="41"><rect x="255" y="69" width="66" height="41" fill="white" /><path d="M285.25 99.65 C284.95 95.55 288.15 92.3 293.5 92.55 C293.5 97.35 290.25 100.7 285.25 99.65 Z" fill="black" /></mask></defs><path d="M268.9 104.5 C265.0 104.5 262.5 101.6 263.0 98.2 C263.4 95.2 266.1 92.1 266.0 88.6 C265.9 84.0 262.4 82.2 262.5 77.9 C262.7 74.2 265.3 71.6 269.2 71.6 C273.0 71.6 275.8 74.1 276.3 77.8 C277.0 82.7 279.5 86.1 283.7 88.3 C286.1 89.6 289.6 89.4 291.6 92.0 C294.1 95.1 292.7 99.2 289.6 100.7 C286.1 102.4 283.5 100.2 281.8 97.4 C279.5 93.7 277.1 90.2 273.8 88.1 C271.1 86.4 269.9 89.3 271.0 92.0 C272.2 95.3 274.6 96.7 274.0 99.9 C273.6 102.7 271.3 104.5 268.9 104.5 Z" fill="#e9ff9e" class="lobe lobe-a" /><path d="M268.9 104.5 C265.0 104.5 262.5 101.6 263.0 98.2 C263.4 95.2 266.1 92.1 266.0 88.6 C265.9 84.0 262.4 82.2 262.5 77.9 C262.7 74.2 265.3 71.6 269.2 71.6 C273.0 71.6 275.8 74.1 276.3 77.8 C277.0 82.7 279.5 86.1 283.7 88.3 C286.1 89.6 289.6 89.4 291.6 92.0 C294.1 95.1 292.7 99.2 289.6 100.7 C286.1 102.4 283.5 100.2 281.8 97.4 C279.5 93.7 277.1 90.2 273.8 88.1 C271.1 86.4 269.9 89.3 271.0 92.0 C272.2 95.3 274.6 96.7 274.0 99.9 C273.6 102.7 271.3 104.5 268.9 104.5 Z" fill="#a5e26e" transform="translate(578.7 0) scale(-1 1)" class="lobe lobe-b" /><circle cx="289.35" cy="95.8" r="6.4" fill="#a5e26e" class="core" /><circle cx="289.35" cy="78.1" r="2.45" fill="#e9ff9e" class="satellite" /></g></g></g><g class="m-orbits"><g class="orbit" transform="rotate(28 90 25)"><ellipse cx="90" cy="25" rx="27" ry="12" fill="none" stroke="#b7e879" stroke-width=".32" opacity=".43" /><circle cx="117" cy="25" r="1.72" fill="#d9ff9d" /><circle cx="63" cy="25" r=".92" fill="#f0ffd2" /></g><g class="orbit other" transform="rotate(-22 90 25)"><ellipse cx="90" cy="25" rx="22" ry="10" fill="none" stroke="#b7e879" stroke-width=".32" opacity=".43" /><circle cx="68" cy="25" r="1.72" fill="#d9ff9d" /><circle cx="112" cy="25" r=".92" fill="#f0ffd2" /></g></g></svg><button id="fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div></header>
 
 <div class="wrap" id="work">
@@ -758,9 +824,9 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <section class="card pane" id="p3" hidden><h2>4. Insectos</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
-<div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title">Tabla de lecturas</h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p></div><div class="ledger-actions"><button class="desk-only" id="desk-change-run" type="button" hidden>Cambiar repetición</button><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
+<div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title"><span class="mobile-ledger-title">Tabla de lecturas</span><span class="desk-only desk-workspace-title">Lecturas y análisis</span></h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p></div><div class="ledger-actions"><button class="desk-only" id="desk-change-run" type="button" hidden>Cambiar repetición</button><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
 <nav class="ledger-tabs" aria-label="Vistas de la tabla"><button id="tab-readings" type="button" aria-pressed="true" aria-controls="mam-readings">Lecturas</button><button id="tab-stats" type="button" aria-pressed="false" aria-controls="mam-stats">Estadísticas y gráficos</button></nav>
-<div id="mam-readings" class="ledger-panel">
+<div id="mam-readings" class="ledger-panel"><h3 class="desk-only" id="desk-readings-heading">Planilla de lecturas <span>Filtros y exportación</span></h3>
 <div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button><button id="xlsx" type="button" aria-label="Descargar Excel XLSX de las lecturas filtradas" title="Descargar Excel (.xlsx)">Excel</button></div>
 
 <p id="empty" class="muted" aria-live="polite"></p>
@@ -768,7 +834,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <div class="scroll ledger-cards" id="ledger-cards" aria-label="Lecturas por maceta"></div>
 </div>
 <section id="mam-stats" class="ledger-panel" hidden aria-label="Estadísticas por insecticida">
-<h3>Mortalidad por insecticida y ronda</h3><p class="muted" id="stats-guide">Cada punto usa únicamente las macetas leídas en esa ronda. Los no encontrados se muestran aparte.</p>
+<h3 class="desk-only" id="desk-stats-heading" tabindex="-1">Estadísticas y gráficos <span>Mortalidad observada</span></h3><h3>Mortalidad por insecticida y ronda</h3><p class="muted" id="stats-guide">Cada punto usa únicamente las macetas leídas en esa ronda. Los no encontrados se muestran aparte.</p>
 <p class="muted" id="stats-empty"></p>
 <div id="stats-content" hidden>
 <figure id="stats-plot"></figure><div class="stats-threshold"><h3>¿En qué ronda llegó al 50%?</h3>
@@ -1000,11 +1066,26 @@ function paintMamStats(){
   return tr;
  }));
 }
-function mamStatTab(showStats){
- $('tab-stats').setAttribute('aria-pressed',String(showStats));$('tab-readings').setAttribute('aria-pressed',String(!showStats));
- $('mam-stats').hidden=!showStats;$('mam-readings').hidden=showStats;
- if(showStats)paintMamStats();
+let ledgerStatsSelected=false;
+function syncLedgerPanels(){
+ const combined=desktopAnalysis.matches;
+ $('mam-stats').hidden=!combined&&!ledgerStatsSelected;
+ $('mam-readings').hidden=!combined&&ledgerStatsSelected;
 }
+function mamStatTab(showStats){
+ ledgerStatsSelected=showStats;
+ $('tab-stats').setAttribute('aria-pressed',String(showStats));$('tab-readings').setAttribute('aria-pressed',String(!showStats));
+ syncLedgerPanels();
+ if(!$('mam-stats').hidden&&view==='saved')paintMamStats();
+}
+function syncPickerPanels(mode){
+ $('study-picker').hidden=mode!=='studies'&&!(desktopAnalysis.matches&&mode==='repetitions');
+ $('rep-picker').hidden=mode!=='repetitions';
+}
+desktopAnalysis.addEventListener?.('change',()=>{
+ syncPickerPanels(view);syncLedgerPanels();
+ if(view==='saved'&&!$('mam-stats').hidden)paintMamStats();
+});
 function downloadMamStatsCsv(){
  const o=summarizeMamStats(db.r);if(!o.data.length)return;
  const out=[['Tratamiento','Unidad','Maceta','Ronda','Horas_desde_primera','Vivos','Muertos','No_encontrados','Encontrados','Mortalidad_pct']];
@@ -1028,7 +1109,8 @@ function show(mode, returning=false){
  if(catalog&&liveReady&&!selectedRun&&!['studies','repetitions','unlock'].includes(mode))mode=selectedStudy?'repetitions':'studies';
  if(mode==='entry'&&!observer)mode='profiles';
  const picking=mode==='studies'||mode==='repetitions';
- $('study-picker').hidden=mode!=='studies';$('rep-picker').hidden=mode!=='repetitions';
+ syncPickerPanels(mode);
+ $('desk-active-scope').textContent=selectedRun?selectedLabel()+' · Repetición '+selectedRun:'MambrinCidex';
  if(picking){$('capture').disabled=true;$('ledger').disabled=true;}
  $('run-toolbar').hidden=!catalog||!selectedRun;
  $('desk-change-run').hidden=$('run-toolbar').hidden;
@@ -1040,7 +1122,7 @@ function show(mode, returning=false){
  if(mode!=='saved')closeSheet();view=mode;
  $('start').hidden=mode!=='start';$('profile-page').hidden=mode!=='profiles';$('entry').hidden=mode!=='entry';$('saved').hidden=mode!=='saved';
  $('capture').setAttribute('aria-pressed',String(mode==='entry'||mode==='profiles'));$('ledger').setAttribute('aria-pressed',String(mode==='saved'));
- if(mode==='saved'){paintRows();if(live&&liveReady)void refresh().catch(()=>{});}if(mode==='entry')stage(step);if(mode==='profiles')paintProfiles();
+ if(mode==='saved'){syncLedgerPanels();paintRows();if(live&&liveReady)void refresh().catch(()=>{});}if(mode==='entry')stage(step);if(mode==='profiles')paintProfiles();
 }
 function validate(){if(!observer)return 'Elegí quién toma la lectura.';if(!session)return 'Seleccioná día y hora.';if(!treatment||!pot)return 'Elegí tratamiento y maceta.';const n=bugs.findIndex(b=>!done(b));if(n<0)return '';current=n;paintBugs();return 'Completá el insecto '+(n+1)+'.'}
 function save(){
@@ -1127,7 +1209,7 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
  });
  const take=()=>{tell('');pendingEdit=null;pendingArchive=null;show('entry')};const table=()=>{tell('');pendingEdit=null;pendingArchive=null;show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
  $('desk-new-reading').addEventListener('click',()=>{take();if(view==='profiles')$('profile-title').focus();else if(view==='entry')$('s0').focus();});
- $('desk-start-stats').addEventListener('click',()=>{table();if(view==='saved'){mamStatTab(true);$('tab-stats').focus();}});
+ $('desk-start-stats').addEventListener('click',()=>{table();if(view==='saved'){mamStatTab(true);(desktopAnalysis.matches?$('desk-stats-heading'):$('tab-stats')).focus();}});
  $('desk-change-run').addEventListener('click',()=>$('change-run').click());
  $('desk-export-plot').addEventListener('click',()=>{
   const rendered=$('stats-plot').querySelector('svg');if(!rendered||$('stats-content').hidden)return;
@@ -1222,7 +1304,7 @@ async function loadRepetition(n){
  busy=true;epoch++;selectedRun=n;rev=-1;observer='';
  clearDraft();session=null;treatment='';pot=0;step=0;
  try{await refresh(true);if(rev<0)throw Error('No se pudieron cargar las lecturas.');
-  if(desktopAnalysis.matches){mamStatTab(false);show('saved');$('tab-readings').focus({preventScroll:true});}
+  if(desktopAnalysis.matches){mamStatTab(false);show('saved');$('table-title').setAttribute('tabindex','-1');$('table-title').focus({preventScroll:true});}
   else show('start');
   tell('');}
  catch(e){selectedRun=0;if(liveReady)show('repetitions');tell(e.message||'No se pudo abrir esta repetición.');}
