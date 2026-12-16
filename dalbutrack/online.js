@@ -16,6 +16,38 @@
   let demoRows=[],demoPoints=[];
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
   let sketch=null, releasePlantBridge=null, liveTeam=null;
+  let mamDialog=null,mamButton=null,mamCleanup=null;
+  function closeMam(){mamCleanup?.();mamCleanup=null;const d=mamDialog;mamDialog=null;if(d){if(d.open)d.close();d.remove()}}
+  function mountMam(scope){
+    if(!session||!db||preview||scope!=='insecticidas')return;
+    const host=document.querySelector('.header-tools');if(!host)return;
+    const b=document.createElement('button');b.type='button';b.className='mam-launch';b.textContent='Mambrinsida';
+    b.addEventListener('click',()=>{if(!session||!db||active!=='insecticidas'||preview)return;
+      closeMam();const currentGeneration=generation;
+      const dialog=document.createElement('dialog');dialog.className='mam-dialog';dialog.setAttribute('aria-label','Mambrinsida · Ensayo de insecticidas');mamDialog=dialog;
+      const toolbar=document.createElement('div');toolbar.className='mam-toolbar';
+      const title=document.createElement('strong');title.textContent='Insecticidas · Mambrinsida';
+      const close=document.createElement('button');close.type='button';close.textContent='Volver a Insecticidas';
+      close.addEventListener('click',()=>{closeMam();b.focus()});dialog.addEventListener('cancel',e=>{e.preventDefault();closeMam();b.focus()});
+      const frame=document.createElement('iframe');frame.title='Mambrinsida';frame.allowFullscreen=true;
+      const receive=async e=>{
+        if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='mambrinsida:profiles-request'||!session||preview||active!=='insecticidas'||generation!==currentGeneration||mamDialog!==dialog)return;
+        const names=new Set();
+        const append=res=>{if(res.error||!Array.isArray(res.data))return;for(const row of res.data){if(typeof row.display_name!=='string')continue;const n=row.display_name.replace(/\s*·\s*por activar\s*$/i,'').trim();if(n&&n.length<=100)names.add(n);}};
+        if(linked?.name)names.add(linked.name);
+        const access=await Promise.resolve(db.from('trial_access').select('scope')).catch(()=>null);
+        if(!session||preview||active!=='insecticidas'||generation!==currentGeneration||mamDialog!==dialog)return;
+        const scopes=[...new Set(['insecticidas',...(access?.data||[]).map(row=>row.scope).filter(hasScope)])];
+        const rosters=await Promise.allSettled([...scopes.map(selected_scope=>db.rpc('dalbu_team_for_scope',{selected_scope})),db.rpc('dalbu_owner_pending_roster')]);
+        for(const result of rosters)if(result.status==='fulfilled')append(result.value);
+        if(!session||preview||active!=='insecticidas'||generation!==currentGeneration||mamDialog!==dialog)return;
+        const ordered=[...names].sort((a,z)=>a.localeCompare(z,'es',{sensitivity:'base'}));
+        frame.contentWindow?.postMessage({type:'mambrinsida:profiles',names:ordered},location.origin);
+      };
+      window.addEventListener('message',receive);mamCleanup=()=>window.removeEventListener('message',receive);
+      frame.src='../mambrinsida/?dalbu=1&v=perfiles1';toolbar.append(title,close);dialog.append(toolbar,frame);document.body.append(dialog);dialog.showModal();close.focus();
+    });host.append(b);mamButton=b;
+  }
   function mountLive(host,scope,ownExit=false){
     if(!session||!db||preview||!linked||!host)return;
     liveTeam=window.DalbuLive?.mount(host,{client:db,scope,scopeLabel:labels[scope],userId:session.user.id,name:linked.name,avatar:linked.avatar,signOut:ownExit?()=>void back():undefined});
@@ -44,7 +76,7 @@
   function stop(record=true){
     generation++;
     const leaving=liveTeam?.dispose({record});liveTeam=null;
-    closeSketch();
+    closeSketch();closeMam();mamButton?.remove();mamButton=null;
     window.dalbuTeamRoster?.clear();window.dalbuAdmin?.clear();active=null;
     clearTimeout(reloadTimer);
     if(watcher&&db)void db.removeChannel(watcher);
@@ -62,7 +94,7 @@
     showPanel(true);
     get('online-scope-label').textContent=preview?'Demo · '+labels[scope]:labels[scope];
     if(preview){notify('monitoreos',demoRows);notify('puntos',demoPoints);return}
-    mountLive(document.querySelector('.header-tools'),scope);
+    mountLive(document.querySelector('.header-tools'),scope);mountMam(scope);
     if(session&&db)void window.dalbuAdmin?.activate(db,labels).catch(()=>{});
     if(session&&db)window.dalbuTeamRoster?.activate(scope,async selected_scope=>{
       const registry=await db.rpc('dalbu_owner_pending_roster');
