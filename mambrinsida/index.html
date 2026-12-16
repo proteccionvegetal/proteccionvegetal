@@ -238,7 +238,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-glyph{animat
 </div>
 <h3>Analizar en TagoLab™</h3>
 <p class="muted">Cargá el CSV con separador punto y coma y decimal punto. Después pegá el código R en el editor de TagoLab y ejecutalo. El CSV no incluye perfiles ni notas. Cada maceta es una unidad, medida varias veces.</p>
-<div class="mstats-actions"><button id="stats-csv" type="button">CSV para TagoLab</button><button id="stats-copy-r" type="button">Copiar código R</button><button id="stats-r-file" type="button">Descargar .R</button><a href="https://lemarscience.github.io/biocotton/tagolab.html?origen=proteccion-vegetal" target="_blank" rel="noopener noreferrer">Abrir TagoLab ↗</a></div><p class="muted" id="stats-r-status" role="status"></p>
+<div class="mstats-actions"><button id="stats-csv" type="button">CSV para TagoLab</button><button id="stats-copy-r" type="button">Copiar código R</button><button id="stats-r-file" type="button">Descargar .R</button></div><p class="muted" id="stats-r-status" role="status"></p>
 </section>
 <dialog id="reading-detail" aria-labelledby="reading-title"><div class="reading-head"><h3 id="reading-title">Detalle de lectura</h3><button id="close-reading" type="button" aria-label="Cerrar detalle">Cerrar</button></div><div id="reading-body"></div></dialog>
 </section></main>
@@ -609,13 +609,10 @@ function updateRemember(){if(adminTicket){$('team-remember').hidden=true;return}
 function remember(){if(!liveReady||!invite)return;try{localStorage.setItem(deviceKey,JSON.stringify({inv:invite,at:Date.now()}));updateRemember();tell('Dispositivo habilitado. Al volver, solo necesitás el código.')}catch{tell('El navegador no permitió recordar el dispositivo.')}}
 function setNet(s){$('data-status').textContent=(selectedRun?selectedLabel()+' · Rep. '+selectedRun+' · ':'')+s}
 async function rpc(fn,args){
- if(catalog){
-  const ops={mam_sync:'read',mam_save:editing?'edit':'save',mam_name:'treatment',mam_archive:'archive'};
-  if(!selectedRun||!ops[fn])throw Error('Elegí una repetición.');
-  return experiment(ops[fn],{study:selectedStudy,n:selectedRun,...args});
- }
- const res=await fetch(endpoint+fn,{method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},body:JSON.stringify({inv:invite,pin:livePin,...args}),cache:'no-store',signal:AbortSignal.timeout(11000)});const raw=await res.text();let data;try{data=raw?JSON.parse(raw):null}catch{data=null}
- if(!res.ok){const e=new Error(data?.message||'No hay conexión con la base.');e.code=data?.code||String(res.status);throw e}return data}
+ const ops={mam_sync:'read',mam_save:editing?'edit':'save',mam_name:'treatment',mam_archive:'archive'};
+ if(!catalog||!selectedRun||!ops[fn])throw Error('Elegí una repetición.');
+ return experiment(ops[fn],{study:selectedStudy,n:selectedRun,...args});
+}
 function lock(){epoch++;catalog=null;selectedStudy='';selectedRun=0;adminTicket='';isScopeAdmin=false;liveReady=false;livePin='';rev=-1;observer='';roster=[];pendingArchive=null;pendingEdit=null;db={t:[],r:[]};clearDraft();treatment='';pot=0;session=null;step=0;try{sessionStorage.removeItem(teamKey+':pin')}catch{}$('team-pin').value='';$('active-profile').hidden=true;$('team-lock').hidden=true;updateRemember();setNet('Sin conexión al equipo');show('unlock')}
 async function refresh(force=false){
  if((!livePin&&!adminTicket)||(catalog&&!selectedRun)||syncing)return;syncing=true;const own=epoch;
@@ -693,11 +690,9 @@ async function connect(pin){
  if(busy||(!adminTicket&&!/^[0-9]{4}$/.test(pin)))return;if(!adminTicket&&!invite){$('team-status').textContent='Este dispositivo todavía no está habilitado. Pedile acceso a quien administra el equipo.';return;}
  busy=true;$('team-connect').disabled=true;livePin=pin;$('team-status').textContent='Conectando al equipo…';
  try{
-  let fresh=null;
-  try{fresh=await experiment('catalog')}catch(e){if(e.code!=='PGRST202'||adminTicket)throw e}
-  if(fresh){if(!Array.isArray(fresh.studies))throw Error('No se pudieron leer los ensayos.');
-    catalog=fresh.studies;isScopeAdmin=fresh.admin===true;liveReady=true;
-  }else{await refresh(true);if(!liveReady)throw Error();}
+  const fresh=await experiment('catalog');
+  if(!Array.isArray(fresh?.studies))throw Error('No se pudieron leer los ensayos.');
+  catalog=fresh.studies;isScopeAdmin=fresh.admin===true;liveReady=true;
   if(!adminTicket)try{sessionStorage.setItem(teamKey+':pin',pin)}catch{}
   $('team-pin').value='';$('team-lock').hidden=false;if(!adminTicket&&$('remember-device').checked)remember();updateRemember();show(catalog?'studies':'start');tell(isScopeAdmin?'Sesión de Lemar.':'Acceso al equipo habilitado.');
  }catch(e){livePin='';adminTicket='';$('team-status').textContent='No se pudo conectar. Revisá el código o la conexión e intentá de nuevo.'}
