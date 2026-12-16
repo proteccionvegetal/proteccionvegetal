@@ -22,13 +22,13 @@
     if(!session||!db||active!=='insecticidas'||preview)return;
     showPanel(false);login.hidden=true;login.inert=true;
       closeMam();const currentGeneration=generation;
-      const dialog=document.createElement('dialog');dialog.className='mam-dialog';dialog.setAttribute('aria-label','Mambrinsida · Ensayo de insecticidas');mamDialog=dialog;
+      const dialog=document.createElement('dialog');dialog.className='mam-dialog';dialog.setAttribute('aria-label','MambrinCidex · Ensayo de insecticidas');mamDialog=dialog;
       const toolbar=document.createElement('div');toolbar.className='mam-toolbar';
-      const title=document.createElement('strong');title.textContent='Insecticidas · Mambrinsida';
+      const title=document.createElement('strong');title.textContent='Insecticidas · MambrinCidex';
       const close=document.createElement('button');close.type='button';close.textContent='Volver a Insecticidas';
       const leave=()=>{closeMam();void showScopes()};
       close.addEventListener('click',leave);dialog.addEventListener('cancel',e=>{e.preventDefault();leave()});
-      const frame=document.createElement('iframe');frame.title='Mambrinsida';frame.allowFullscreen=true;
+      const frame=document.createElement('iframe');frame.title='MambrinCidex';frame.allowFullscreen=true;
       const valid=()=>!!session&&!preview&&active==='insecticidas'&&generation===currentGeneration&&mamDialog===dialog;
       let grantBusy=false,renewal=0;
       const issueOwnerSession=async()=>{
