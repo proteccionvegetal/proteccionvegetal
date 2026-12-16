@@ -486,17 +486,18 @@ body>header{background:linear-gradient(180deg,#192923,#111d17);border-color:#354
 @media(max-height:530px){.field-hero{min-height:123px}.cidex-observation{margin-top:.24rem}.cidex-observation img{inline-size:23px;block-size:23px}#work .choices>button,#work .position>button{min-height:43px}}
 
 /* Fotos del ensayo y acceso compacto. */
-#work #study-picker{min-block-size:clamp(170px,28vh,260px);background-color:#18251d;background-image:linear-gradient(135deg,#1a2920,#111a15)}
+#work :is(#study-picker,#rep-picker){min-block-size:clamp(170px,28vh,260px);background-color:#18251d;background-image:linear-gradient(135deg,#1a2920,#111a15)}
 #work #study-picker:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(86px,1fr);align-content:stretch}
-#work #study-picker::after{content:"";pointer-events:none;display:block;align-self:end;justify-self:center;inline-size:100%;block-size:min(100%,390px);min-block-size:0;background:url("./media/chicharrita-aislada.webp") center bottom / auto 100% no-repeat;mask-image:linear-gradient(180deg,#000 0%,#000 70%,#000d 79%,#0005 91%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,#000d 79%,#0005 91%,transparent 100%)}
-#study-picker h2{color:#f0f8ec;text-shadow:0 1px 5px #101910}#study-picker #study-options{max-inline-size:32rem}
+#work #rep-picker:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(86px,1fr);align-content:stretch}
+#work :is(#study-picker,#rep-picker)::after{content:"";pointer-events:none;display:block;align-self:end;justify-self:center;inline-size:100%;block-size:min(100%,390px);min-block-size:0;background:url("./media/chicharrita-aislada.webp") center bottom / auto 100% no-repeat;mask-image:linear-gradient(180deg,#000 0%,#000 70%,#000d 79%,#0005 91%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,#000d 79%,#0005 91%,transparent 100%)}
+#study-picker h2,#rep-picker h2{color:#f0f8ec;text-shadow:0 1px 5px #101910}#study-picker #study-options,#rep-picker #rep-options{max-inline-size:32rem}
 .headtools #team-lock{gap:.22rem;min-height:34px;padding:.23rem .42rem;font-size:.72rem;border-radius:.52rem}.headtools #team-lock .close-icon{width:12px;height:12px}
-@media(max-width:530px){#work #study-picker::after{block-size:min(100%,315px)}.headtools #team-lock{min-height:36px;padding:.20rem .34rem;font-size:.68rem}.headtools #team-lock .close-icon{display:none}}
+@media(max-width:530px){#work :is(#study-picker,#rep-picker)::after{block-size:min(100%,315px)}.headtools #team-lock{min-height:36px;padding:.20rem .34rem;font-size:.68rem}.headtools #team-lock .close-icon{display:none}}
 
 /* Give the trial and team-access cards space from the surrounding chrome. */
 #work>main{--mam-card-gap:clamp(.65rem,2.8vh,1.35rem)}
-#work #study-picker{height:calc(100% - var(--mam-card-gap) - var(--mam-card-gap));min-block-size:0;margin-block:var(--mam-card-gap);--study-floor:clamp(.65rem,3vw,1.25rem)}
-#work #study-picker::after{margin-block-end:calc(0px - var(--study-floor));background-position:center calc(100% + clamp(17px,4.5vh,35px));opacity:.66;mask-image:linear-gradient(180deg,#000 0%,#000 50%,#000c 69%,#0005 88%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,#000c 69%,#0005 88%,transparent 100%)}
+#work :is(#study-picker,#rep-picker){height:calc(100% - var(--mam-card-gap) - var(--mam-card-gap));min-block-size:0;margin-block:var(--mam-card-gap);--study-floor:clamp(.65rem,3vw,1.25rem)}
+#work :is(#study-picker,#rep-picker)::after{margin-block-end:calc(0px - var(--study-floor));background-position:center calc(100% + clamp(17px,4.5vh,35px));opacity:.66;mask-image:linear-gradient(180deg,#000 0%,#000 50%,#000c 69%,#0005 88%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,#000c 69%,#0005 88%,transparent 100%)}
 #work>main:has(>#unlock:not([hidden])){display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding-block:var(--mam-card-gap)}
 #work #unlock{margin:0 auto!important;max-height:100%;min-height:0}
 </style><style id="mam-intro-style">
