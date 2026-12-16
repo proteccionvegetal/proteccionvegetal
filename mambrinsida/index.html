@@ -189,24 +189,29 @@ label{font-size:.87rem;color:#c7d6c8;font-weight:650}
 .mi-label{font-size:clamp(.63rem,2.5vw,.82rem);text-transform:uppercase;letter-spacing:.19em;color:#bbd7ab;margin:0;animation:mi-caption var(--mi-duration) ease both}
 .app-brand .mh-word{min-inline-size:5.95em;margin:0;letter-spacing:-.055em}
 .app-brand .mf-word>.brand-mark{width:1.37em;height:1.37em;min-width:23px}
-.mi-name .mf-name-window{animation:mi-fold-name var(--mi-duration) cubic-bezier(.33,.14,.22,1) both}
-.mi-name .mf-name-rail{animation:mi-move-name var(--mi-duration) cubic-bezier(.33,.14,.22,1) both}
-.mi-name .mf-tail-window{animation:mi-fold-tail var(--mi-duration) cubic-bezier(.33,.14,.22,1) both}
-.mi-name .mf-tail{animation:mi-move-tail var(--mi-duration) cubic-bezier(.33,.14,.22,1) both}
-.mh-word .mf-name-window{animation:mh-fold-name 14s cubic-bezier(.38,.15,.2,1) infinite}
-.mh-word .mf-name-rail{animation:mh-move-name 14s cubic-bezier(.38,.15,.2,1) infinite}
-.mh-word .mf-tail-window{animation:mh-fold-tail 14s cubic-bezier(.38,.15,.2,1) infinite}
-.mh-word .mf-tail{animation:mh-move-tail 14s cubic-bezier(.38,.15,.2,1) infinite}
-@keyframes mi-fold-name{0%,38%,88%,100%{max-width:0}51%,80%{max-width:6.3em}}
-@keyframes mi-move-name{0%,38%,88%,100%{transform:translateX(-108%);opacity:0}51%,80%{transform:translateX(0);opacity:1}}
-@keyframes mi-fold-tail{0%,49%,79%,100%{max-width:0}59%,71%{max-width:2.05em}}
-@keyframes mi-move-tail{0%,49%,79%,100%{transform:translateX(-108%);opacity:0}59%,71%{transform:translateX(0);opacity:1}}
-@keyframes mh-fold-name{0%,78%,88%,100%{max-width:6.3em}83%,85%{max-width:0}}
-@keyframes mh-move-name{0%,78%,88%,100%{transform:translateX(0);opacity:1}83%,85%{transform:translateX(-108%);opacity:0}}
-@keyframes mh-fold-tail{0%,72%,93%,100%{max-width:2.05em}77%,88%{max-width:0}}
-@keyframes mh-move-tail{0%,72%,93%,100%{transform:translateX(0);opacity:1}77%,88%{transform:translateX(-108%);opacity:0}}
-.mh-glint{stroke:#eaffc8;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:10 100;filter:drop-shadow(0 0 1.3px #a9f45c);animation:mh-glint 14s linear infinite}
-.mh-leaf{animation-delay:.65s}
+/* The sharp wordmark returns as it slows; blur is applied only to moving text. */
+.mi-name{--mf-ease:cubic-bezier(.43,.015,.31,1);--mf-soft:1.25px;--mf-fast:3px}
+.mh-word{--mf-ease:cubic-bezier(.43,.015,.31,1);--mf-soft:.6px;--mf-fast:1.6px}
+.mi-name .mf-name-window{animation:mi-fold-name var(--mi-duration) var(--mf-ease) both}
+.mi-name .mf-name-rail{animation:mi-move-name var(--mi-duration) var(--mf-ease) both,mi-smear-name var(--mi-duration) linear both}
+.mi-name .mf-tail-window{animation:mi-fold-tail var(--mi-duration) var(--mf-ease) both}
+.mi-name .mf-tail{animation:mi-move-tail var(--mi-duration) var(--mf-ease) both,mi-smear-tail var(--mi-duration) linear both}
+.mh-word .mf-name-window{animation:mh-fold-name 14s var(--mf-ease) infinite}
+.mh-word .mf-name-rail{animation:mh-move-name 14s var(--mf-ease) infinite,mh-smear-name 14s linear infinite}
+.mh-word .mf-tail-window{animation:mh-fold-tail 14s var(--mf-ease) infinite}
+.mh-word .mf-tail{animation:mh-move-tail 14s var(--mf-ease) infinite,mh-smear-tail 14s linear infinite}
+@keyframes mi-fold-name{0%,38%,90%,100%{max-width:0}54%,79%{max-width:6.3em}}
+@keyframes mi-move-name{0%,38%,90%,100%{transform:translateX(-108%);opacity:0}54%,79%{transform:translateX(0);opacity:1}}
+@keyframes mi-fold-tail{0%,49%,79%,100%{max-width:0}61%,69%{max-width:2.05em}}
+@keyframes mi-move-tail{0%,49%,79%,100%{transform:translateX(-108%);opacity:0}61%,69%{transform:translateX(0);opacity:1}}
+@keyframes mh-fold-name{0%,76%,92%,100%{max-width:6.3em}83%,86%{max-width:0}}
+@keyframes mh-move-name{0%,76%,92%,100%{transform:translateX(0);opacity:1}83%,86%{transform:translateX(-108%);opacity:0}}
+@keyframes mh-fold-tail{0%,69%,98%,100%{max-width:2.05em}76%,92%{max-width:0}}
+@keyframes mh-move-tail{0%,69%,98%,100%{transform:translateX(0);opacity:1}76%,92%{transform:translateX(-108%);opacity:0}}
+@keyframes mi-smear-name{0%,38%,54%,79%,90%,100%{filter:none}42%,49%,82%,87%{filter:blur(var(--mf-soft))}45%,84%{filter:blur(var(--mf-fast))}}
+@keyframes mi-smear-tail{0%,49%,61%,69%,79%,100%{filter:none}52%,57.5%,71.5%,76%{filter:blur(var(--mf-soft))}54.5%,73.5%{filter:blur(var(--mf-fast))}}
+@keyframes mh-smear-name{0%,76%,83%,86%,92%,100%{filter:none}77.5%,81.3%,87.3%,90.5%{filter:blur(var(--mf-soft))}79.2%,88.8%{filter:blur(var(--mf-fast))}}
+@keyframes mh-smear-tail{0%,69%,76%,92%,98%,100%{filter:none}70.5%,74.2%,93.3%,96.5%{filter:blur(var(--mf-soft))}72.2%,94.8%{filter:blur(var(--mf-fast))}}
 body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{animation-play-state:paused}
 @keyframes mh-glint{0%,81%{opacity:0;stroke-dashoffset:10}83%{opacity:1;stroke-dashoffset:0}90%{opacity:1;stroke-dashoffset:-90}92%,100%{opacity:0;stroke-dashoffset:-103}}
 @keyframes mi-caption{0%,55%{opacity:0;transform:translateY(.32em)}66%,77%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(.18em)}}
