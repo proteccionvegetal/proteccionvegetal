@@ -29,8 +29,29 @@
       const leave=()=>{closeMam();void showScopes()};
       close.addEventListener('click',leave);dialog.addEventListener('cancel',e=>{e.preventDefault();leave()});
       const frame=document.createElement('iframe');frame.title='Mambrinsida';frame.allowFullscreen=true;
+      const valid=()=>!!session&&!preview&&active==='insecticidas'&&generation===currentGeneration&&mamDialog===dialog;
+      let grantBusy=false,renewal=0;
+      const issueOwnerSession=async()=>{
+        if(grantBusy||!valid()||String(linked?.name||'').trim().toLocaleLowerCase('es')!=='lemar')return;
+        grantBusy=true;
+        try{
+          const auth=await db.auth.getSession();const jwt=auth.data?.session?.access_token;
+          if(!valid()||auth.error||!jwt)return;
+          const response=await fetch('https://jsbhrkfzccbzmapkqjcv.supabase.co/rest/v1/rpc/mam_experiment',{
+            method:'POST',headers:{apikey:'sb_publishable_V_mqLxPTTcSkXspLXiktWA_fe1uQ9Yh','Content-Type':'application/json'},
+            body:JSON.stringify({op:'admin',ticket:jwt}),cache:'no-store',signal:AbortSignal.timeout(8500)
+          });
+          if(!response.ok||!valid())return;
+          const grant=await response.json();
+          if(!valid()||grant.admin!==true||!/^[a-f0-9]{64}$/.test(grant.ticket))return;
+          frame.contentWindow?.postMessage({type:'mambrinsida:owner-session',ticket:grant.ticket},location.origin);
+          clearTimeout(renewal);renewal=setTimeout(issueOwnerSession,600000);
+        }catch{}finally{grantBusy=false;}
+      };
       const receive=async e=>{
-        if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='mambrinsida:profiles-request'||!session||preview||active!=='insecticidas'||generation!==currentGeneration||mamDialog!==dialog)return;
+        if(e.origin!==location.origin||e.source!==frame.contentWindow||!valid())return;
+        if(e.data?.type==='mambrinsida:owner-session-request'){void issueOwnerSession();return;}
+        if(e.data?.type!=='mambrinsida:profiles-request')return;
         const names=new Set();
         const append=res=>{if(res.error||!Array.isArray(res.data))return;for(const row of res.data){if(typeof row.display_name!=='string')continue;const n=row.display_name.replace(/\s*·\s*por activar\s*$/i,'').trim();if(n&&n.length<=100)names.add(n);}};
         if(linked?.name)names.add(linked.name);
@@ -43,8 +64,8 @@
         const ordered=[...names].sort((a,z)=>a.localeCompare(z,'es',{sensitivity:'base'}));
         frame.contentWindow?.postMessage({type:'mambrinsida:profiles',names:ordered},location.origin);
       };
-      window.addEventListener('message',receive);mamCleanup=()=>window.removeEventListener('message',receive);
-      frame.src='../mambrinsida/?dalbu=1&v=insecticidas2';toolbar.append(title,close);dialog.append(toolbar,frame);document.body.append(dialog);dialog.showModal();close.focus();
+      window.addEventListener('message',receive);mamCleanup=()=>{window.removeEventListener('message',receive);clearTimeout(renewal);};
+      frame.src='../mambrinsida/?dalbu=1&v=ensayos1';toolbar.append(title,close);dialog.append(toolbar,frame);document.body.append(dialog);dialog.showModal();close.focus();
   }
   function mountLive(host,scope,ownExit=false){
     if(!session||!db||preview||!linked||!host)return;
