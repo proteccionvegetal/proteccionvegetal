@@ -270,6 +270,16 @@ button:disabled > svg.cidex-edge,[aria-disabled="true"] > svg.cidex-edge{display
 .score-ring .cidex-edge-tip{stroke:#f0ffd2;stroke-width:1.15;filter:drop-shadow(0 0 1.1px #d9ff91)}
 @keyframes cidex-edge-sweep{0%{opacity:0;stroke-dashoffset:13}11%{opacity:var(--cidex-edge-peak,.31)}77%{opacity:var(--cidex-edge-hold,.28)}100%{opacity:0;stroke-dashoffset:-104}}
 @media(prefers-reduced-motion:reduce){.cidex-edge-host > svg.cidex-edge{display:none}.cidex-edge rect{animation:none}}
+
+/* The three counters use lit segments rather than the ordinary perimeter trace. */
+.score-ring{background:radial-gradient(ellipse at 43% 29%,#243a27,#15241b 64%,#101912) padding-box,linear-gradient(145deg,#446141,#294032 58%,#344b38) border-box}
+.score-ring > svg.cidex-meter-edge{overflow:visible}
+.cidex-meter-edge path{fill:none;stroke-linecap:round;pointer-events:none}
+.cidex-meter-slot{stroke:#5b8053;stroke-width:1.65;opacity:.48}
+.cidex-meter-light{stroke:#c1f978;stroke-width:1.78;opacity:0;filter:drop-shadow(0 0 1px #d7ffa6) drop-shadow(0 0 2.1px #81d25a)}
+.cidex-edge-on > .cidex-meter-edge .cidex-meter-light{animation:cidex-meter-pulse 9.9s ease-in-out var(--meter-delay,0s) both}
+@keyframes cidex-meter-pulse{0%,8%{opacity:0}23%,36%{opacity:1}50%,57%{opacity:0}70%,77%{opacity:.86}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cidex-meter-light{animation:none!important}}
 </style><style id="mam-intro-style">
 #mam-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#eef4e7;background:#080e0a;--mi-duration:7000ms}
 #mam-intro:not([open]){display:none}#mam-intro[open]{display:grid;place-items:center;animation:mi-exit var(--mi-duration) linear both}
@@ -983,8 +993,19 @@ $('team-remember').addEventListener('click',remember);
   node.classList.add('cidex-edge-host');
   const svg=make('svg');svg.setAttribute('class','cidex-edge');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
   svg.style.setProperty('--cidex-edge-radius',style.borderTopLeftRadius.split(' ')[0]||'.6rem');
+  if(node.matches('.score-ring')){
+   svg.classList.add('cidex-meter-edge');svg.setAttribute('viewBox','0 0 48 48');
+   const xy=deg=>{const a=deg*Math.PI/180;return (24+21.3*Math.sin(a)).toFixed(2)+' '+(24-21.3*Math.cos(a)).toFixed(2);};
+   [[-135,-12],[-1,102],[115,131],[-162,-150]].forEach(([from,to],i)=>{
+    const d='M'+xy(from)+' A21.3 21.3 0 0 1 '+xy(to);
+    const slot=make('path');slot.setAttribute('d',d);slot.setAttribute('class','cidex-meter-slot');
+    const light=make('path');light.setAttribute('d',d);light.setAttribute('class','cidex-meter-light');light.style.setProperty('--meter-delay',(i*.23)+'s');
+    svg.append(slot,light);
+   });
+  }else{
   for(const cl of ['cidex-edge-tail','cidex-edge-tip']){
    const rect=make('rect');rect.setAttribute('class',cl);rect.setAttribute('pathLength','100');rect.setAttribute('x','1');rect.setAttribute('y','1');rect.setAttribute('width','100%');rect.setAttribute('height','100%');svg.append(rect);
+  }
   }
   mounted.set(node,svg);node.append(svg);
   if(observer)observer.observe(node);
