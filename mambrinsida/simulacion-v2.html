@@ -1214,6 +1214,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 #pot-claim-explain{font-size:.74rem;color:#e3c895;line-height:1.2}
 #work #entry #pot-release{font-size:.75rem;min-height:33px;padding:.23rem .52rem}
 </style>
+<link rel="stylesheet" href="./conteo-maceta.css?v=1">
 </head><body>
 <dialog id="mam-intro" aria-label="Presentación de MambrinCidex"><div class="mi-depth" aria-hidden="true"></div><div class="mi-stage" tabindex="-1" autofocus><p class="mi-name mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-intro-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mi-solid"><path fill="url(#mam-intro-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mi-outline"><path pathLength="100" class="mi-trace" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path pathLength="100" class="mi-spark" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/></g><g class="mi-outline mi-secondary"><path pathLength="100" class="mi-trace" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path pathLength="100" class="mi-spark" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></p></div></dialog>
 
@@ -1231,7 +1232,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <section class="card pane" id="p0"><h2>1. Día y hora de observación</h2><div class="cluster" id="days"></div><div class="time"><label>Día del ensayo<input type="number" id="day" min="1" max="999" value="1" inputmode="numeric"></label><label>Hora<input type="time" id="hour" step="60"></label><button class="primary" id="next">Elegir tratamiento</button></div><p id="capture-calendar" class="muted" aria-live="polite"></p><div class="cluster" id="sim-hours" aria-label="Horas programadas"></div><p id="sim-guide-entry-hint">Para empezar, elegí un día y tocá una hora disponible.</p></section>
 <section class="card pane" id="p1" hidden><h2>2. Elegí insecticida o testigo</h2><div class="cluster" id="treatments"></div><details id="treatment-admin"><summary>Editar o agregar insecticida</summary><div class="formrow"><label>Nombre<input id="name" maxlength="45"></label><button id="rename">Renombrar elegido</button><button id="add">Agregar</button></div></details></section>
 <section class="card pane" id="p2" hidden><h2>3. Elegí la maceta</h2><div class="pots" id="pots"></div><p id="pot-claim-explain" hidden>En carga: otra persona está registrando esa maceta para esta ronda.</p><p class="muted" id="pot-recorded-help">✓ Ya registrada en esta ronda. Las correcciones autorizadas se hacen desde Tabla.</p></section>
-<section class="card pane" id="p3" hidden><div class="capture-core"><h2>4. Insectos</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
+<section class="card pane" id="p3" hidden><div class="capture-core"><h2 id="capture-insects-title">4. Conteo de la maceta</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
 <div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title"><span class="mobile-ledger-title">Tabla de lecturas</span><span class="desk-only desk-workspace-title">Lecturas y análisis</span></h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p><p id="sim-sheet-hint">Ampliá la tabla con <strong>Pantalla completa</strong>.</p></div><div class="ledger-actions"><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
@@ -1282,8 +1283,10 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
  <div id="sim-guide-copy" aria-live="polite"><h2 id="sim-guide-title"></h2><p id="sim-guide-body"></p></div>
  <div class="sim-guide-actions"><button id="sim-guide-prev" type="button">Anterior</button><button id="sim-guide-next" type="button" class="primary">Siguiente</button></div>
 </dialog>
+<script src="./conteo-maceta.js?v=1"></script>
 <script>
 (()=>{'use strict';
+const potCounts=window.MambrinPotCounts;
 const embedded=false;
 const $=id=>document.getElementById(id), oldKey='mambrincidex-v2-simulacion-unica', key=oldKey+(embedded?':equipo':':visita'), bytxt={alive:'Vivo',dead:'Muerto',missing:'No encontrado',on:'En planta',off:'Fuera',unknown:'No anotada'};
 const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,name:'Insecticida '+i}))],r:[]});
@@ -1291,7 +1294,7 @@ const blank=()=>Array.from({length:5},()=>({s:'',p:''}));
 let tableReturn='start', profileReturn='start';
 const desktopAnalysis=matchMedia('(min-width:960px) and (hover:hover) and (pointer:fine)');
 let simDailySelected=false;
-let roster=[], observer='', pendingEdit=null, pendingArchive=null, canArchive=false, db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='start',step=0,current=0,session=null;
+let roster=[], observer='', pendingEdit=null, pendingArchive=null, canArchive=false, db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),potDraft=potCounts.empty(),captureMode='count',editing='',view='start',step=0,current=0,session=null;
 function read(){
  const own=localStorage.getItem(key),old=own?null:localStorage.getItem(oldKey),raw=own||old;
  if(!raw)return defaults();const x=JSON.parse(raw);if(!Array.isArray(x.t)||!x.t.length||!Array.isArray(x.r))throw Error('Respaldo inválido');
@@ -1426,7 +1429,7 @@ async function pickPot(n){
  finally{potPending=false;paintPots();syncCaptureLock();}
 }
 setInterval(()=>{if(!document.hidden&&!busy)void syncPotReservations()},4500);
-const draft=()=>editing||bugs.some(b=>b.s)||$('nota').value.trim();
+const draft=()=>editing||potDraft.alive!==null||$('nota').value.trim();
 const captureHasReading=()=>view==='entry'&&!!(editing||(session&&treatment&&pot)||draft());
 function syncCaptureLock(){
  const entry=view==='entry',active=captureHasReading();
@@ -1435,7 +1438,7 @@ function syncCaptureLock(){
  $('team-lock').disabled=entry;
  $('treatment-admin').hidden=!!catalog&&!isScopeAdmin||active;
 }
-function clearDraft(){dropReservation();editing='';bugs=blank();current=0;$('nota').value='';paintBugs()}
+function clearDraft(){dropReservation();editing='';bugs=blank();potDraft=potCounts.empty();captureMode='count';current=0;$('nota').value='';paintBugs()}
 function stage(n){step=n;
  for(let k=0;k<4;k++){$('p'+k).hidden=n!==k;const b=$('s'+k);b.setAttribute('aria-pressed',String(n===k));if(n===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.disabled=(k===1&&!session)||(k===2&&(!session||!treatment))||(k===3&&(!session||!treatment||!pot))}
  $('savebar').hidden=n!==3;syncCaptureLock();if(n===3)paintHistory();$('capture-context-text').textContent=[session?momentText(session):'',treatment?name(treatment):'',pot?'Maceta '+pot:''].filter(Boolean).join('  /  ')||'Nueva ronda';
@@ -1457,8 +1460,12 @@ function days(){
 function advance(from){const i=bugs.findIndex((b,n)=>n>from&&!done(b)), any=bugs.findIndex(b=>!done(b));current=i>=0?i:(any>=0?any:from);paintBugs();if(any<0)$('save').focus({preventScroll:true});else $('progress').children[current]?.focus({preventScroll:true})}
 
 const time=m=>m===0?'0 h':(m>=60?Math.floor(m/60)+' h':'')+(m%60?(m>=60?' ':'')+m%60+' min':'');
-function count(v){return {alive:v.filter(x=>x.s==='alive').length,dead:v.filter(x=>x.s==='dead').length,missing:v.filter(x=>x.s==='missing').length,on:v.filter(x=>x.p==='on').length,off:v.filter(x=>x.p==='off').length,unknown:v.filter(x=>x.p==='unknown').length}}
-function updateCounts(){const c=count(bugs);$('counts').replaceChildren(...[c.alive+' vivos',c.dead+' muertos',c.missing+' no encontrados'].map(x=>el('span',x)))}
+function count(v){return {alive:v.filter(x=>x.s==='alive').length,dead:v.filter(x=>x.s==='dead').length,missing:v.filter(x=>x.s==='missing').length,on:v.filter(x=>x.p==='on').length,off:v.filter(x=>x.p==='off').length,unknown:v.filter(x=>x.p==='unknown'&&!(x.aggregate===true&&x.s==='dead')).length}}
+function updateCounts(){
+ const c=captureMode==='count'?potCounts.totals(potDraft):count(bugs);
+ const lines=c?[c.alive+' vivos',c.dead+' muertos',c.missing+' no encontrados']:['Completá el conteo'];
+ $('counts').replaceChildren(...lines.map(x=>el('span',x)));
+}
 function select(t,p,n){if(potPending)return;if((t!==treatment||p!==pot)&&draft()){if(!window.confirm('¿Descartar la lectura sin guardar para cambiar la selección?'))return;clearDraft()}
  if(t!==treatment||p!==pot){dropReservation();potBusy.clear();}
  treatment=t;pot=p;paintChoices();paintBugs();tell('');stage(n);void syncPotReservations()
@@ -1495,7 +1502,41 @@ function paintBug(row,n){const x=bugs[n];row.textContent='';
  else for(const p of ['on','off','unknown']){const b=btn(bytxt[p],()=>{x.p=p;advance(n)},x.p===p);b.dataset.v=p;ps.append(b)}
  row.append(ps);
 }
-function paintBugs(){$('progress').replaceChildren(...bugs.map((b,n)=>{const x=btn((n+1)+(done(b)?' ✓':''),()=>{current=n;paintBugs();$('progress').children[n]?.focus({preventScroll:true})},current===n);if(done(b))x.className='done';x.setAttribute('aria-label','Insecto '+(n+1)+(done(b)?', completo':''));return x}));const row=el('article');row.className='bug';paintBug(row,current);$('insects').replaceChildren(row);updateCounts()}
+function paintPotCounts(focus,notice=''){
+ const cap=potCounts.limits(potDraft),rows=[];
+ for(const [field,label,style] of [['alive','Vivos','alive'],['on','En planta','on'],['missing','No encontrados','missing']]){
+  const row=el('div');row.className='pot-count-row';row.setAttribute('role','group');row.setAttribute('aria-label',label);
+  const title=el('strong',label);title.setAttribute('aria-hidden','true');row.append(title);
+  const choices=el('div');choices.className='choices pot-count-choices';
+  for(let n=0;n<=potCounts.SIZE;n++){
+   const b=btn(String(n),()=>{
+    const before=potDraft;
+    potDraft=potCounts.select(before,field,n);
+    if(potDraft===before)return;
+    const reset=[before.on!==null&&potDraft.on===null?'En planta':'',before.missing!==null&&potDraft.missing===null?'No encontrados':''].filter(Boolean);
+    paintPotCounts([field,n],reset.length?'Volvé a marcar '+reset.join(' y ')+'.':'');
+   },potDraft[field]===n);
+   b.disabled=n>cap[field];
+   b.dataset.countField=field;b.dataset.countValue=String(n);b.dataset.v=style;
+   b.setAttribute('aria-label',label+': '+n);choices.append(b);
+  }
+  row.append(choices);rows.push(row);
+ }
+ const c=potCounts.totals(potDraft);
+ const info=el('p',notice||(c?c.off+' fuera de la planta · '+c.dead+' muertos por descarte':
+  potDraft.alive===null?'Elegí cuántos están vivos.':'Marcá cuántos vivos están en la planta.'));
+ info.className='muted pot-count-note';info.setAttribute('role','status');rows.push(info);
+ $('insects').replaceChildren(...rows);
+ if(focus)$('insects').querySelector('[data-count-field="'+focus[0]+'"][data-count-value="'+focus[1]+'"]')?.focus({preventScroll:true});
+ updateCounts();
+}
+function paintBugs(){
+ const isCount=captureMode==='count';
+ $('progress').hidden=isCount;
+ $('insects').classList.toggle('pot-count-picker',isCount);
+ $('capture-insects-title').textContent=isCount?'4. Conteo de la maceta':'4. Insectos';
+ if(isCount){$('progress').replaceChildren();paintPotCounts();return}
+ $('progress').replaceChildren(...bugs.map((b,n)=>{const x=btn((n+1)+(done(b)?' ✓':''),()=>{current=n;paintBugs();$('progress').children[n]?.focus({preventScroll:true})},current===n);if(done(b))x.className='done';x.setAttribute('aria-label','Insecto '+(n+1)+(done(b)?', completo':''));return x}));const row=el('article');row.className='bug';paintBug(row,current);$('insects').replaceChildren(row);updateCounts()}
 const visibleRows=()=>db.r.filter(r=>(!$('filter').value||r.t===$('filter').value)&&(!$('round-filter').value||slot(r)===$('round-filter').value)).sort((a,b)=>(a.day??0)-(b.day??0)||(a.hour??'').localeCompare(b.hour??'')||(a.m??0)-(b.m??0)||name(a.t).localeCompare(name(b.t),'es',{numeric:true})||a.p-b.p);
 const one=x=>bytxt[x.s]+(x.p?' · '+bytxt[x.p]:'');
 function rounds(){const s=$('round-filter'),selected=s.value;const option=(v,t)=>{const o=el('option',t);o.value=v;return o};const m=new Map(db.r.map(r=>[slot(r),r]));const sorted=[...m].sort(([,a],[,b])=>(a.day??0)-(b.day??0)||(a.hour??'').localeCompare(b.hour??'')||(a.m??0)-(b.m??0));s.replaceChildren(option('','Todas las rondas'),...sorted.map(([k,r])=>option(k,momentText(r))));s.value=m.has(selected)?selected:''}
@@ -1551,7 +1592,8 @@ async function archiveReading(r){
 function showReading(r){
  const c=count(r.b),b=$('reading-body'),d=$('reading-detail');$('reading-title').textContent=name(r.t)+' · Maceta '+r.p;
  const when=el('p',momentText(r));when.className='muted';const totals=el('div');totals.className='ledger-badges';totals.append(...totalsPills(c));
- const list=el('ul');r.b.forEach((x,j)=>list.append(el('li','Insecto '+(j+1)+': '+one(x))));
+ const list=potCounts.isAggregate(r.b)?el('p','Conteo por maceta, sin identificación individual.'):el('ul');
+ if(!potCounts.isAggregate(r.b))r.b.forEach((x,j)=>list.append(el('li','Insecto '+(j+1)+': '+one(x))));
  const loc=el('p','En planta: '+c.on+' · Fuera: '+c.off+' · Ubicación no anotada: '+c.unknown);
  const stamp=el('p','Registró: '+authorLabel(r)+' · '+new Date(r.date).toLocaleString('es-AR')+(r.edited_by?' · Última edición: '+r.edited_by:''));stamp.className='muted';b.replaceChildren(when,totals,loc,list,stamp);
  if(r.note){const note=el('p',r.note);note.className='note-text';b.append(el('h3','Nota'),note)}
@@ -1709,7 +1751,7 @@ function paintRows(){
  $('rows').replaceChildren(...(wideTable?rows:[]).map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r).replace('Integrante de prueba ','Perfil '),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
  $('ledger-cards').replaceChildren(...(!wideTable?rows:[]).map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,readingActions(r));return a}));
 }
-function openRecord(x){if(catalog&&!isScopeAdmin)return;if(isScopeAdmin&&!observer){observer='Integrante de prueba 01';$('active-profile').hidden=false;$('active-name').textContent=observer;$('active-initials').textContent='P1';}revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
+function openRecord(x){if(catalog&&!isScopeAdmin)return;if(isScopeAdmin&&!observer){observer='Integrante de prueba 01';$('active-profile').hidden=false;$('active-name').textContent=observer;$('active-initials').textContent='P1';}revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));potDraft=potCounts.fromEntries(x.b)??potCounts.empty();captureMode=potCounts.isAggregate(x.b)?'count':'individual';current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
 function show(mode, returning=false){
  if(live&&!liveReady)mode='unlock';$('unlock').hidden=mode!=='unlock';$('capture').disabled=mode==='unlock';$('ledger').disabled=mode==='unlock';
  if(catalog&&liveReady&&!selectedRun&&!['studies','repetitions','unlock'].includes(mode))mode=selectedStudy?'repetitions':'studies';
@@ -1730,11 +1772,16 @@ function show(mode, returning=false){
  $('capture').setAttribute('aria-pressed',String(mode==='entry'||mode==='profiles'));$('ledger').setAttribute('aria-pressed',String(mode==='saved'));
  if(mode==='saved'){syncLedgerPanels();paintRows();if(live&&liveReady)void refresh().catch(()=>{});}if(mode==='entry')stage(step);if(mode==='profiles')paintProfiles();
 }
-function validate(){if(!observer)return 'Elegí quién toma la lectura.';if(!session)return 'Seleccioná día y hora.';if(!treatment||!pot)return 'Elegí tratamiento y maceta.';const n=bugs.findIndex(b=>!done(b));if(n<0)return '';current=n;paintBugs();return 'Completá el insecto '+(n+1)+'.'}
+function validate(){if(!observer)return 'Elegí quién toma la lectura.';if(!session)return 'Seleccioná día y hora.';if(!treatment||!pot)return 'Elegí tratamiento y maceta.';if(captureMode==='count'){
+ if(potDraft.alive===null)return 'Marcá cuántos están vivos, aunque sean 0.';
+ if(potDraft.on===null)return 'Marcá cuántos vivos están en la planta, aunque sean 0.';
+ if(potDraft.missing===null)return 'Revisá cuántos no encontraste, aunque sean 0.';
+ return potCounts.totals(potDraft)?'':'Revisá el conteo de la maceta.';
+ }const n=bugs.findIndex(b=>!done(b));if(n<0)return '';current=n;paintBugs();return 'Completá el insecto '+(n+1)+'.'}
 function save(){
  if(corrupt&&!live)return tell('No se puede escribir en el almacenamiento del navegador.');
  const err=validate();if(err)return tell(err);
- const row={id:editing||uid(),observer,observer_source:embedded?'equipo':'invitado',t:treatment,p:pot,...session,b:bugs.map(b=>({...b})),date:new Date().toISOString(),note:$('nota').value.trim()};
+ const row={id:editing||uid(),observer,observer_source:embedded?'equipo':'invitado',t:treatment,p:pot,...session,b:captureMode==='count'?potCounts.toEntries(potDraft):bugs.map(b=>({...b})),date:new Date().toISOString(),note:$('nota').value.trim()};
  if(live){if(session.day==null)return tell('Usá una ronda con día y hora para guardar en equipo.');void saveLive(row);return;}
  try{const x=read();
  if(!x.t.some(t=>t.id===treatment))return tell('No existe ese tratamiento.');
@@ -1752,7 +1799,7 @@ function mutateName(add){if(catalog&&!isScopeAdmin)return;if(!add&&treatment==='
 function csvCell(x){let s=String(x??'');if(/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function exportData(){
  const cols=[...(selectedRun?['Ensayo','Repeticion']:[]),'Tratamiento','Principio_activo','Maceta','Dia','Fecha_observacion','Hora','Tiempo_transcurrido_min_legado','Registró','Última_edición_por','Vivos','Muertos','No_encontrados','En_planta','Fuera','Ubic_no_anotada',...[1,2,3,4,5].flatMap(j=>['Insecto_'+j+'_Estado','Insecto_'+j+'_Ubicacion']),'Fecha_UTC','Nota'];
- return [cols,...visibleRows().map(r=>{const c=count(r.b);return [...(selectedRun?[selectedLabel(),selectedRun]:[]),name(r.t),db.t.find(t=>t.id===r.t)?.active||'',r.p,r.day??'',observationDate(r.day),r.hour??'',r.m??'',r.observer??'',r.edited_by??'',c.alive,c.dead,c.missing,c.on,c.off,c.unknown,...r.b.flatMap(b=>[bytxt[b.s],bytxt[b.p]||'']),r.date,r.note]})];
+ return [cols,...visibleRows().map(r=>{const c=count(r.b);return [...(selectedRun?[selectedLabel(),selectedRun]:[]),name(r.t),db.t.find(t=>t.id===r.t)?.active||'',r.p,r.day??'',observationDate(r.day),r.hour??'',r.m??'',r.observer??'',r.edited_by??'',c.alive,c.dead,c.missing,c.on,c.off,c.unknown,...r.b.flatMap(b=>potCounts.isAggregate(r.b)?['','']:[bytxt[b.s],bytxt[b.p]||'']),r.date,r.note]})];
 }
 function download(content,filename,type){filename='simulacion-'+filename;const a=el('a');const url=URL.createObjectURL(new Blob(content,{type}));a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function exportCsv(){const data=exportData();if(data.length<=1)return;download(['\ufeff'+data.map(r=>r.map(csvCell).join(';')).join('\r\n')],'mambrincidex-lecturas'+scopeSuffix()+'.csv','text/csv;charset=utf-8')}
@@ -1854,7 +1901,7 @@ const simGuideSteps=[
  ['Prepará la práctica','Poné el simulador en Pantalla completa. Para cargar una lectura desde cero, elegí «Empezar con planilla vacía». Si querés recorrer tablas y gráficos primero, dejá los datos de ejemplo. Los cambios de práctica se guardan solo en este navegador.'],
  ['Elegí quién toma la lectura','Entrá en «Toma de datos» y elegí un integrante de prueba. Ese nombre queda asociado a la lectura. Después elegí el día y una de las horas disponibles.'],
  ['Elegí tratamiento y maceta','Tocá un insecticida o el Testigo sin tratar y luego una de las cinco macetas. Un ✓ indica que esa maceta ya tiene una lectura para esa fecha y hora.'],
- ['Registrá los cinco insectos','Marcá cada insecto como vivo, muerto o no encontrado. Si lo encontrás, indicá si está en la planta. No marques como muerto al que no pudiste encontrar. Tocá «Guardar lectura» y luego, cuando termines, «Terminar toma».'],
+ ['Registrá el conteo de la maceta','Marcá cuántos están vivos y cuántos de ellos están en planta. Indicá los no encontrados si hay alguno. El resto se calcula: vivos fuera de la planta y muertos por descarte. Tocá «Guardar lectura» al terminar.'],
  ['Revisá la tabla y los gráficos','Entrá en «Tabla» y tocá su propio botón «Pantalla completa». En celular podés girarlo y deslizar la planilla a los costados. Usá «Muertos por día» para ver la evolución por maceta y «Estadísticas y gráficos» para comparar con el testigo. Los resultados son ficticios.']
 ];
 let simGuideIndex=0;
