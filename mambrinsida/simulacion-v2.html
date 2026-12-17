@@ -886,6 +886,35 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
  #work #saved .ledger-tools label{gap:.13rem}
  #work #saved .ledger-head h2{font-size:1.14rem}
 }
+</style><style id="sim-daily-css">
+#sim-reading-views{display:flex;flex:none;gap:.36rem;margin:.02rem 0 .13rem}
+#sim-reading-views button{min-height:34px;padding:.28rem .64rem;font-size:.80rem}
+#sim-read-detail,#sim-daily{display:flex;flex:1;min-height:0;flex-direction:column;gap:.34rem}
+#sim-daily h3,#sim-analysis-summary h3{color:#e3f1db}
+#sim-daily .muted{margin:.1rem 0}
+.sim-daily-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.47rem}
+.sim-daily-controls button,.sim-daily-controls select{min-height:35px;padding:.3rem .58rem;font-size:.80rem}
+.sim-daily-scroll{overflow:auto;min-height:10rem;border:1px solid #3b5845;border-radius:.64rem}
+.sim-daily-scroll table{min-width:675px;font-variant-numeric:tabular-nums}
+.sim-daily-scroll thead th{background:#263d2d;text-align:center;font-size:.75rem}
+.sim-daily-scroll thead th:nth-child(-n+2){text-align:left}
+.sim-daily-scroll :is(td,th){padding:.30rem .41rem}
+.sim-daily-scroll td:nth-child(n+3){text-align:center}
+.sim-daily-scroll .sim-daily-total :is(td,th){background:#294733;color:#eef7e8;font-weight:750}
+.sim-daily-scroll tr:not(.sim-daily-total) td:first-child{color:#9bb5a1;font-size:.75rem}
+#sim-analysis-summary{background:#16271d;border:1px solid #395747;border-radius:.65rem;padding:.60rem .7rem}
+#sim-analysis-summary p{margin:.2rem 0;font-size:.84rem}
+#sim-analysis-summary .mstats-table{margin-top:.48rem}
+#sim-analysis-summary .mstats-table table{min-width:625px}
+@media(min-width:960px) and (hover:hover) and (pointer:fine){
+ #work #saved{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(22rem,1fr);row-gap:.42rem;overflow:auto}
+ #work #saved>.ledger-tabs{display:flex;margin:0}
+ #work #saved>:is(#mam-readings,#mam-stats){grid-column:1;min-height:0;margin:0;overflow:auto}
+ #work #saved #stats-content{grid-template-columns:minmax(0,1fr)}
+ #work #saved #stats-plot svg{max-height:min(43dvh,362px)}
+ #work #saved #mam-readings #sim-daily .sim-daily-scroll{flex:1}
+ #work #saved #mam-readings #sim-read-detail .ledger-table{flex:1}
+}
 </style></head><body>
 <dialog id="mam-intro" aria-label="Presentación de MambrinCidex"><div class="mi-depth" aria-hidden="true"></div><div class="mi-stage" tabindex="-1" autofocus><p class="mi-name mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-intro-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mi-solid"><path fill="url(#mam-intro-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mi-outline"><path pathLength="100" class="mi-trace" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path pathLength="100" class="mi-spark" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/></g><g class="mi-outline mi-secondary"><path pathLength="100" class="mi-trace" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path pathLength="100" class="mi-spark" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></p></div></dialog>
 
@@ -898,7 +927,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 </section><section id="rep-picker" class="card" hidden aria-labelledby="rep-title">
 <h2 id="rep-title">Elegí la repetición</h2><div class="cluster" id="rep-options"></div>
 <div class="cluster"><button id="rep-back" type="button">← Ensayos</button><button id="rep-add" type="button" hidden>Agregar repetición</button></div>
-</section><section id="start" class="card-start" aria-label="Inicio"><div id="run-toolbar" class="cluster" hidden><span id="run-label" class="statpill"></span><div class="desk-only desk-run-caption"><small>Ensayo activo</small><strong id="desk-trial-name"></strong></div><button id="change-run" type="button" hidden>Cambiar repetición</button><span class="desk-only" id="desk-run-number"></span></div><div class="sim-tools" aria-label="Configuración de la prueba"><button type="button" id="sim-reset">Recargar datos simulados</button><button type="button" id="sim-empty">Empezar con planilla vacía</button><label><input type="checkbox" id="sim-testigo"> Incluir testigo ficticio</label></div><div class="field-hero"><figure class="cidex-pot-showcase"><picture class="cidex-pot-shadow" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img src="./media/maceta-loop.webp?v=3" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img class="cidex-pot-photo" src="./media/maceta-loop.webp?v=3" alt="Maceta naranja del ensayo girando, con su cámara de vasos transparentes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><span class="cidex-pot-glint" aria-hidden="true"></span></figure><div class="field-copy"><span class="eyebrow">DalbuTrack / Insecticidas</span><h2>Registro de datos</h2><p>Prueba aislada · Maíz V2 · 10 productos · 13 rondas. Todos los datos son ficticios.</p></div></div><div class="score-strip" aria-label="Resumen de la tabla"><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-readings">0</span></span><span>Lecturas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-pots">0</span></span><span>Macetas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-rounds">0</span></span><span>Rondas</span></div></div><div class="menu-tiles"><button type="button" id="start-data"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg></span><span class="action-copy"><strong>Toma de datos</strong><small>Elegí tu perfil y cargá una lectura</small></span></button><button type="button" id="start-table"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span><span class="action-copy"><strong>Tabla</strong><small>Consultá y descargá las lecturas</small></span></button><button class="desk-only" id="desk-start-stats" type="button"><span class="action-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-4 3 2 5-6"/></svg></span><span class="action-copy"><strong>Estadísticas y gráficos</strong><small>Compará tratamientos y rondas</small></span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Toma de datos · Equipo</span><h2 id="profile-title" tabindex="-1">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list" role="group" tabindex="0" aria-label="Lista de perfiles"></div><p id="profile-total" class="muted profile-total"></p><div class="profile-actions"><button type="button" id="profile-back">← Volver</button></div></div></section><section id="entry" hidden aria-label="Cargar lectura">
+</section><section id="start" class="card-start" aria-label="Inicio"><div id="run-toolbar" class="cluster" hidden><span id="run-label" class="statpill"></span><div class="desk-only desk-run-caption"><small>Ensayo activo</small><strong id="desk-trial-name"></strong></div><button id="change-run" type="button" hidden>Cambiar repetición</button><span class="desk-only" id="desk-run-number"></span></div><div class="sim-tools" aria-label="Configuración de la prueba"><button type="button" id="sim-reset">Recargar datos simulados</button><button type="button" id="sim-empty">Empezar con planilla vacía</button><label><input type="checkbox" id="sim-testigo"> Incluir testigo ficticio</label></div><div class="field-hero"><figure class="cidex-pot-showcase"><picture class="cidex-pot-shadow" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img src="./media/maceta-loop.webp?v=3" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img class="cidex-pot-photo" src="./media/maceta-loop.webp?v=3" alt="Maceta naranja del ensayo girando, con su cámara de vasos transparentes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><span class="cidex-pot-glint" aria-hidden="true"></span></figure><div class="field-copy"><span class="eyebrow">DalbuTrack / Insecticidas</span><h2>Registro de datos</h2><p>Prueba aislada · Maíz V2 · 10 productos · 13 rondas. Todos los datos son ficticios.</p></div></div><div class="score-strip" aria-label="Resumen de la tabla"><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-readings">0</span></span><span>Lecturas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-pots">0</span></span><span>Macetas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-rounds">0</span></span><span>Rondas</span></div></div><div class="menu-tiles"><button type="button" id="start-data"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg></span><span class="action-copy"><strong>Toma de datos</strong><small>Elegí tu perfil y cargá una lectura</small></span></button><button type="button" id="start-table"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span><span class="action-copy"><strong>Lecturas y análisis</strong><small>Planillas, gráficos y descargas</small></span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Toma de datos · Equipo</span><h2 id="profile-title" tabindex="-1">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div id="profile-list" role="group" tabindex="0" aria-label="Lista de perfiles"></div><p id="profile-total" class="muted profile-total"></p><div class="profile-actions"><button type="button" id="profile-back">← Volver</button></div></div></section><section id="entry" hidden aria-label="Cargar lectura">
 <div class="msteps"><button id="s0">Día y hora</button><button id="s1">Tratamiento</button><button id="s2">Maceta</button><button id="s3">Insectos</button></div><p class="muted" id="context"></p>
 <section class="card pane" id="p0"><h2>1. Día y hora de observación</h2><div class="cluster" id="days"></div><div class="time"><label>Día del ensayo<input type="number" id="day" min="1" max="999" value="1" inputmode="numeric"></label><label>Hora<input type="time" id="hour" step="60"></label><button class="primary" id="next">Elegir tratamiento</button></div><div class="cluster" id="sim-hours" aria-label="Horas programadas"></div><p class="muted">Día 1: 18:00, 20:00 y 22:00. Día 2: 00:00, 02:00, 04:00 y 18:00. Días 3 a 8: 18:00.</p></section>
 <section class="card pane" id="p1" hidden><h2>2. Elegí insecticida o testigo</h2><div class="cluster" id="treatments"></div><details id="treatment-admin"><summary>Editar o agregar insecticida</summary><div class="formrow"><label>Nombre<input id="name" maxlength="45"></label><button id="rename">Renombrar elegido</button><button id="add">Agregar</button></div></details></section>
@@ -908,19 +937,31 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <section id="saved" class="card" hidden aria-labelledby="table-title">
 <div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title"><span class="mobile-ledger-title">Tabla de lecturas</span><span class="desk-only desk-workspace-title">Lecturas y análisis</span></h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p></div><div class="ledger-actions"><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
 <nav class="ledger-tabs" aria-label="Vistas de la tabla"><button id="tab-readings" type="button" aria-pressed="true" aria-controls="mam-readings">Lecturas</button><button id="tab-stats" type="button" aria-pressed="false" aria-controls="mam-stats">Estadísticas y gráficos</button></nav>
-<div id="mam-readings" class="ledger-panel"><h3 class="desk-only" id="desk-readings-heading">Planilla de lecturas <span>Filtros y exportación</span></h3>
+<div id="mam-readings" class="ledger-panel"><h3 class="desk-only" id="desk-readings-heading">Planilla de lecturas <span>Datos de prueba</span></h3>
+<nav id="sim-reading-views" aria-label="Vistas de lecturas"><button id="sim-show-detail" type="button" aria-pressed="true" aria-controls="sim-read-detail">Detalle de lecturas</button><button id="sim-show-daily" type="button" aria-pressed="false" aria-controls="sim-daily">Muertos por día</button></nav>
+<div id="sim-read-detail">
 <div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button><button id="xlsx" type="button" aria-label="Descargar Excel XLSX de las lecturas filtradas" title="Descargar Excel (.xlsx)">Excel</button></div>
 
 <p id="empty" class="muted" aria-live="polite"></p>
 <button id="sim-load-example" type="button" hidden>Cargar las 650 lecturas de ejemplo</button><div class="scroll ledger-table" id="ledger-table" tabindex="0" role="region" aria-label="Tabla de lecturas"><table><thead><tr><th scope="col">Día y hora</th><th scope="col">Tratamiento</th><th scope="col">Maceta</th><th scope="col">Registró</th><th scope="col">Vivos</th><th scope="col">Muertos</th><th scope="col">No encontrados</th><th scope="col">En planta</th><th scope="col">Fuera</th><th scope="col">Ficha</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="scroll ledger-cards" id="ledger-cards" aria-label="Lecturas por maceta"></div>
-<nav id="sim-pager" aria-label="Páginas de lecturas" hidden><button id="sim-prev" type="button">← Anterior</button><span id="sim-pager-status" role="status"></span><button id="sim-next" type="button">Siguiente →</button></nav>
+<nav id="sim-pager" aria-label="Páginas de lecturas" hidden><button id="sim-prev" type="button">← Anterior</button><span id="sim-pager-status" role="status"></span><button id="sim-next" type="button">Siguiente →</button></nav></div>
+<section id="sim-daily" hidden aria-label="Evolución de muertos por maceta">
+<div class="sim-daily-controls"><label>Tratamiento<select id="sim-daily-filter"></select></label><button id="sim-daily-csv" type="button">Descargar CSV de evolución</button></div>
+<p class="muted">Muertos confirmados por maceta al cierre de cada día. Día 1: 22:00; días 2 a 8: 18:00. No se suman rondas. «—» indica que falta la lectura; no es un cero.</p>
+<div class="sim-daily-scroll" tabindex="0" role="region" aria-label="Muertos confirmados por tratamiento, maceta y día"><table><thead id="sim-daily-head"></thead><tbody id="sim-daily-rows"></tbody></table></div>
+</section>
 </div>
 <section id="mam-stats" class="ledger-panel" hidden aria-label="Estadísticas por insecticida">
 <h3 class="desk-only" id="desk-stats-heading" tabindex="-1">Estadísticas y gráficos <span>Mortalidad observada</span></h3><h3>Mortalidad por insecticida y ronda</h3><p class="muted" id="stats-guide">Cada punto usa únicamente las macetas leídas en esa ronda. Los no encontrados se muestran aparte.</p>
 <p class="muted" id="stats-empty"></p>
 <div id="stats-content" hidden>
-<figure id="stats-plot"></figure><div class="stats-threshold"><h3>¿En qué ronda llegó al 50%?</h3>
+<figure id="stats-plot"></figure>
+<section id="sim-analysis-summary" aria-labelledby="sim-analysis-title"><h3 id="sim-analysis-title">Resumen del ensayo simulado</h3>
+<p id="sim-analysis-overview"></p><p id="sim-analysis-first"></p><p id="sim-analysis-last"></p><p id="sim-analysis-fast"></p>
+<div class="mstats-table" tabindex="0" role="region" aria-label="Resumen por tratamiento"><table><thead><tr><th>Tratamiento</th><th>Muertos D1</th><th>Muertos D8</th><th>Vivos D8</th><th>No encontrados D8</th><th>% entre encontrados D8</th><th>Primera ronda ≥13/25</th></tr></thead><tbody id="sim-analysis-rows"></tbody></table></div>
+<p class="muted">La maceta es la unidad seguida en el tiempo. Los no encontrados no cuentan como muertos. Estos datos son ficticios: sirven para probar el programa, no para recomendar productos ni sacar conclusiones de eficacia.</p>
+</section><div class="stats-threshold"><h3>¿En qué ronda llegó al 50%?</h3>
 <p class="muted">Primera ronda con al menos 13 muertes confirmadas de los 25 insectos, y las 5 macetas registradas. Es un indicador descriptivo, no un tiempo letal estimado ni una prueba estadística.</p><ul id="stats-speed"></ul><button class="desk-only" id="desk-export-plot" type="button">Descargar gráfico SVG</button></div>
 <div class="stats-detail"><h3>Detalle por ronda</h3><div class="mstats-table" role="region" tabindex="0" aria-label="Detalle de mortalidad por ronda"><table><thead><tr><th>Insecticida / testigo</th><th>Ronda</th><th>Macetas</th><th>Vivos</th><th>Muertos</th><th>No encontrados</th><th>Muertos / encontrados</th></tr></thead><tbody id="stats-by-round"></tbody></table></div></div>
 </div>
@@ -944,7 +985,7 @@ const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,
 const blank=()=>Array.from({length:5},()=>({s:'',p:''}));
 let tableReturn='start', profileReturn='start';
 const desktopAnalysis=matchMedia('(min-width:960px) and (hover:hover) and (pointer:fine)');
-const reviewSideBySide=matchMedia('(min-width:1160px) and (hover:hover) and (pointer:fine)');
+let simDailySelected=false;
 let roster=[], observer='', pendingEdit=null, pendingArchive=null, canArchive=false, db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='start',step=0,current=0,session=null;
 function read(){
  const own=localStorage.getItem(key),old=own?null:localStorage.getItem(oldKey),raw=own||old;
@@ -1141,7 +1182,7 @@ function paintMamStats(){
  $('stats-guide').textContent='Datos ficticios · todas las rondas y productos, sin aplicar los filtros de la tabla.'+
   (o.excluded?' '+o.excluded+' lectura(s) sin horario comparable no entran en el gráfico.':'');
  $('stats-csv').disabled=!has;if(!has)return;
- makeStatsPlot(o);
+ paintSimAnalysis(o);makeStatsPlot(o);
  const labelByTime=new Map(o.rounds);
  $('stats-speed').replaceChildren(...[...o.labels].map(([id,label])=>{
   const first=o.summary.find(g=>g.id===id&&g.pots===5&&g.seen+g.missing===25&&g.dead>=13);
@@ -1156,9 +1197,8 @@ function paintMamStats(){
 }
 let ledgerStatsSelected=false;
 function syncLedgerPanels(){
- const combined=reviewSideBySide.matches;
- $('mam-stats').hidden=!combined&&!ledgerStatsSelected;
- $('mam-readings').hidden=!combined&&ledgerStatsSelected;
+ $('mam-stats').hidden=!ledgerStatsSelected;
+ $('mam-readings').hidden=ledgerStatsSelected;
 }
 function mamStatTab(showStats){
  ledgerStatsSelected=showStats;
@@ -1179,7 +1219,6 @@ desktopAnalysis.addEventListener?.('change',()=>{
  syncDeskLanding(view);syncPickerPanels(view);syncLedgerPanels();
  if(view==='saved'&&!$('mam-stats').hidden)paintMamStats();
 });
-reviewSideBySide.addEventListener?.('change',()=>{syncLedgerPanels();if(view==='saved')paintRows();});
 function downloadMamStatsCsv(){
  const o=summarizeMamStats(db.r);if(!o.data.length)return;
  const out=[['Tratamiento','Unidad','Maceta','Ronda','Horas_desde_primera','Vivos','Muertos','No_encontrados','Encontrados','Mortalidad_pct']];
@@ -1203,6 +1242,11 @@ function paintRows(){
  if(view!=='saved')return;
  if(!$('mam-stats').hidden)paintMamStats();
  if($('mam-readings').hidden)return;
+ $('sim-read-detail').hidden=simDailySelected;
+ $('sim-daily').hidden=!simDailySelected;
+ $('sim-show-detail').setAttribute('aria-pressed',String(!simDailySelected));
+ $('sim-show-daily').setAttribute('aria-pressed',String(simDailySelected));
+ if(simDailySelected){paintSimDaily();return;}
  rounds();
  const filtered=visibleRows(),n=filtered.length,pages=Math.max(1,Math.ceil(n/simPageSize));
  simPage=Math.max(0,Math.min(simPage,pages-1));
@@ -1332,7 +1376,6 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
  });
  const take=()=>{tell('');pendingEdit=null;pendingArchive=null;show('entry')};const table=()=>{tell('');pendingEdit=null;pendingArchive=null;mamStatTab(false);show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
  $('desk-new-reading').addEventListener('click',()=>{take();if(view==='profiles')$('profile-title').focus();else if(view==='entry')$('s0').focus();});
- $('desk-start-stats').addEventListener('click',()=>{table();if(view==='saved'){mamStatTab(true);(desktopAnalysis.matches?$('desk-stats-heading'):$('tab-stats')).focus();}});
  $('desk-export-plot').addEventListener('click',()=>{
   const rendered=$('stats-plot').querySelector('svg');if(!rendered||$('stats-content').hidden)return;
   const svg=rendered.cloneNode(true);const box=rendered.viewBox.baseVal;
@@ -1511,6 +1554,79 @@ function paintSimProducts(){
  }));
 }
 
+
+const dailyClosings=[...new Map(simClock.map(o=>[o.day,o])).values()];
+function simDailyTracks(data){
+ const byKey=new Map();
+ for(const row of data.r){
+  if(Number.isInteger(row.p)&&row.p>=1&&row.p<=5)byKey.set(JSON.stringify([row.t,row.p,row.day,row.hour]),count(row.b));
+ }
+ return data.t.map(t=>{
+  const pots=Array.from({length:5},(_,i)=>({pot:i+1,days:dailyClosings.map(d=>byKey.get(JSON.stringify([t.id,i+1,d.day,d.hour]))??null)}));
+  const totals=dailyClosings.map((_,i)=>pots.reduce((s,p)=>{
+   const c=p.days[i];if(c){s.pots++;s.dead+=c.dead;s.alive+=c.alive;s.missing+=c.missing}return s;
+  },{pots:0,dead:0,alive:0,missing:0}));
+  return {id:t.id,label:t.name,pots,totals};
+ });
+}
+function simDailyAnalysis(data,curves){
+ const groups=simDailyTracks(data), tallies=side=>groups.reduce((s,g)=>{
+  const t=g.totals.at(side);s.pots+=t.pots;s.dead+=t.dead;s.alive+=t.alive;s.missing+=t.missing;return s;
+ },{pots:0,dead:0,alive:0,missing:0});
+ const perGroup=groups.map(g=>({...g,first:g.totals[0],final:g.totals.at(-1),
+  cross:curves.summary.find(x=>x.id===g.id&&x.pots===5&&x.seen+x.missing===25&&x.dead>=13)??null}));
+ return {first:tallies(0),final:tallies(-1),perGroup,rounds:curves.rounds.length,units:new Set(data.r.map(r=>r.t+'|'+r.p)).size};
+}
+const potDailyCell=(n,part=false)=>n?.pots?(String(n.dead)+(part&&n.pots<5?' · '+n.pots+'/5':'') ):'—';
+function paintSimDaily(){
+ const sel=$('sim-daily-filter'),old=sel.value;
+ const option=(value,label)=>{const o=el('option',label);o.value=value;return o};
+ sel.replaceChildren(option('','Todos los tratamientos'),...db.t.map(t=>option(t.id,t.name)));
+ sel.value=db.t.some(t=>t.id===old)?old:'';
+ const groups=simDailyTracks(db).filter(g=>!sel.value||g.id===sel.value);
+ const headings=el('tr');
+ ['Tratamiento','Maceta',...dailyClosings.map(d=>'Día '+d.day+' · '+d.hour)].forEach(x=>{const th=el('th',x);th.scope='col';headings.append(th);});
+ $('sim-daily-head').replaceChildren(headings);
+ const fragment=document.createDocumentFragment();
+ for(const g of groups){
+  const grp=el('tr');grp.className='sim-daily-total';
+  const name=el('th',g.label);name.scope='row';
+  grp.append(name,el('td','Total (5 macetas)'));
+  for(const d of g.totals){const td=el('td',potDailyCell(d,true));if(d.pots)td.title=d.dead+' muertos confirmados · '+d.pots+'/5 macetas observadas';grp.append(td);}
+  fragment.append(grp);
+  for(const p of g.pots){
+   const tr=el('tr');tr.append(el('td',g.label));const th=el('th','Maceta '+p.pot);th.scope='row';tr.append(th);
+   for(const c of p.days){tr.append(el('td',c?c.dead:'—'));}
+   fragment.append(tr);
+  }
+ }
+ $('sim-daily-rows').replaceChildren(fragment);
+ $('sim-daily-csv').disabled=!groups.length;
+}
+function downloadSimDaily(){
+ const f=$('sim-daily-filter').value, groups=simDailyTracks(db).filter(g=>!f||g.id===f);
+ const cols=['Tratamiento','Maceta',...dailyClosings.map(d=>'D'+d.day+'_muertos_'+d.hour.replace(':',''))];
+ const data=groups.flatMap(g=>g.pots.map(p=>[g.label,p.pot,...p.days.map(c=>c?.dead??'')]));
+ download(['\ufeff'+[cols,...data].map(r=>r.map(csvCell).join(';')).join('\r\n')],'mambrincidex-muertos-por-dia.csv','text/csv;charset=utf-8');
+}
+function paintSimAnalysis(o){
+ const r=simDailyAnalysis(db,o),format=statsFmt.format;
+ const complete=r.final.pots===db.t.length*5;
+ const seen=r.final.dead+r.final.alive;
+ const counts=(d)=>d.pots?d.dead+' muertos · '+d.alive+' vivos · '+d.missing+' no encontrados · '+d.pots+' macetas':'sin lecturas en ese cierre';
+ const quickest=r.perGroup.filter(g=>g.cross).sort((a,b)=>a.cross.hr-b.cross.hr);
+ $('sim-analysis-overview').textContent=db.r.length?db.r.length+' lecturas · '+r.units+' macetas distintas · '+r.rounds+' rondas registradas.':'Todavía no hay lecturas para analizar.';
+ $('sim-analysis-first').textContent='Día 1 a las 22:00: '+counts(r.first)+'.';
+ $('sim-analysis-last').textContent='Día 8 a las 18:00: '+counts(r.final)+(seen?' · '+format(100*r.final.dead/seen)+' % de mortalidad entre los encontrados':'')+(r.final.pots&&!complete?' (cierre parcial)':'')+'.';
+ $('sim-analysis-fast').textContent=quickest.length?'Primer umbral observado de 13 muertes sobre 25: '+quickest.filter(g=>g.cross.hr===quickest[0].cross.hr).map(g=>g.label).join(', ')+' a las '+format(quickest[0].cross.hr)+' h desde la primera lectura.':'Ningún tratamiento llegó al umbral de 13/25 en una ronda con las cinco macetas observadas.';
+ const rows=r.perGroup.slice().sort((a,b)=>(b.final.pots===5)-(a.final.pots===5)||b.final.dead-a.final.dead||a.label.localeCompare(b.label,'es'));
+ $('sim-analysis-rows').replaceChildren(...rows.map(g=>{
+  const tr=el('tr'),n=g.final.dead+g.final.alive;
+  const vals=[g.label,potDailyCell(g.first,true),potDailyCell(g.final,true),g.final.pots?g.final.alive:'—',g.final.pots?g.final.missing:'—',n?format(100*g.final.dead/n)+' %':'—',g.cross?format(g.cross.hr)+' h':'—'];
+  for(const v of vals)tr.append(el('td',v));return tr;
+ }));
+}
+
 function paintStudyPicker(){
  if(!catalog)return;
  $('study-options').replaceChildren(...catalog.map(g=>btn(g.label,()=>{selectedStudy=g.id;show('repetitions')})));
@@ -1536,7 +1652,7 @@ async function loadRepetition(n){
  clearDraft();session=null;treatment='';pot=0;step=0;
  try{await refresh(true);if(rev<0)throw Error('No se pudieron cargar las lecturas.');
   const direct=new URLSearchParams(location.search).get('vista');
-  if(direct==='tabla'||direct==='analisis'){mamStatTab(direct==='analisis');show('saved');}
+  if(['tabla','analisis','evolucion'].includes(direct)){simDailySelected=direct==='evolucion';mamStatTab(direct==='analisis');show('saved');}
   else{
    show('start');
    if(desktopAnalysis.matches){const heading=$('start').querySelector('.field-copy h2');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
@@ -1606,6 +1722,10 @@ $('team-remember').addEventListener('click',remember);
  $('sim-load-example').addEventListener('click',()=>void simReset(false));
  $('sim-testigo').addEventListener('change',e=>void simReset(simOptions.empty,e.target.checked));
  $('sim-team-csv').addEventListener('click',downloadSimPeople);
+ $('sim-show-detail').addEventListener('click',()=>{simDailySelected=false;paintRows()});
+ $('sim-show-daily').addEventListener('click',()=>{simDailySelected=true;paintRows()});
+ $('sim-daily-filter').addEventListener('change',paintSimDaily);
+ $('sim-daily-csv').addEventListener('click',downloadSimDaily);
  $('hour').addEventListener('input',paintSimHours);
  $('day').value='1';$('hour').value='18:00';
  days();paintChoices();paintBugs();paintRows();stage(0);sync();show('start');initProfiles();updateRemember();void connect('0000');
