@@ -850,6 +850,42 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 #sim-team-panel td{vertical-align:middle}.sim-load{min-width:7rem}.sim-load meter{width:63%;height:.85rem;vertical-align:middle;margin-inline-end:.34rem;accent-color:#a8d773}
 #sim-team-csv,#sim-hours{margin-top:.36rem}#team-unlock label{display:none}
 @media(max-width:580px){.sim-back{font-size:.63rem}.sim-badge{font-size:.58rem}.headtools #team-lock{display:none}}
+#sim-load-example{min-height:34px;align-self:flex-start;font-size:.78rem}
+@media(min-width:960px) and (hover:hover) and (pointer:fine){
+ #work main.desk-inline-workspace>#start:not([hidden]){display:flex;flex-flow:row nowrap;justify-content:space-between;align-items:center;gap:.48rem}
+ #work main.desk-inline-workspace #run-toolbar:not([hidden]){flex:1;min-width:0;margin:0;padding:.23rem .48rem}
+ #work main.desk-inline-workspace #run-toolbar #desk-run-number{min-height:30px}
+ #work main.desk-inline-workspace .sim-tools{flex:0 1 auto;padding:0;gap:.31rem;justify-content:flex-end}
+ #work main.desk-inline-workspace .sim-tools button{min-height:32px;padding:.24rem .43rem}
+ #work #saved{overflow:auto;min-block-size:0}
+ #saved>.ledger-head{padding-bottom:.28rem}
+ #saved .ledger-head h2{font-size:1.2rem}
+ #saved .ledger-head .eyebrow{display:none}
+ #saved .ledger-note{margin:.08rem 0 0}
+ #saved>:is(#mam-readings,#mam-stats){padding:.54rem}
+ #work #saved .ledger-table{min-height:10rem}
+ #work #saved .ledger-table table{min-width:622px}
+ #work #saved .ledger-table .row-actions{min-width:0}
+ #work #saved .ledger-table .row-actions button{font-size:.71rem;padding:.19rem .27rem;min-height:25px!important}
+ #work #saved .ledger-table th,#work #saved .ledger-table td{padding:.33rem}
+ #work #saved .ledger-table td:nth-child(4){width:7.4rem;min-width:6.4rem}
+ #saved #stats-guide{margin:.06rem 0 .42rem}
+}
+@media(min-width:1160px) and (hover:hover) and (pointer:fine){
+ #work #saved{grid-template-rows:auto minmax(23rem,1fr)}
+}
+@media(min-width:960px) and (max-width:1159px) and (hover:hover) and (pointer:fine){
+ #work #saved>.ledger-tabs{display:flex;margin:0 0 .4rem}
+}
+@media(min-width:960px) and (max-height:635px) and (hover:hover) and (pointer:fine){
+ #work #saved .ledger-tools label{font-size:.67rem}
+ #work #saved .ledger-tools :is(button,select),#work #saved .ledger-head button{min-height:32px}
+ #work #saved .ledger-note{display:none}
+ #work #saved #mam-readings{gap:.30rem}
+ #work #saved #empty{margin:.08rem 0}
+ #work #saved .ledger-tools label{gap:.13rem}
+ #work #saved .ledger-head h2{font-size:1.14rem}
+}
 </style></head><body>
 <dialog id="mam-intro" aria-label="Presentación de MambrinCidex"><div class="mi-depth" aria-hidden="true"></div><div class="mi-stage" tabindex="-1" autofocus><p class="mi-name mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-intro-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mi-solid"><path fill="url(#mam-intro-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mi-outline"><path pathLength="100" class="mi-trace" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path pathLength="100" class="mi-spark" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/></g><g class="mi-outline mi-secondary"><path pathLength="100" class="mi-trace" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path pathLength="100" class="mi-spark" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></p></div></dialog>
 
@@ -876,7 +912,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button><button id="xlsx" type="button" aria-label="Descargar Excel XLSX de las lecturas filtradas" title="Descargar Excel (.xlsx)">Excel</button></div>
 
 <p id="empty" class="muted" aria-live="polite"></p>
-<div class="scroll ledger-table" id="ledger-table" tabindex="0" role="region" aria-label="Tabla de lecturas"><table><thead><tr><th scope="col">Día y hora</th><th scope="col">Tratamiento</th><th scope="col">Maceta</th><th scope="col">Registró</th><th scope="col">Vivos</th><th scope="col">Muertos</th><th scope="col">No encontrados</th><th scope="col">En planta</th><th scope="col">Fuera</th><th scope="col">Ficha</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button id="sim-load-example" type="button" hidden>Cargar las 650 lecturas de ejemplo</button><div class="scroll ledger-table" id="ledger-table" tabindex="0" role="region" aria-label="Tabla de lecturas"><table><thead><tr><th scope="col">Día y hora</th><th scope="col">Tratamiento</th><th scope="col">Maceta</th><th scope="col">Registró</th><th scope="col">Vivos</th><th scope="col">Muertos</th><th scope="col">No encontrados</th><th scope="col">En planta</th><th scope="col">Fuera</th><th scope="col">Ficha</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="scroll ledger-cards" id="ledger-cards" aria-label="Lecturas por maceta"></div>
 <nav id="sim-pager" aria-label="Páginas de lecturas" hidden><button id="sim-prev" type="button">← Anterior</button><span id="sim-pager-status" role="status"></span><button id="sim-next" type="button">Siguiente →</button></nav>
 </div>
@@ -908,6 +944,7 @@ const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,
 const blank=()=>Array.from({length:5},()=>({s:'',p:''}));
 let tableReturn='start', profileReturn='start';
 const desktopAnalysis=matchMedia('(min-width:960px) and (hover:hover) and (pointer:fine)');
+const reviewSideBySide=matchMedia('(min-width:1160px) and (hover:hover) and (pointer:fine)');
 let roster=[], observer='', pendingEdit=null, pendingArchive=null, canArchive=false, db=defaults(), corrupt=false, treatment='',pot=0,bugs=blank(),editing='',view='start',step=0,current=0,session=null;
 function read(){
  const own=localStorage.getItem(key),old=own?null:localStorage.getItem(oldKey),raw=own||old;
@@ -1101,7 +1138,7 @@ function paintMamStats(){
  paintSimPeople();paintSimProducts();
  const o=summarizeMamStats(db.r), has=o.summary.length>0;
  $('stats-content').hidden=!has;$('stats-empty').textContent=has?'':'Todavía no hay lecturas con un momento válido.';
- $('stats-guide').textContent=(selectedRun?selectedLabel()+' · Repetición de prueba. ':'')+'Incluye todas las rondas y tratamientos de esta tabla, no los filtros de Lecturas.'+
+ $('stats-guide').textContent='Datos ficticios · todas las rondas y productos, sin aplicar los filtros de la tabla.'+
   (o.excluded?' '+o.excluded+' lectura(s) sin horario comparable no entran en el gráfico.':'');
  $('stats-csv').disabled=!has;if(!has)return;
  makeStatsPlot(o);
@@ -1119,7 +1156,7 @@ function paintMamStats(){
 }
 let ledgerStatsSelected=false;
 function syncLedgerPanels(){
- const combined=desktopAnalysis.matches;
+ const combined=reviewSideBySide.matches;
  $('mam-stats').hidden=!combined&&!ledgerStatsSelected;
  $('mam-readings').hidden=!combined&&ledgerStatsSelected;
 }
@@ -1142,6 +1179,7 @@ desktopAnalysis.addEventListener?.('change',()=>{
  syncDeskLanding(view);syncPickerPanels(view);syncLedgerPanels();
  if(view==='saved'&&!$('mam-stats').hidden)paintMamStats();
 });
+reviewSideBySide.addEventListener?.('change',()=>{syncLedgerPanels();if(view==='saved')paintRows();});
 function downloadMamStatsCsv(){
  const o=summarizeMamStats(db.r);if(!o.data.length)return;
  const out=[['Tratamiento','Unidad','Maceta','Ronda','Horas_desde_primera','Vivos','Muertos','No_encontrados','Encontrados','Mortalidad_pct']];
@@ -1172,12 +1210,13 @@ function paintRows(){
  const rows=filtered.slice(offset,offset+simPageSize);
  $('empty').textContent=n?(offset+1)+'–'+(offset+rows.length)+' de '+n+' lecturas. Excel y CSV incluyen todas las filas filtradas.':(total.length?'No hay lecturas con estos filtros.':'Todavía no hay lecturas guardadas.');
  $('csv').disabled=!n;$('xlsx').disabled=!n;
+ $('sim-load-example').hidden=total.length>0;
  $('sim-pager').hidden=pages<2;
  $('sim-pager-status').textContent='Página '+(simPage+1)+' de '+pages;
  $('sim-prev').disabled=simPage===0;$('sim-next').disabled=simPage+1>=pages;
  $('ledger-table').hidden=!n;$('ledger-cards').hidden=!n;
  const wideTable=matchMedia('(min-width:721px)').matches;
- $('rows').replaceChildren(...(wideTable?rows:[]).map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
+ $('rows').replaceChildren(...(wideTable?rows:[]).map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r).replace('Integrante de prueba ','Perfil '),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
  $('ledger-cards').replaceChildren(...(!wideTable?rows:[]).map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,readingActions(r));return a}));
 }
 function openRecord(x){if(catalog&&!isScopeAdmin)return;if(isScopeAdmin&&!observer){observer='Integrante de prueba 01';$('active-profile').hidden=false;$('active-name').textContent=observer;$('active-initials').textContent='P1';}revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
@@ -1291,7 +1330,7 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
   const nextView=profileReturn;pendingEdit=null;pendingArchive=null;tell('');show(nextView,true);
   $(nextView==='saved'?'table-back':'start-data').focus();
  });
- const take=()=>{tell('');pendingEdit=null;pendingArchive=null;show('entry')};const table=()=>{tell('');pendingEdit=null;pendingArchive=null;show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
+ const take=()=>{tell('');pendingEdit=null;pendingArchive=null;show('entry')};const table=()=>{tell('');pendingEdit=null;pendingArchive=null;mamStatTab(false);show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
  $('desk-new-reading').addEventListener('click',()=>{take();if(view==='profiles')$('profile-title').focus();else if(view==='entry')$('s0').focus();});
  $('desk-start-stats').addEventListener('click',()=>{table();if(view==='saved'){mamStatTab(true);(desktopAnalysis.matches?$('desk-stats-heading'):$('tab-stats')).focus();}});
  $('desk-export-plot').addEventListener('click',()=>{
@@ -1381,7 +1420,8 @@ let simOptions={withControl:new URLSearchParams(location.search).get('testigo')=
 const simStorageKey='mambrincidex-v2-simulacion-datos-20261216-v1';
 let sandboxData=simBuild(simOptions);
 try{
- if(!new URLSearchParams(location.search).has('testigo')&&!new URLSearchParams(location.search).has('vacia')){
+ const params=new URLSearchParams(location.search);
+ if(!params.has('testigo')&&!params.has('vacia')&&params.get('datos')!=='ejemplo'){
   const saved=JSON.parse(localStorage.getItem(simStorageKey)||'null');
   if(Array.isArray(saved?.data?.t)&&Array.isArray(saved?.data?.r)&&Array.isArray(saved?.data?.profiles)){
    sandboxData=saved.data;simOptions=saved.options??simOptions;
@@ -1495,8 +1535,12 @@ async function loadRepetition(n){
  busy=true;epoch++;selectedRun=n;rev=-1;observer='';
  clearDraft();session=null;treatment='';pot=0;step=0;
  try{await refresh(true);if(rev<0)throw Error('No se pudieron cargar las lecturas.');
-  show('start');
-  if(desktopAnalysis.matches){const heading=$('start').querySelector('.field-copy h2');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+  const direct=new URLSearchParams(location.search).get('vista');
+  if(direct==='tabla'||direct==='analisis'){mamStatTab(direct==='analisis');show('saved');}
+  else{
+   show('start');
+   if(desktopAnalysis.matches){const heading=$('start').querySelector('.field-copy h2');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+  }
   tell('');}
  catch(e){selectedRun=0;if(liveReady)show('repetitions');tell(e.message||'No se pudo abrir esta repetición.');}
  finally{busy=false;}
@@ -1559,6 +1603,7 @@ $('team-remember').addEventListener('click',remember);
  $('sim-testigo').checked=simOptions.withControl;
  $('sim-reset').addEventListener('click',()=>void simReset(false));
  $('sim-empty').addEventListener('click',()=>void simReset(true));
+ $('sim-load-example').addEventListener('click',()=>void simReset(false));
  $('sim-testigo').addEventListener('change',e=>void simReset(simOptions.empty,e.target.checked));
  $('sim-team-csv').addEventListener('click',downloadSimPeople);
  $('hour').addEventListener('input',paintSimHours);
