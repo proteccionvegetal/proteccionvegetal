@@ -1122,9 +1122,16 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 #real-guide-dialog .real-guide-actions{border-top:1px solid #4c634f;padding-top:.6rem}
 #real-guide-entry-hint{font-size:.79rem;line-height:1.25;color:#cce2bf;margin:.25rem 0 0}
 #real-sheet-hint{color:#c2d9bc;font-size:.73rem;margin:.22rem 0 0}
-#real-sheet-label{line-height:1.06;font-size:.72rem;text-align:left}
-#work #saved #sheet-fs{display:inline-flex;gap:.30rem;justify-content:center;padding:.24rem .36rem;width:auto;min-width:0;flex:0 0 auto;background:#243b2b;color:#e6f7dc;border-color:#6c8a62}
-#work #saved #sheet-fs svg{flex:none}
+#work #saved #sheet-fs{
+ display:inline-grid;place-items:center;flex:none;padding:0;
+ inline-size:36px;min-inline-size:36px;max-inline-size:36px;
+ block-size:36px;min-block-size:36px;max-block-size:36px;
+ background:#243b2b;color:#e6f7dc;border-color:#6c8a62
+}
+#work #saved #sheet-fs>svg:not(.cidex-edge){inline-size:17px;block-size:17px}
+@media(pointer:coarse),(max-width:530px){
+ #work #saved #sheet-fs{inline-size:44px;min-inline-size:44px;max-inline-size:44px;block-size:44px;min-block-size:44px;max-block-size:44px}
+}
 #work #saved:is(:fullscreen,.sheet-wide){display:flex;flex-direction:column;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;gap:.38rem;box-sizing:border-box}
 #work #saved:is(:fullscreen,.sheet-wide)>.ledger-head,#work #saved:is(:fullscreen,.sheet-wide)>.ledger-tabs{flex:none}
 #work #saved:is(:fullscreen,.sheet-wide)>:is(#mam-readings,#mam-stats){flex:1;min-height:0;overflow:auto}
@@ -1133,8 +1140,6 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 @media(max-width:530px){
  #start .real-quick{flex-basis:100%;gap:.26rem}
  #start .real-quick button{min-height:37px;padding:.22rem .43rem;font-size:.73rem}
- #work #saved #sheet-fs{max-width:8rem}
- #work #saved #sheet-fs svg{width:16px;height:16px}
 }
 
 #work #saved:is(:fullscreen,.sheet-wide)>.ledger-tabs{display:flex}
@@ -1162,7 +1167,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <section class="card pane" id="p3" hidden><div class="capture-core"><h2>4. Insectos</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
-<div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title"><span class="mobile-ledger-title">Tabla de lecturas</span><span class="desk-only desk-workspace-title">Lecturas y análisis</span></h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p><p id="real-sheet-hint">Ampliá la tabla con <strong>Pantalla completa</strong>.</p></div><div class="ledger-actions"><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg><span id="real-sheet-label">Pantalla completa</span></button></div></div>
+<div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title"><span class="mobile-ledger-title">Tabla de lecturas</span><span class="desk-only desk-workspace-title">Lecturas y análisis</span></h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p><p id="real-sheet-hint">Ampliá la tabla con <strong>Pantalla completa</strong>.</p></div><div class="ledger-actions"><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
 <nav class="ledger-tabs" aria-label="Vistas de la tabla"><button id="tab-readings" type="button" aria-pressed="true" aria-controls="mam-readings"><svg class="cidex-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 14.5h18M9 10v9"/></svg><span>Lecturas</span></button><button id="tab-stats" type="button" aria-pressed="false" aria-controls="mam-stats"><svg class="cidex-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v16h16M7 15l4-5 4 2 5-6"/><path d="M17 6h3v3"/></svg><span>Estadísticas y gráficos</span></button></nav>
 <div id="mam-readings" class="ledger-panel"><h3 class="desk-only" id="desk-readings-heading">Planilla de lecturas <span>Filtros y exportación</span></h3>
 <div class="ledger-tools"><label>Día y hora<select id="round-filter"><option value="">Todas las rondas</option></select></label><label>Tratamiento<select id="filter"></select></label><button id="csv" aria-label="Descargar CSV de las lecturas filtradas" title="Descargar CSV">CSV</button><button id="xlsx" type="button" aria-label="Descargar Excel XLSX de las lecturas filtradas" title="Descargar Excel (.xlsx)">Excel</button></div>
@@ -1680,7 +1685,6 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
  function syncSheet(){
   const on=sheetOn(), b=$('sheet-fs'), opening=on&&b.getAttribute('aria-pressed')!=='true';
   fsLabel(b,on);
-  $('real-sheet-label').textContent=on?'Salir de pantalla completa':'Pantalla completa';
   $('real-sheet-hint').hidden=on;
   // El panel normal de PC muestra ambas vistas; al ampliar la planilla, priorizar las lecturas.
   if(opening&&desktopAnalysis.matches)mamStatTab(false);
