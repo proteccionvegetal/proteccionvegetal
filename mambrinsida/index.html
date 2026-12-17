@@ -1238,11 +1238,13 @@ const btn=(txt,fn,pressed)=>{const b=el('button',txt);b.type='button';if(pressed
 const uid=()=>crypto.randomUUID();
 const name=id=>db.t.find(t=>t.id===id)?.name||'Sin nombre';
 const isControlTreatment=t=>t.id==='t0'||t.id==='sim-testigo'||/^testigo\b/i.test(t.name.trim());
+function orderedTreatments(){
+ const control=db.t.find(t=>t.id==='t0'||t.id==='sim-testigo')||db.t.find(isControlTreatment);
+ return control?[control,...db.t.filter(t=>t!==control)]:db.t;
+}
 function treatmentLabel(id){
- const t=db.t.find(x=>x.id===id);if(!t||isControlTreatment(t))return name(id);
- // La numeración sigue el orden de tratamientos de esta repetición. Nunca cambia los datos guardados.
- const n=db.t.filter(x=>!isControlTreatment(x)).findIndex(x=>x.id===id)+1;
- return n+'. '+t.name;
+ const n=orderedTreatments().findIndex(t=>t.id===id);
+ return n<0?name(id):(n+1)+'. '+name(id);
 }
 
 const keyOf=(t,p,m)=>[t,p,m].join('|');
@@ -1404,7 +1406,7 @@ function paintRoundProgress(){
   if(!saved.has(r.t))saved.set(r.t,new Set());saved.get(r.t).add(r.p);
  }
  const pots=[1,2,3,4,5],total=pots.length*db.t.length;
- const pending=db.t.map(t=>({t,p:pots.filter(n=>!saved.get(t.id)?.has(n))})).filter(x=>x.p.length);
+ const pending=orderedTreatments().map(t=>({t,p:pots.filter(n=>!saved.get(t.id)?.has(n))})).filter(x=>x.p.length);
  const missing=pending.reduce((acc,x)=>acc+x.p.length,0);
  setText(summary,missing?(missing===1?'Falta ':'Faltan ')+missing+' de '+total+' macetas · '+pending.length+(pending.length===1?' tratamiento pendiente':' tratamientos pendientes'):'Ronda completa · '+total+' de '+total+' macetas');
  setText(label,momentText(at)+(missing?' · Solo lecturas guardadas cuentan como hechas.':' · No quedan insecticidas ni testigos pendientes.'));
@@ -1444,9 +1446,9 @@ function select(t,p,n){if(potPending)return;if((t!==treatment||p!==pot)&&draft()
 }
 function paintChoices(){
  paintRoundProgress();
- $('treatments').replaceChildren(...db.t.map(t=>btn(treatmentLabel(t.id),()=>select(t.id,t.id===treatment?pot:0,2),treatment===t.id)));
+ $('treatments').replaceChildren(...orderedTreatments().map(t=>btn(treatmentLabel(t.id),()=>select(t.id,t.id===treatment?pot:0,2),treatment===t.id)));
  paintPots();
- const f=$('filter').value;const o=(value,text)=>{const a=el('option',text);a.value=value;return a};$('filter').replaceChildren(o('','Todos'),...db.t.map(t=>o(t.id,treatmentLabel(t.id))));$('filter').value=f;
+ const f=$('filter').value;const o=(value,text)=>{const a=el('option',text);a.value=value;return a};$('filter').replaceChildren(o('','Todos'),...orderedTreatments().map(t=>o(t.id,treatmentLabel(t.id))));$('filter').value=f;
 }
 function paintPots(){
  $('pot-claim-explain').hidden=!potBusy.size;
@@ -1510,7 +1512,7 @@ function paintBugs(){
  $('capture-insects-title').textContent=isCount?'4. Conteo de la maceta':'4. Insectos';
  if(isCount){$('progress').replaceChildren();paintPotCounts();return}
  $('progress').replaceChildren(...bugs.map((b,n)=>{const x=btn((n+1)+(done(b)?' ✓':''),()=>{current=n;paintBugs();$('progress').children[n]?.focus({preventScroll:true})},current===n);if(done(b))x.className='done';x.setAttribute('aria-label','Insecto '+(n+1)+(done(b)?', completo':''));return x}));const row=el('article');row.className='bug';paintBug(row,current);$('insects').replaceChildren(row);updateCounts()}
-const visibleRows=()=>db.r.filter(r=>(!$('filter').value||r.t===$('filter').value)&&(!$('round-filter').value||slot(r)===$('round-filter').value)).sort((a,b)=>(a.day??0)-(b.day??0)||(a.hour??'').localeCompare(b.hour??'')||(a.m??0)-(b.m??0)||name(a.t).localeCompare(name(b.t),'es',{numeric:true})||a.p-b.p);
+const visibleRows=()=>db.r.filter(r=>(!$('filter').value||r.t===$('filter').value)&&(!$('round-filter').value||slot(r)===$('round-filter').value)).sort((a,b)=>(a.day??0)-(b.day??0)||(a.hour??'').localeCompare(b.hour??'')||(a.m??0)-(b.m??0)||treatmentLabel(a.t).localeCompare(treatmentLabel(b.t),'es',{numeric:true})||a.p-b.p);
 const one=x=>bytxt[x.s]+(x.p?' · '+bytxt[x.p]:'');
 function rounds(){const s=$('round-filter'),selected=s.value;const option=(v,t)=>{const o=el('option',t);o.value=v;return o};const m=new Map(db.r.map(r=>[slot(r),r]));const sorted=[...m].sort(([,a],[,b])=>(a.day??0)-(b.day??0)||(a.hour??'').localeCompare(b.hour??'')||(a.m??0)-(b.m??0));s.replaceChildren(option('','Todas las rondas'),...sorted.map(([k,r])=>option(k,momentText(r))));s.value=m.has(selected)?selected:''}
 function pill(txt,k){const e=el('span',txt);e.className='statpill '+k;return e}
