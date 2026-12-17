@@ -841,6 +841,9 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 .sim-tools button,#sim-team-csv,#sim-hours button{min-height:36px;font-size:.78rem}
 .sim-tools label{display:inline-flex;align-items:center;gap:.3rem}
 .sim-tools input{min-height:0;accent-color:#b7e778}
+#sim-pager{display:flex;align-items:center;justify-content:center;gap:.5rem;flex:none;margin:.18rem 0}
+#sim-pager button{min-height:32px;padding:.24rem .58rem;font-size:.76rem}
+#sim-pager-status{font-size:.77rem;color:#ccded0;text-align:center}
 #sim-team-panel,#sim-products-panel{margin:.5rem 0;padding:.6rem;border:1px solid #395144;border-radius:.64rem;background:#16261e}
 #sim-team-panel h3,#sim-products-panel h3{color:#e4f4dd}
 #sim-team-panel .mstats-table table,#sim-products-panel .mstats-table table{min-width:460px}
@@ -875,6 +878,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <p id="empty" class="muted" aria-live="polite"></p>
 <div class="scroll ledger-table" id="ledger-table" tabindex="0" role="region" aria-label="Tabla de lecturas"><table><thead><tr><th scope="col">Día y hora</th><th scope="col">Tratamiento</th><th scope="col">Maceta</th><th scope="col">Registró</th><th scope="col">Vivos</th><th scope="col">Muertos</th><th scope="col">No encontrados</th><th scope="col">En planta</th><th scope="col">Fuera</th><th scope="col">Ficha</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="scroll ledger-cards" id="ledger-cards" aria-label="Lecturas por maceta"></div>
+<nav id="sim-pager" aria-label="Páginas de lecturas" hidden><button id="sim-prev" type="button">← Anterior</button><span id="sim-pager-status" role="status"></span><button id="sim-next" type="button">Siguiente →</button></nav>
 </div>
 <section id="mam-stats" class="ledger-panel" hidden aria-label="Estadísticas por insecticida">
 <h3 class="desk-only" id="desk-stats-heading" tabindex="-1">Estadísticas y gráficos <span>Mortalidad observada</span></h3><h3>Mortalidad por insecticida y ronda</h3><p class="muted" id="stats-guide">Cada punto usa únicamente las macetas leídas en esa ronda. Los no encontrados se muestran aparte.</p>
@@ -1150,10 +1154,31 @@ function downloadMamStatsCsv(){
 }
 
 const mamStatsR="# MambrinCidex / TagoLab — Mortalidad por tratamiento y ronda\n# Dentro de TagoLab, importá el CSV y ejecutá este código en el editor R.\n# En R de escritorio, poné simulacion-mambrincidex-tagolab.csv en la carpeta de trabajo.\nd <- if (exists(\"datos\", inherits = FALSE)) as.data.frame(datos) else\n  read.csv2(\"simulacion-mambrincidex-tagolab.csv\", dec = \".\", fileEncoding = \"UTF-8-BOM\", check.names = FALSE)\nreq <- c(\"Tratamiento\",\"Unidad\",\"Ronda\",\"Horas_desde_primera\",\"Vivos\",\"Muertos\",\"No_encontrados\")\nstopifnot(all(req %in% names(d)), nrow(d) > 0L)\nfor (col in req[4:7]) d[[col]] <- as.numeric(as.character(d[[col]]))\nstopifnot(!anyNA(d[req]), all(as.matrix(d[req[5:7]]) >= 0),\n          !anyDuplicated(d[c(\"Unidad\", \"Ronda\")]))\nkeys <- c(\"Tratamiento\",\"Ronda\",\"Horas_desde_primera\")\nm <- aggregate(d[req[5:7]], d[keys], sum)\nu <- aggregate(list(Macetas = d$Unidad), d[keys], function(x) length(unique(x)))\nm <- merge(m, u, by = keys)\nm$Encontrados <- m$Vivos + m$Muertos\nm$Mortalidad_pct <- ifelse(m$Encontrados > 0, 100 * m$Muertos/m$Encontrados, NA_real_)\nm <- m[order(m$Horas_desde_primera, m$Tratamiento), ]\nprint(m, row.names = FALSE)\ncat(\"\\nPrimera ronda con al menos 13/25 muertes confirmadas y cinco macetas (descriptivo):\\n\")\nfor (tr in unique(as.character(m$Tratamiento))) {\n  x <- m[m$Tratamiento == tr & m$Macetas == 5 &\n         m$Encontrados + m$No_encontrados == 25 & m$Muertos >= 13, ]\n  cat(tr, \": \", if (nrow(x)) as.character(x$Ronda[1]) else \"no alcanzada o sin datos completos\", \"\\n\", sep=\"\")\n}\ncat(\"\\nLos no encontrados no son muertos. Cada maceta es la unidad experimental, con observaciones repetidas.\\n\")\n# El eje usa tiempo desde la primera ronda registrada, no desde la aplicación.\ngroups <- unique(as.character(m$Tratamiento))\nts <- sort(unique(m$Horas_desde_primera))\ncols <- hcl.colors(length(groups), \"Dark 3\")\nplot(range(ts) + if (length(ts)==1L) c(-0.5,0.5) else c(0,0), c(0,100),\n     type=\"n\", xlab=\"Horas desde la primera ronda\", ylab=\"Mortalidad observada (%)\",\n     main=\"MambrinCidex: mortalidad por insecticida\")\nabline(h=50, lty=3, col=\"grey60\")\nfor (i in seq_along(groups)) {\n  g <- m[m$Tratamiento==groups[i], ]\n  lines(ts, g$Mortalidad_pct[match(ts, g$Horas_desde_primera)],\n        type=\"o\", col=cols[i], pch=19, lwd=2)\n}\nlegend(\"topleft\", legend=groups, col=cols, lty=1, pch=19, bty=\"n\")\n";
-function paintRows(){if(!$("mam-stats").hidden)paintMamStats();rounds();const total=db.r;$('score-readings').textContent=total.length;$('score-pots').textContent=new Set(total.map(r=>r.t+'|'+r.p)).size;$('score-rounds').textContent=new Set(total.map(slot)).size;const rows=visibleRows();$('n').textContent=db.r.length?'('+db.r.length+')':'';$('empty').textContent=rows.length?rows.length+(rows.length===1?' lectura en vista.':' lecturas en vista.')+' Totales por lectura.':(db.r.length?'No hay lecturas con estos filtros.':'Todavía no hay lecturas guardadas.');$('csv').disabled=!rows.length;$('xlsx').disabled=!rows.length;
- $('ledger-table').hidden=!rows.length;$('ledger-cards').hidden=!rows.length;
- $('rows').replaceChildren(...rows.map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
- $('ledger-cards').replaceChildren(...rows.map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,readingActions(r));return a}));
+const simPageSize=25;
+let simPage=0;
+function paintRows(){
+ const total=db.r;
+ $('score-readings').textContent=total.length;
+ $('score-pots').textContent=new Set(total.map(r=>r.t+'|'+r.p)).size;
+ $('score-rounds').textContent=new Set(total.map(slot)).size;
+ $('n').textContent=total.length?'('+total.length+')':'';
+ if(view!=='saved')return;
+ if(!$('mam-stats').hidden)paintMamStats();
+ if($('mam-readings').hidden)return;
+ rounds();
+ const filtered=visibleRows(),n=filtered.length,pages=Math.max(1,Math.ceil(n/simPageSize));
+ simPage=Math.max(0,Math.min(simPage,pages-1));
+ const offset=simPage*simPageSize;
+ const rows=filtered.slice(offset,offset+simPageSize);
+ $('empty').textContent=n?(offset+1)+'–'+(offset+rows.length)+' de '+n+' lecturas. Excel y CSV incluyen todas las filas filtradas.':(total.length?'No hay lecturas con estos filtros.':'Todavía no hay lecturas guardadas.');
+ $('csv').disabled=!n;$('xlsx').disabled=!n;
+ $('sim-pager').hidden=pages<2;
+ $('sim-pager-status').textContent='Página '+(simPage+1)+' de '+pages;
+ $('sim-prev').disabled=simPage===0;$('sim-next').disabled=simPage+1>=pages;
+ $('ledger-table').hidden=!n;$('ledger-cards').hidden=!n;
+ const wideTable=matchMedia('(min-width:721px)').matches;
+ $('rows').replaceChildren(...(wideTable?rows:[]).map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
+ $('ledger-cards').replaceChildren(...(!wideTable?rows:[]).map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,readingActions(r));return a}));
 }
 function openRecord(x){if(catalog&&!isScopeAdmin)return;if(isScopeAdmin&&!observer){observer='Integrante de prueba 01';$('active-profile').hidden=false;$('active-name').textContent=observer;$('active-initials').textContent='P1';}revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
 function show(mode, returning=false){
@@ -1244,13 +1269,20 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
  $('sheet-fs').addEventListener('click',async()=>{const s=$('saved');if(sheetOn()){closeSheet();return}try{if(document.fullscreenElement&&document.fullscreenElement!==s){s.classList.add('sheet-wide')}else if(s.requestFullscreen)await s.requestFullscreen();else s.classList.add('sheet-wide')}catch(e){s.classList.add('sheet-wide')}syncSheet()});
  document.addEventListener('fullscreenchange',syncSheet);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reading-detail').open&&$('saved').classList.contains('sheet-wide'))closeSheet()});
- $('tab-readings').addEventListener('click',()=>mamStatTab(false));
+ $('tab-readings').addEventListener('click',()=>{mamStatTab(false);paintRows()});
  $('tab-stats').addEventListener('click',()=>mamStatTab(true));
  $('stats-csv').addEventListener('click',downloadMamStatsCsv);
  $('stats-r-file').addEventListener('click',()=>download([mamStatsR],'mambrincidex-mortalidad.R','text/plain;charset=utf-8'));
  $('stats-copy-r').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mamStatsR);$('stats-r-status').textContent='Código copiado. Pegalo en el editor R de TagoLab.'}catch{$('stats-r-status').textContent='No se pudo copiar. Usá Descargar .R.'}});
- $('close-reading').addEventListener('click',()=>$('reading-detail').close());$('round-filter').addEventListener('change',paintRows);
- $('save').addEventListener('click',save);$('rename').addEventListener('click',()=>mutateName(false));$('add').addEventListener('click',()=>mutateName(true));$('csv').addEventListener('click',exportCsv);$('xlsx').addEventListener('click',exportXlsx);$('filter').addEventListener('change',paintRows);
+ $('close-reading').addEventListener('click',()=>$('reading-detail').close());$('round-filter').addEventListener('change',()=>{simPage=0;paintRows()});
+ $('save').addEventListener('click',save);$('rename').addEventListener('click',()=>mutateName(false));$('add').addEventListener('click',()=>mutateName(true));$('csv').addEventListener('click',exportCsv);$('xlsx').addEventListener('click',exportXlsx);$('filter').addEventListener('change',()=>{simPage=0;paintRows()});
+ function simPageBy(step){
+  simPage+=step;paintRows();
+  $('ledger-table').scrollTop=0;$('ledger-cards').scrollTop=0;
+ }
+ $('sim-prev').addEventListener('click',()=>simPageBy(-1));
+ $('sim-next').addEventListener('click',()=>simPageBy(1));
+ matchMedia('(min-width:721px)').addEventListener?.('change',paintRows);
  $('table-back').addEventListener('click',()=>{
   const nextView=tableReturn;pendingEdit=null;pendingArchive=null;tell('');show(nextView,true);
   $(nextView==='start'?'start-table':nextView==='profiles'?'profile-back':'capture').focus();
@@ -1349,7 +1381,7 @@ let simOptions={withControl:new URLSearchParams(location.search).get('testigo')=
 const simStorageKey='mambrincidex-v2-simulacion-datos-20261216-v1';
 let sandboxData=simBuild(simOptions);
 try{
- if(!location.search){
+ if(!new URLSearchParams(location.search).has('testigo')&&!new URLSearchParams(location.search).has('vacia')){
   const saved=JSON.parse(localStorage.getItem(simStorageKey)||'null');
   if(Array.isArray(saved?.data?.t)&&Array.isArray(saved?.data?.r)&&Array.isArray(saved?.data?.profiles)){
    sandboxData=saved.data;simOptions=saved.options??simOptions;
@@ -1364,7 +1396,7 @@ async function experiment(op,body={}){
  const clone=structuredClone;
  if(op==='catalog')return {admin:true,studies:[{id:'simulacion-v2',label:'Prueba aislada · Maíz V2',repetitions:[99]}]};
  if(body.study!=='simulacion-v2'||body.n!==99)simFailure('No existe esa repetición de prueba.','28000');
- if(op==='read')return clone(sandboxData);
+ if(op==='read')return body.known===sandboxData.rev?{rev:sandboxData.rev}:clone(sandboxData);
  if(op==='save'||op==='edit'){
   const row=clone(body.payload);
   if(!row||!sandboxData.t.some(t=>t.id===row.t)||!Number.isInteger(row.p)||row.p<1||row.p>5||!Array.isArray(row.b)||row.b.length!==5||!simClock.some(k=>k.day===row.day&&k.hour===row.hour))simFailure('Lectura fuera del calendario de la prueba.','22023');
@@ -1523,7 +1555,7 @@ async function liveName(add,n){if(busy||!liveReady)return;busy=true;
 
 $('team-remember').addEventListener('click',remember);
  $('team-unlock').addEventListener('submit',e=>{e.preventDefault();void connect('0000')});$('team-lock').addEventListener('click',()=>{if(!draft()||window.confirm('¿Cerrar el acceso y descartar la lectura sin guardar?')){lock();$('team-status').textContent='Volvé a ingresar el código del equipo.'}});
- if(live){db={t:[],r:[]};$('mode-badge').textContent='Equipo';setNet('Sin conexión al equipo');setInterval(()=>{if(liveReady&&document.visibilityState!=='hidden'&&!busy)void refresh().catch(()=>{})},4000)}
+ if(live){db={t:[],r:[]};$('mode-badge').textContent='Simulación';setNet('Preparando la prueba local');}
  $('sim-testigo').checked=simOptions.withControl;
  $('sim-reset').addEventListener('click',()=>void simReset(false));
  $('sim-empty').addEventListener('click',()=>void simReset(true));
@@ -1611,7 +1643,7 @@ $('team-remember').addEventListener('click',remember);
 })();
 </script><script>
 (()=>{
- const selector='button,.card,.field-hero,.ledger-card,.ledger-table,.mstats-table,#previous,.score-ring,#reading-detail';
+ const selector='header button,#start button,#unlock button,.score-ring';
  const ns='http://www.w3.org/2000/svg',mounted=new WeakMap(),visible=new Set();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const make=name=>document.createElementNS(ns,name);
