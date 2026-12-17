@@ -25,3 +25,16 @@ for(let alive=0;alive<=5;alive++)for(let on=0;on<=alive;on++)for(let missing=0;m
  assert.equal(b.filter(x=>x.s==='dead').length,t.dead);
 }
 console.log('OK: límites, 56 combinaciones posibles y clasificación sin duplicar los no encontrados.');
+
+const notes='Observación de prueba';
+const row={b:c.toEntries(c.select(fourTwo,'missing',1)),note:notes};
+const wire=c.toWire(row);
+assert.deepEqual(wire.b.map(Object.keys),Array(5).fill(['s','p']));
+assert.deepEqual(c.fromWire(JSON.parse(JSON.stringify(wire))),row);
+assert.deepEqual(c.fromWire(JSON.parse(JSON.stringify({ ...wire,note:c.toWire({...row,note:''}).note.trimEnd()}))).note,'');
+assert.equal(c.toWire({...row,note:'x'.repeat(c.noteLimit)}).note.length,350);
+const recorded={b:[{s:'alive',p:'off'},{s:'dead',p:'on'},{s:'missing',p:''},{s:'dead',p:'unknown'},{s:'alive',p:'on'}],note:'Nota anterior'};
+assert.equal(c.toWire(recorded),recorded);
+assert.equal(c.fromWire(recorded),recorded);
+assert.equal(c.fromWire({...recorded,note:wire.note}).b,recorded.b);
+console.log('OK: compatibilidad con los cinco pares existentes y notas de lecturas anteriores.');

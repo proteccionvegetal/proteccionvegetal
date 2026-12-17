@@ -40,7 +40,22 @@
    missing:v.filter(x=>x.s==='missing').length};
   return totals(next)?next:null;
  }
- const api={SIZE,empty,limits,select,totals,toEntries,isAggregate,fromEntries};
+ // El servidor existente ya conserva observaciones y cinco pares {s,p}.
+ // La etiqueta permite distinguir conteos de fichas sin migrar ni inventar identidades.
+ const wirePrefix='[MambrinCidex:conteo-v1] ';
+ const noteLimit=350-wirePrefix.length;
+ function toWire(row){
+  if(!isAggregate(row.b))return row;
+  return {...row,note:wirePrefix+(row.note||''),b:row.b.map(({s,p})=>({s,p}))};
+ }
+ function fromWire(row){
+  if(!row||typeof row.note!=='string'||!row.note.startsWith(wirePrefix.trimEnd())||!Array.isArray(row.b)||row.b.length!==SIZE)return row;
+  const b=row.b.map(x=>({...x,aggregate:true}));
+  const data=fromEntries(b),expected=data&&toEntries(data);
+  if(!expected||!expected.every((x,i)=>x.s===b[i].s&&x.p===b[i].p))return row;
+  return {...row,b,note:row.note.slice(wirePrefix.trimEnd().length).trimStart()};
+ }
+ const api={SIZE,empty,limits,select,totals,toEntries,isAggregate,fromEntries,toWire,fromWire,noteLimit};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else root.MambrinPotCounts=Object.freeze(api);
 })(globalThis);
