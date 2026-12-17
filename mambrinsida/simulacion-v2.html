@@ -1700,7 +1700,7 @@ function paintRows(){
  $('sim-pager-status').textContent='Página '+(simPage+1)+' de '+pages;
  $('sim-prev').disabled=simPage===0;$('sim-next').disabled=simPage+1>=pages;
  $('ledger-table').hidden=!n;$('ledger-cards').hidden=!n;
- const wideTable=matchMedia('(min-width:721px)').matches;
+ const wideTable=sheetOn()||matchMedia('(min-width:721px)').matches;
  $('rows').replaceChildren(...(wideTable?rows:[]).map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),name(r.t),r.p,authorLabel(r).replace('Integrante de prueba ','Perfil '),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
  $('ledger-cards').replaceChildren(...(!wideTable?rows:[]).map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',name(r.t)+' · Maceta '+r.p),badges,loc,readingActions(r));return a}));
 }
@@ -1788,7 +1788,14 @@ function zipParts(files){
 }
 function exportXlsx(){const data=exportData();if(data.length<=1)return;try{download(zipParts(workbookParts(data)),'mambrincidex-lecturas'+scopeSuffix()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}catch(err){tell('No se pudo generar el Excel. El CSV sigue disponible.')}}
  function sheetOn(){return document.fullscreenElement===$('saved')||$('saved').classList.contains('sheet-wide')}
- function syncSheet(){const on=sheetOn();const b=$('sheet-fs');fsLabel(b,on);$('sim-sheet-label').textContent=on?'Salir de pantalla completa':'Pantalla completa';$('sim-sheet-hint').hidden=on;}
+ function syncSheet(){
+  const on=sheetOn(), b=$('sheet-fs'), changed=(b.getAttribute('aria-pressed')==='true')!==on;
+  fsLabel(b,on);
+  $('sim-sheet-label').textContent=on?'Salir de pantalla completa':'Pantalla completa';
+  $('sim-sheet-hint').hidden=on;
+  // En pantalla completa el CSS usa una tabla incluso cuando el móvil normalmente usa tarjetas.
+  if(changed&&view==='saved')paintRows();
+ }
  function closeSheet(){const s=$('saved');s.classList.remove('sheet-wide');if(document.fullscreenElement===s)document.exitFullscreen().catch(()=>{});syncSheet()}
  $('sheet-fs').addEventListener('click',async()=>{const s=$('saved');if(sheetOn()){closeSheet();return}try{if(document.fullscreenElement&&document.fullscreenElement!==s){s.classList.add('sheet-wide')}else if(s.requestFullscreen)await s.requestFullscreen();else s.classList.add('sheet-wide')}catch(e){s.classList.add('sheet-wide')}syncSheet()});
  document.addEventListener('fullscreenchange',syncSheet);

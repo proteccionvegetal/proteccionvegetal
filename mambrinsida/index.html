@@ -1677,7 +1677,15 @@ function zipParts(files){
 }
 function exportXlsx(){const data=exportData();if(data.length<=1)return;try{download(zipParts(workbookParts(data)),'mambrincidex-lecturas'+scopeSuffix()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}catch(err){tell('No se pudo generar el Excel. El CSV sigue disponible.')}}
  function sheetOn(){return document.fullscreenElement===$('saved')||$('saved').classList.contains('sheet-wide')}
- function syncSheet(){const on=sheetOn();const b=$('sheet-fs');fsLabel(b,on);$('real-sheet-label').textContent=on?'Salir de pantalla completa':'Pantalla completa';$('real-sheet-hint').hidden=on;syncLedgerPanels();}
+ function syncSheet(){
+  const on=sheetOn(), b=$('sheet-fs'), opening=on&&b.getAttribute('aria-pressed')!=='true';
+  fsLabel(b,on);
+  $('real-sheet-label').textContent=on?'Salir de pantalla completa':'Pantalla completa';
+  $('real-sheet-hint').hidden=on;
+  // El panel normal de PC muestra ambas vistas; al ampliar la planilla, priorizar las lecturas.
+  if(opening&&desktopAnalysis.matches)mamStatTab(false);
+  else syncLedgerPanels();
+ }
  function closeSheet(){const s=$('saved');s.classList.remove('sheet-wide');if(document.fullscreenElement===s)document.exitFullscreen().catch(()=>{});syncSheet()}
  $('sheet-fs').addEventListener('click',async()=>{const s=$('saved');if(sheetOn()){closeSheet();return}try{if(document.fullscreenElement&&document.fullscreenElement!==s){s.classList.add('sheet-wide')}else if(s.requestFullscreen)await s.requestFullscreen();else s.classList.add('sheet-wide')}catch(e){s.classList.add('sheet-wide')}syncSheet()});
  document.addEventListener('fullscreenchange',syncSheet);
