@@ -1214,7 +1214,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 #pot-claim-explain{font-size:.74rem;color:#e3c895;line-height:1.2}
 #work #entry #pot-release{font-size:.75rem;min-height:33px;padding:.23rem .52rem}
 </style>
-<link rel="stylesheet" href="./conteo-maceta.css?v=2">
+<link rel="stylesheet" href="./conteo-maceta.css?v=3">
 </head><body>
 <dialog id="mam-intro" aria-label="Presentación de MambrinCidex"><div class="mi-depth" aria-hidden="true"></div><div class="mi-stage" tabindex="-1" autofocus><p class="mi-name mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-intro-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mi-solid"><path fill="url(#mam-intro-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mi-outline"><path pathLength="100" class="mi-trace" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path pathLength="100" class="mi-spark" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/></g><g class="mi-outline mi-secondary"><path pathLength="100" class="mi-trace" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path pathLength="100" class="mi-spark" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></p></div></dialog>
 
@@ -1411,22 +1411,41 @@ async function syncPotReservations(){
   if(next.size!==potBusy.size||[...next].some(i=>!potBusy.has(i))){potBusy=next;paintPots();}
  }catch{}finally{potSyncing=false}
 }
-async function pickPot(n){
- if(potPending||busy||editing)return;
- const at=scopePot(n);if(!at)return;
- if(claimKey(at)===claimKey(potReservation)){stage(3);return;}
- if(draft()&&!window.confirm('¿Descartar la lectura sin guardar para cambiar de maceta?'))return;
+async function pickPot(n,automatic=false){
+ if(potPending||(!automatic&&busy)||editing)return 'cancelled';
+ const at=scopePot(n);if(!at)return 'cancelled';
+ if(claimKey(at)===claimKey(potReservation)){stage(3);return 'opened';}
+ if(draft()&&(automatic||!window.confirm('¿Descartar la lectura sin guardar para cambiar de maceta?')))return 'cancelled';
  potPending=true;paintPots();const own=epoch;
  try{
   const result=await leaseAPI('claim',at);
-  if(epoch!==own||view!=='entry'||claimKey(at)!==claimKey(scopePot(n))){if(result.status==='claimed')void leaseAPI('release',at).catch(()=>{});return;}
-  if(result.status==='busy'){potBusy.add(n);tell('Otra persona está cargando esta maceta en esta ronda. Elegí otra.');return;}
-  if(result.status==='saved'){tell('Esta maceta ya se guardó. Consultala desde Tabla.');void refresh(true).catch(()=>{});return;}
+  if(epoch!==own||view!=='entry'||claimKey(at)!==claimKey(scopePot(n))){if(result.status==='claimed')void leaseAPI('release',at).catch(()=>{});return 'cancelled';}
+  if(result.status==='busy'){potBusy.add(n);if(!automatic)tell('Otra persona está cargando esta maceta en esta ronda. Elegí otra.');return 'busy';}
+  if(result.status==='saved'){if(!automatic)tell('Esta maceta ya se guardó. Consultala desde Tabla.');void refresh(true).catch(()=>{});return 'saved';}
   if(!['claimed','legacy'].includes(result.status))throw Error('No se confirmó la reserva.');
   clearDraft();potReservation=result.status==='claimed'?at:null;
-  pot=n;paintBugs();tell('');stage(3);
- }catch(e){tell(e.message||'No se pudo reservar la maceta. Volvé a intentar.');}
+  pot=n;paintBugs();tell('');stage(3);return 'opened';
+ }catch(e){tell(e.message||'No se pudo reservar la maceta. Volvé a intentar.');return 'error';}
  finally{potPending=false;paintPots();syncCaptureLock();}
+}
+async function advanceAfterSave(row,own){
+ const sameRound=()=>own===epoch&&view==='entry'&&step===2&&treatment===row.t&&session&&slot(session)===slot(row);
+ let unavailable=false;
+ // Seguir en orden; si hay un hueco anterior, volver a él antes de dar la ronda por cerrada.
+ for(let i=1;i<5;i++){
+  if(!sameRound())return;
+  const next=(row.p+i-1)%5+1;
+  if(db.r.some(r=>krecord(r)===keyOf(row.t,next,slot(row))))continue;
+  const result=await pickPot(next,true);
+  if(result==='opened'){
+   tell('Lectura guardada. Ahora: maceta '+next+'.');
+   $('insects').querySelector('[data-count-field="alive"]')?.focus({preventScroll:true});
+   return;
+  }
+  if(result==='error'||result==='cancelled')return;
+  if(result==='busy')unavailable=true;
+ }
+ if(sameRound())tell(unavailable?'Lectura guardada. Las macetas pendientes están en carga.':'Lectura guardada. Completaste las 5 macetas de este tratamiento para esta ronda.');
 }
 setInterval(()=>{if(!document.hidden&&!busy)void syncPotReservations()},4500);
 const draft=()=>editing||potDraft.alive!==null||$('nota').value.trim();
@@ -2306,7 +2325,7 @@ async function saveLive(row){
    const n=db.r.findIndex(x=>x.id===saved.id);if(n<0)db.r.push(saved);else if(db.r[n].version<=saved.version)db.r[n]=saved;
    clearDraft();pot=0;paintChoices();
    if(editingFromTable){show('saved',true);tell('Corrección guardada desde Tabla.');}
-   else{paintRows();stage(2);tell('Lectura guardada en la simulación. No se modificó el ensayo real.');}
+   else{paintRows();stage(2);await advanceAfterSave(row,own);}
    void refresh(true).catch(()=>{});
  }catch(e){
    if(own!==epoch)return;

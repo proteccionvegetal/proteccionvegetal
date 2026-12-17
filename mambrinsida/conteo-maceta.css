@@ -7,3 +7,17 @@
 #work #entry #p3 .pot-count-choices>button[aria-pressed=true] {box-shadow:inset 0 0 0 1px currentColor}
 #work #entry #p3 .pot-count-note {margin:0;min-height:1em;font-size:.84rem;line-height:1.2}
 #work #entry #p3 .pot-count-choices>button:focus-visible {outline:2px solid #d5ff9d;outline-offset:1px}
+
+/* Mismo tamaño táctil en los demás pasos, sin cambiar la navegación. */
+#work #entry :is(#days,#sim-hours,#treatments,#pots) {display:grid;gap:clamp(.25rem,1vw,.55rem)}
+#work #entry :is(#days,#pots) {grid-template-columns:repeat(5,minmax(0,1fr))}
+#work #entry #sim-hours {grid-template-columns:repeat(3,minmax(0,1fr))}
+#work #entry #treatments {grid-template-columns:repeat(2,minmax(0,1fr))}
+#work #entry :is(#days,#sim-hours,#treatments,#pots)>button {
+ min-width:0;min-height:clamp(48px,7.2dvh,64px);padding:.26rem .14rem;
+ font-size:clamp(.85rem,3vw,1.12rem);line-height:1.15;overflow-wrap:anywhere;
+}
+#work #entry #pots>button {font-size:clamp(1.2rem,4.4vw,1.55rem)}
+#work #entry #treatments>button {padding-inline:.42rem}
+#work #entry .time #next {min-height:48px}
+#work #entry #savebar #save {min-height:48px;font-size:clamp(.86rem,3.2vw,1.05rem)}
