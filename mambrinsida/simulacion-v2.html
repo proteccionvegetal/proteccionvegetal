@@ -165,6 +165,9 @@ body:has(#mam-intro[open]) #unlock:not([hidden]) .unlock-laser path{animation-pl
 .mstats-actions a{color:#d6ffad;padding:.6rem .45rem}.mstats-actions button{font-size:.84rem;min-height:44px}
 .mstats-table{overflow:auto;border:1px solid var(--stroke);border-radius:.62rem}
 .mstats-table table{min-width:640px}.mstats-table td,.mstats-table th{padding:.35rem .45rem}
+#stats-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.5rem}
+#stats-comparison label{min-width:0}#stats-comparison select{width:100%;min-height:44px}
+#stats-round-detail li{display:block;overflow-wrap:anywhere}
 #stats-plot{margin:.35rem 0;padding:.35rem;background:#121c15;border:1px solid var(--stroke);border-radius:.7rem}
 #stats-plot svg{display:block;width:100%;height:auto}.mstats-key{display:flex;flex-wrap:wrap;gap:.28rem .72rem;padding:.35rem;font-size:.78rem;list-style:none;margin:0}
 .mstats-key i{display:inline-block;width:.58rem;height:.58rem;margin-right:.28rem;border-radius:50%}
@@ -1215,6 +1218,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 #work #entry #pot-release{font-size:.75rem;min-height:33px;padding:.23rem .52rem}
 </style>
 <link rel="stylesheet" href="./conteo-maceta.css?v=5">
+<link rel="stylesheet" href="revisar-ronda.css?v=1">
 </head><body>
 <dialog id="mam-intro" aria-label="Presentación de MambrinCidex"><div class="mi-depth" aria-hidden="true"></div><div class="mi-stage" tabindex="-1" autofocus><p class="mi-name mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-intro-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mi-solid"><path fill="url(#mam-intro-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mi-outline"><path pathLength="100" class="mi-trace" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path pathLength="100" class="mi-spark" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/></g><g class="mi-outline mi-secondary"><path pathLength="100" class="mi-trace" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path pathLength="100" class="mi-spark" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></p></div></dialog>
 
@@ -1228,7 +1232,7 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <h2 id="rep-title">Elegí la repetición</h2><div class="cluster" id="rep-options"></div>
 <div class="cluster"><button id="rep-back" type="button">← Ensayos</button><button id="rep-add" type="button" hidden>Agregar repetición</button></div>
 </section><section id="start" class="card-start" aria-label="Inicio"><div id="run-toolbar" class="cluster" hidden><span id="run-label" class="statpill"></span><div class="desk-only desk-run-caption"><small>Ensayo activo</small><strong id="desk-trial-name"></strong></div><button id="change-run" type="button" hidden>Cambiar repetición</button><span class="desk-only" id="desk-run-number"></span></div><div class="sim-tools" aria-label="Configuración de la prueba"><div class="sim-quick"><button type="button" id="sim-guide-open">Guía de práctica</button><button type="button" id="sim-app-full" aria-pressed="false">Pantalla completa</button></div><button type="button" id="sim-reset">Recargar datos simulados</button><button type="button" id="sim-empty">Empezar con planilla vacía</button><span class="statpill">Testigo sin tratar incluido</span></div><div class="field-hero"><figure class="cidex-pot-showcase"><picture class="cidex-pot-shadow" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img src="./media/maceta-loop.webp?v=3" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img class="cidex-pot-photo" src="./media/maceta-loop.webp?v=3" alt="Maceta naranja del ensayo girando, con su cámara de vasos transparentes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><span class="cidex-pot-glint" aria-hidden="true"></span></figure><div class="field-copy"><span class="eyebrow">DalbuTrack / Insecticidas</span><h2>Registro de datos</h2><p>Prueba aislada · Maíz V2 · 14 tratamientos + testigo sin tratar · 13 rondas. Todos los datos son ficticios.</p><div class="team-calendar-line" id="team-calendar-line" hidden><span id="team-calendar-label"></span><button type="button" id="team-calendar-open" hidden>Elegir fecha inicial</button></div></div></div><div class="score-strip" aria-label="Resumen de la tabla"><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-readings">0</span></span><span>Lecturas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-pots">0</span></span><span>Macetas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-rounds">0</span></span><span>Rondas</span></div></div><div class="menu-tiles"><button type="button" id="start-data"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg></span><span class="action-copy"><strong>Toma de datos</strong><small>Elegí tu perfil y cargá una lectura</small></span></button><button type="button" id="start-table"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span><span class="action-copy"><strong>Lecturas y análisis</strong><small>Planillas, gráficos y descargas</small></span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Toma de datos · Equipo</span><h2 id="profile-title" tabindex="-1">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div class="profile-status-key" aria-label="Estado de conexión"><span><i class="profile-dot online" aria-hidden="true"></i>Conectado</span><span><i class="profile-dot offline" aria-hidden="true"></i>Desconectado</span><span><i class="profile-dot" aria-hidden="true"></i>Sin verificar</span></div><div id="profile-list" role="group" tabindex="0" aria-label="Lista de perfiles"></div><p id="profile-total" class="muted profile-total"></p><div class="profile-actions"><button type="button" id="profile-back">← Volver</button></div></div></section><section id="entry" hidden aria-label="Cargar lectura">
-<div class="msteps"><button type="button" id="s0" aria-controls="p0"><span class="capture-step-num" aria-hidden="true">1</span><span>Día y hora</span></button><button type="button" id="s1" aria-controls="p1" class="capture-step-long"><span class="capture-step-num" aria-hidden="true">2</span><span>Tratamiento</span></button><button type="button" id="s2" aria-controls="p2"><span class="capture-step-num" aria-hidden="true">3</span><span>Maceta</span></button><button type="button" id="s3" aria-controls="p3"><span class="capture-step-num" aria-hidden="true">4</span><span>Insectos</span></button></div><div class="capture-context-bar"><p class="muted" id="context"><span class="capture-context-text" id="capture-context-text"></span></p><button id="capture-finish" type="button" hidden>Terminar toma</button><button id="pot-release" type="button" hidden>Liberar maceta</button></div>
+<div class="msteps"><button type="button" id="s0" aria-controls="p0"><span class="capture-step-num" aria-hidden="true">1</span><span>Día y hora</span></button><button type="button" id="s1" aria-controls="p1" class="capture-step-long"><span class="capture-step-num" aria-hidden="true">2</span><span>Tratamiento</span></button><button type="button" id="s2" aria-controls="p2"><span class="capture-step-num" aria-hidden="true">3</span><span>Maceta</span></button><button type="button" id="s3" aria-controls="p3"><span class="capture-step-num" aria-hidden="true">4</span><span>Insectos</span></button></div><div class="capture-context-bar"><p class="muted" id="context"><span class="capture-context-text" id="capture-context-text"></span></p><button id="capture-finish" type="button" hidden>Revisar ronda</button><button id="pot-release" type="button" hidden>Liberar maceta</button></div>
 <details id="round-pending">
  <summary><span id="round-pending-summary" aria-live="polite">Elegí el día y la hora para ver qué falta</span></summary>
  <div id="round-panel"><p id="round-pending-label"></p><ul id="round-pending-list"></ul></div>
@@ -1236,7 +1240,9 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <section class="card pane" id="p0"><h2>1. Día y hora de observación</h2><div class="cluster" id="days"></div><div class="time"><label>Día del ensayo<input type="number" id="day" min="1" max="999" value="1" inputmode="numeric"></label><label>Hora<input type="time" id="hour" step="60"></label><button class="primary" id="next">Elegir tratamiento</button></div><p id="capture-calendar" class="muted" aria-live="polite"></p><div class="cluster" id="sim-hours" aria-label="Horas programadas"></div><p id="sim-guide-entry-hint">Para empezar, elegí un día y tocá una hora disponible.</p></section>
 <section class="card pane" id="p1" hidden><h2>2. Elegí insecticida o testigo</h2><div class="cluster" id="treatments"></div><details id="treatment-admin"><summary>Editar o agregar insecticida</summary><div class="formrow"><label>Nombre<input id="name" maxlength="45"></label><button id="rename">Renombrar elegido</button><button id="add">Agregar</button></div></details></section>
 <section class="card pane" id="p2" hidden><h2>3. Elegí la maceta</h2><div class="pots" id="pots"></div><p id="pot-claim-explain" hidden>En carga: otra persona está registrando esa maceta para esta ronda.</p><p class="muted" id="pot-recorded-help">✓ Ya registrada en esta ronda. Las correcciones autorizadas se hacen desde Tabla.</p></section>
-<section class="card pane" id="p3" hidden><div class="capture-core"><h2 id="capture-insects-title">4. Conteo de la maceta</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
+<section class="card pane" id="p3" hidden><div class="capture-core"><h2 id="capture-insects-title">4. Conteo de la maceta</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details><label id="correction-reason-wrap" hidden>Motivo de la corrección (obligatorio)
+ <input id="correction-reason" type="text" maxlength="100" autocomplete="off" placeholder="Ej.: El conteo en planta estaba invertido">
+</label></section>
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
 <div class="ledger-head"><div><span class="eyebrow">MambrinCidex</span><h2 id="table-title"><span class="mobile-ledger-title">Tabla de lecturas</span><span class="desk-only desk-workspace-title">Lecturas y análisis</span></h2><p class="muted ledger-note" id="data-status">Tabla del equipo</p><p id="sim-sheet-hint">Ampliá la tabla con <strong>Pantalla completa</strong>.</p></div><div class="ledger-actions"><button class="desk-only" id="desk-new-reading" type="button">Nueva lectura</button><button id="table-back" type="button"><span aria-hidden="true">←</span> Volver</button><button id="sheet-fs" type="button" class="fs-icon" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="fs-exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m11-5h-5v5"/></svg></button></div></div>
@@ -1260,6 +1266,11 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <h3 class="desk-only" id="desk-stats-heading" tabindex="-1">Estadísticas y gráficos <span>Mortalidad observada</span></h3><h3>Mortalidad por insecticida y ronda</h3><p class="muted" id="stats-guide">Cada punto usa únicamente las macetas leídas en esa ronda. Los no encontrados se muestran aparte.</p>
 <p class="muted" id="stats-empty"></p>
 <div id="stats-content" hidden>
+<div id="stats-comparison" class="grid2">
+<label class="field">Comparar con el Testigo<select id="stats-treatment"></select></label>
+<label class="field">Ver detalle de una ronda<select id="stats-round"></select></label>
+</div>
+<ul class="mstats-key" id="stats-round-detail" aria-label="Macetas y conteos de la ronda seleccionada"></ul>
 <figure id="stats-plot"></figure>
 <section id="sim-analysis-summary" aria-labelledby="sim-analysis-title"><h3 id="sim-analysis-title">Resumen del ensayo simulado</h3>
 <p id="sim-analysis-overview"></p><p id="sim-analysis-first"></p><p id="sim-analysis-last"></p><p id="sim-analysis-fast"></p>
@@ -1281,6 +1292,14 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <defs><mask id="cidex-logo-1-intro-hoja-calado" maskUnits="userSpaceOnUse" x="255" y="69" width="66" height="41"><rect x="255" y="69" width="66" height="41" fill="white" /><path d="M285.25 99.65 C284.95 95.55 288.15 92.3 293.5 92.55 C293.5 97.35 290.25 100.7 285.25 99.65 Z" fill="black" /></mask></defs><path d="M268.9 104.5 C265.0 104.5 262.5 101.6 263.0 98.2 C263.4 95.2 266.1 92.1 266.0 88.6 C265.9 84.0 262.4 82.2 262.5 77.9 C262.7 74.2 265.3 71.6 269.2 71.6 C273.0 71.6 275.8 74.1 276.3 77.8 C277.0 82.7 279.5 86.1 283.7 88.3 C286.1 89.6 289.6 89.4 291.6 92.0 C294.1 95.1 292.7 99.2 289.6 100.7 C286.1 102.4 283.5 100.2 281.8 97.4 C279.5 93.7 277.1 90.2 273.8 88.1 C271.1 86.4 269.9 89.3 271.0 92.0 C272.2 95.3 274.6 96.7 274.0 99.9 C273.6 102.7 271.3 104.5 268.9 104.5 Z" fill="#E9FFFB" class="lobe lobe-a" /><path d="M268.9 104.5 C265.0 104.5 262.5 101.6 263.0 98.2 C263.4 95.2 266.1 92.1 266.0 88.6 C265.9 84.0 262.4 82.2 262.5 77.9 C262.7 74.2 265.3 71.6 269.2 71.6 C273.0 71.6 275.8 74.1 276.3 77.8 C277.0 82.7 279.5 86.1 283.7 88.3 C286.1 89.6 289.6 89.4 291.6 92.0 C294.1 95.1 292.7 99.2 289.6 100.7 C286.1 102.4 283.5 100.2 281.8 97.4 C279.5 93.7 277.1 90.2 273.8 88.1 C271.1 86.4 269.9 89.3 271.0 92.0 C272.2 95.3 274.6 96.7 274.0 99.9 C273.6 102.7 271.3 104.5 268.9 104.5 Z" fill="#C7FCF4" transform="translate(578.7 0) scale(-1 1)" class="lobe lobe-b" /><circle cx="289.35" cy="95.8" r="6.4" fill="#C7FCF4" class="core" /><circle cx="289.35" cy="78.1" r="2.45" fill="#E9FFFB" class="satellite" /></g></g></g><g class="logo-letter" style="--delay:1.8502s"><path d="M0 27.5L11.25 2.1Q12.2 0 14.6 0Q17 0 17.85 2.1L29 27.5H24.5L21.6 20.5H7.5L4.55 27.5ZM9.15 16.5H19.95L14.55 4.2Z" fill="#E9FFFB" fill-rule="evenodd" transform="translate(3.504618 0) translate(2.866 0) translate(-1.5 0) translate(110.24180000000001 11.1)" stroke="#E9FFFB" stroke-width=".49" stroke-linejoin="round" paint-order="stroke" /></g><g class="logo-letter" style="--delay:2.2342s"><path d="M0 27.5 V7.8 Q0 0 7.8 0 H15.3 C21 0 24.4 3 24.4 8.2 C24.4 12.8 21.5 15.7 17 16.4 L24.4 27.5 H19.4 L11.95 16.7 H4.1 V27.5 Z M4.1 12.7 H15 C18.4 12.7 20.2 11.2 20.2 8.4 C20.2 5.5 18.3 4 15 4 H8 Q4.1 4 4.1 8.1 Z" fill="#E9FFFB" fill-rule="evenodd" transform="translate(3.504618 0) translate(2.866 0) translate(-2.0 0) translate(144.3418 11.1)" stroke="#E9FFFB" stroke-width=".49" stroke-linejoin="round" paint-order="stroke" /></g><g class="logo-final"><path d="M304 -14Q225 -14 164.0 14.0Q103 42 68.5 94.5Q34 147 34 219V237H162V223Q162 167 201.0 133.5Q240 100 304 100Q369 100 404.5 131.0Q440 162 440 209V219Q440 251 424.0 271.0Q408 291 381.0 300.5Q354 310 320 310H180V450L406 570V586H52V700H548V530L337 418V402H374Q421 402 465.5 383.0Q510 364 539.0 324.5Q568 285 568 222V210Q568 142 535.0 91.5Q502 41 442.5 13.5Q383 -14 304 -14Z" fill="#C7FCF4" transform="translate(3.504618 0) translate(-.134 0) translate(-2.45 0) translate(174.9918 7.25) scale(0.01582397 -0.01540616) translate(-34 -700)" /></g><g class="logo-word" data-char="S" style="--science-delay:2.5484s"><g class="science-glyph"><path d="M673 -30Q515 -30 388.5 25.0Q262 80 180.5 182.5Q99 285 77 426L327 464Q359 336 458.5 266.0Q558 196 688 196Q765 196 833.0 220.0Q901 244 943.5 290.0Q986 336 986 403Q986 433 976.0 458.5Q966 484 946.5 504.0Q927 524 896.5 540.5Q866 557 826 569L454 679Q406 693 350.5 716.5Q295 740 245.5 781.5Q196 823 164.5 887.5Q133 952 133 1047Q133 1186 203.5 1280.5Q274 1375 393.5 1422.0Q513 1469 659 1468Q807 1467 923.0 1417.5Q1039 1368 1117.0 1274.0Q1195 1180 1227 1047L968 1002Q952 1078 906.5 1131.5Q861 1185 795.5 1213.0Q730 1241 656 1243Q584 1244 522.5 1221.5Q461 1199 423.5 1157.0Q386 1115 386 1059Q386 1006 418.0 972.5Q450 939 497.5 919.5Q545 900 594 887L852 815Q905 801 971.0 777.0Q1037 753 1098.0 710.0Q1159 667 1198.5 597.0Q1238 527 1238 419Q1238 307 1191.5 222.5Q1145 138 1066.0 82.0Q987 26 885.5 -2.0Q784 -30 673 -30Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(54.345900000000015 46.8) scale(0.00516796 -0.00500661) translate(-77 -1468.0208333333333)" /></g></g><g class="logo-word" data-char="C" style="--science-delay:2.6996s"><g class="science-glyph"><path d="M749 -30Q533 -30 379.0 64.5Q225 159 142.5 328.0Q60 497 60 720Q60 943 142.5 1112.0Q225 1281 379.0 1375.5Q533 1470 749 1470Q998 1470 1164.0 1345.5Q1330 1221 1397 1010L1154 943Q1112 1084 1011.0 1163.5Q910 1243 749 1243Q604 1243 507.5 1178.0Q411 1113 362.5 995.5Q314 878 313 720Q313 562 361.5 444.5Q410 327 507.0 262.0Q604 197 749 197Q910 197 1011.0 277.0Q1112 357 1154 497L1397 430Q1330 219 1164.0 94.5Q998 -30 749 -30Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(65.94590000000001 46.8) scale(0.00493642 -0.00500000) translate(-60 -1470)" /></g></g><g class="logo-word" data-char="I" style="--science-delay:2.8509s"><g class="science-glyph"><path d="M160 0V1440H401V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(78.14590000000001 46.8) scale(0.00497925 -0.00520833) translate(-160 -1440)" /></g></g><g class="logo-word" data-char="E" style="--science-delay:3.0022s"><g class="science-glyph"><path d="M140 0V1440H1070V1214H381V859H950V633H381V226H1070V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(84.94590000000001 46.8) scale(0.00580645 -0.00520833) translate(-140 -1440)" /></g></g><g class="logo-word" data-char="N" style="--science-delay:3.1535s"><g class="science-glyph"><path d="M140 0V1440H384L1052 425V1440H1296V0H1052L384 1015V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(95.94590000000001 46.8) scale(0.00540657 -0.00520833) translate(-140 -1440)" /></g></g><g class="logo-word" data-char="C" style="--science-delay:3.3047s"><g class="science-glyph"><path d="M749 -30Q533 -30 379.0 64.5Q225 159 142.5 328.0Q60 497 60 720Q60 943 142.5 1112.0Q225 1281 379.0 1375.5Q533 1470 749 1470Q998 1470 1164.0 1345.5Q1330 1221 1397 1010L1154 943Q1112 1084 1011.0 1163.5Q910 1243 749 1243Q604 1243 507.5 1178.0Q411 1113 362.5 995.5Q314 878 313 720Q313 562 361.5 444.5Q410 327 507.0 262.0Q604 197 749 197Q910 197 1011.0 277.0Q1112 357 1154 497L1397 430Q1330 219 1164.0 94.5Q998 -30 749 -30Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(107.7959 46.8) scale(0.00493642 -0.00500000) translate(-60 -1470)" /></g></g><g class="logo-word" data-char="E" style="--science-delay:3.4560s"><g class="science-glyph"><path d="M140 0V1440H1070V1214H381V859H950V633H381V226H1070V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(119.9959 46.8) scale(0.00580645 -0.00520833) translate(-140 -1440)" /></g></g><g class="m-orbits"><g class="orbit" transform="rotate(28 90 25)"><ellipse cx="90" cy="25" rx="27" ry="12" fill="none" stroke="#71e9cd" stroke-width=".32" opacity=".43" /><circle cx="117" cy="25" r="1.72" fill="#9af7e4" /><circle cx="63" cy="25" r=".92" fill="#d8fff4" /></g><g class="orbit other" transform="rotate(-22 90 25)"><ellipse cx="90" cy="25" rx="22" ry="10" fill="none" stroke="#71e9cd" stroke-width=".32" opacity=".43" /><circle cx="68" cy="25" r="1.72" fill="#9af7e4" /><circle cx="112" cy="25" r=".92" fill="#d8fff4" /></g></g></svg></span></span></span><span class="credit-group" aria-hidden="true"><span class="credit-token">DalbuTrack</span><span class="credit-token">© 2026 · Copyright</span><span class="credit-token">Facultad de Ciencias Agrarias</span><span class="credit-token">Universidad Nacional del Nordeste</span><span class="credit-token">Departamento de Protección Vegetal</span><span class="credit-token">Zoología Agrícola</span><span class="credit-token">Terapéutica Vegetal</span><span class="credit-token">Fitopatología</span><span class="credit-token">Ing. Agr. Augusto Mambrin</span><span class="credit-token">Ing. Agr. (Dr.) José Ramón Tarragó</span><span class="credit-token credit-brand" role="img" aria-label="LemarScience"><span class="origin-clip" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192.5 60" class="origin-lemar" data-origin-orbit="intro" aria-hidden="true"><g class="logo-letter" style="--delay:1.0822s"><path d="M1 0H5V20.2Q5 23.5 8.3 23.5H22.6V27.5H8.3Q1 27.5 1 20.2Z" fill="#E9FFFB" fill-rule="evenodd" transform="translate(0 0) translate(8 11.1)" stroke="#E9FFFB" stroke-width=".49" stroke-linejoin="round" paint-order="stroke" /></g><g class="logo-letter" style="--delay:1.4662s"><path d="M7.6 0H23.5V4H7.8Q4 4 4 8V11.55H21.3V15.55H4V19.5Q4 23.5 7.8 23.5H23.5V27.5H7.6Q0 27.5 0 19.7V7.8Q0 0 7.6 0Z" fill="#E9FFFB" fill-rule="evenodd" transform="translate(-0.5 0) translate(35.6 11.1)" stroke="#E9FFFB" stroke-width=".49" stroke-linejoin="round" paint-order="stroke" /></g><g class="m-reveal"><g transform="translate(-1.0 0) translate(64.2 10.22) scale(0.8794116) translate(-262.4 -71.6)"><g id="cidex-logo-6-intro-m-molecular" aria-label="M molecular" mask="url(#cidex-logo-6-intro-hoja-calado)">
 <defs><mask id="cidex-logo-6-intro-hoja-calado" maskUnits="userSpaceOnUse" x="255" y="69" width="66" height="41"><rect x="255" y="69" width="66" height="41" fill="white" /><path d="M285.25 99.65 C284.95 95.55 288.15 92.3 293.5 92.55 C293.5 97.35 290.25 100.7 285.25 99.65 Z" fill="black" /></mask></defs><path d="M268.9 104.5 C265.0 104.5 262.5 101.6 263.0 98.2 C263.4 95.2 266.1 92.1 266.0 88.6 C265.9 84.0 262.4 82.2 262.5 77.9 C262.7 74.2 265.3 71.6 269.2 71.6 C273.0 71.6 275.8 74.1 276.3 77.8 C277.0 82.7 279.5 86.1 283.7 88.3 C286.1 89.6 289.6 89.4 291.6 92.0 C294.1 95.1 292.7 99.2 289.6 100.7 C286.1 102.4 283.5 100.2 281.8 97.4 C279.5 93.7 277.1 90.2 273.8 88.1 C271.1 86.4 269.9 89.3 271.0 92.0 C272.2 95.3 274.6 96.7 274.0 99.9 C273.6 102.7 271.3 104.5 268.9 104.5 Z" fill="#E9FFFB" class="lobe lobe-a" /><path d="M268.9 104.5 C265.0 104.5 262.5 101.6 263.0 98.2 C263.4 95.2 266.1 92.1 266.0 88.6 C265.9 84.0 262.4 82.2 262.5 77.9 C262.7 74.2 265.3 71.6 269.2 71.6 C273.0 71.6 275.8 74.1 276.3 77.8 C277.0 82.7 279.5 86.1 283.7 88.3 C286.1 89.6 289.6 89.4 291.6 92.0 C294.1 95.1 292.7 99.2 289.6 100.7 C286.1 102.4 283.5 100.2 281.8 97.4 C279.5 93.7 277.1 90.2 273.8 88.1 C271.1 86.4 269.9 89.3 271.0 92.0 C272.2 95.3 274.6 96.7 274.0 99.9 C273.6 102.7 271.3 104.5 268.9 104.5 Z" fill="#C7FCF4" transform="translate(578.7 0) scale(-1 1)" class="lobe lobe-b" /><circle cx="289.35" cy="95.8" r="6.4" fill="#C7FCF4" class="core" /><circle cx="289.35" cy="78.1" r="2.45" fill="#E9FFFB" class="satellite" /></g></g></g><g class="logo-letter" style="--delay:1.8502s"><path d="M0 27.5L11.25 2.1Q12.2 0 14.6 0Q17 0 17.85 2.1L29 27.5H24.5L21.6 20.5H7.5L4.55 27.5ZM9.15 16.5H19.95L14.55 4.2Z" fill="#E9FFFB" fill-rule="evenodd" transform="translate(3.504618 0) translate(2.866 0) translate(-1.5 0) translate(110.24180000000001 11.1)" stroke="#E9FFFB" stroke-width=".49" stroke-linejoin="round" paint-order="stroke" /></g><g class="logo-letter" style="--delay:2.2342s"><path d="M0 27.5 V7.8 Q0 0 7.8 0 H15.3 C21 0 24.4 3 24.4 8.2 C24.4 12.8 21.5 15.7 17 16.4 L24.4 27.5 H19.4 L11.95 16.7 H4.1 V27.5 Z M4.1 12.7 H15 C18.4 12.7 20.2 11.2 20.2 8.4 C20.2 5.5 18.3 4 15 4 H8 Q4.1 4 4.1 8.1 Z" fill="#E9FFFB" fill-rule="evenodd" transform="translate(3.504618 0) translate(2.866 0) translate(-2.0 0) translate(144.3418 11.1)" stroke="#E9FFFB" stroke-width=".49" stroke-linejoin="round" paint-order="stroke" /></g><g class="logo-final"><path d="M304 -14Q225 -14 164.0 14.0Q103 42 68.5 94.5Q34 147 34 219V237H162V223Q162 167 201.0 133.5Q240 100 304 100Q369 100 404.5 131.0Q440 162 440 209V219Q440 251 424.0 271.0Q408 291 381.0 300.5Q354 310 320 310H180V450L406 570V586H52V700H548V530L337 418V402H374Q421 402 465.5 383.0Q510 364 539.0 324.5Q568 285 568 222V210Q568 142 535.0 91.5Q502 41 442.5 13.5Q383 -14 304 -14Z" fill="#C7FCF4" transform="translate(3.504618 0) translate(-.134 0) translate(-2.45 0) translate(174.9918 7.25) scale(0.01582397 -0.01540616) translate(-34 -700)" /></g><g class="logo-word" data-char="S" style="--science-delay:2.5484s"><g class="science-glyph"><path d="M673 -30Q515 -30 388.5 25.0Q262 80 180.5 182.5Q99 285 77 426L327 464Q359 336 458.5 266.0Q558 196 688 196Q765 196 833.0 220.0Q901 244 943.5 290.0Q986 336 986 403Q986 433 976.0 458.5Q966 484 946.5 504.0Q927 524 896.5 540.5Q866 557 826 569L454 679Q406 693 350.5 716.5Q295 740 245.5 781.5Q196 823 164.5 887.5Q133 952 133 1047Q133 1186 203.5 1280.5Q274 1375 393.5 1422.0Q513 1469 659 1468Q807 1467 923.0 1417.5Q1039 1368 1117.0 1274.0Q1195 1180 1227 1047L968 1002Q952 1078 906.5 1131.5Q861 1185 795.5 1213.0Q730 1241 656 1243Q584 1244 522.5 1221.5Q461 1199 423.5 1157.0Q386 1115 386 1059Q386 1006 418.0 972.5Q450 939 497.5 919.5Q545 900 594 887L852 815Q905 801 971.0 777.0Q1037 753 1098.0 710.0Q1159 667 1198.5 597.0Q1238 527 1238 419Q1238 307 1191.5 222.5Q1145 138 1066.0 82.0Q987 26 885.5 -2.0Q784 -30 673 -30Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(54.345900000000015 46.8) scale(0.00516796 -0.00500661) translate(-77 -1468.0208333333333)" /></g></g><g class="logo-word" data-char="C" style="--science-delay:2.6996s"><g class="science-glyph"><path d="M749 -30Q533 -30 379.0 64.5Q225 159 142.5 328.0Q60 497 60 720Q60 943 142.5 1112.0Q225 1281 379.0 1375.5Q533 1470 749 1470Q998 1470 1164.0 1345.5Q1330 1221 1397 1010L1154 943Q1112 1084 1011.0 1163.5Q910 1243 749 1243Q604 1243 507.5 1178.0Q411 1113 362.5 995.5Q314 878 313 720Q313 562 361.5 444.5Q410 327 507.0 262.0Q604 197 749 197Q910 197 1011.0 277.0Q1112 357 1154 497L1397 430Q1330 219 1164.0 94.5Q998 -30 749 -30Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(65.94590000000001 46.8) scale(0.00493642 -0.00500000) translate(-60 -1470)" /></g></g><g class="logo-word" data-char="I" style="--science-delay:2.8509s"><g class="science-glyph"><path d="M160 0V1440H401V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(78.14590000000001 46.8) scale(0.00497925 -0.00520833) translate(-160 -1440)" /></g></g><g class="logo-word" data-char="E" style="--science-delay:3.0022s"><g class="science-glyph"><path d="M140 0V1440H1070V1214H381V859H950V633H381V226H1070V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(84.94590000000001 46.8) scale(0.00580645 -0.00520833) translate(-140 -1440)" /></g></g><g class="logo-word" data-char="N" style="--science-delay:3.1535s"><g class="science-glyph"><path d="M140 0V1440H384L1052 425V1440H1296V0H1052L384 1015V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(95.94590000000001 46.8) scale(0.00540657 -0.00520833) translate(-140 -1440)" /></g></g><g class="logo-word" data-char="C" style="--science-delay:3.3047s"><g class="science-glyph"><path d="M749 -30Q533 -30 379.0 64.5Q225 159 142.5 328.0Q60 497 60 720Q60 943 142.5 1112.0Q225 1281 379.0 1375.5Q533 1470 749 1470Q998 1470 1164.0 1345.5Q1330 1221 1397 1010L1154 943Q1112 1084 1011.0 1163.5Q910 1243 749 1243Q604 1243 507.5 1178.0Q411 1113 362.5 995.5Q314 878 313 720Q313 562 361.5 444.5Q410 327 507.0 262.0Q604 197 749 197Q910 197 1011.0 277.0Q1112 357 1154 497L1397 430Q1330 219 1164.0 94.5Q998 -30 749 -30Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(107.7959 46.8) scale(0.00493642 -0.00500000) translate(-60 -1470)" /></g></g><g class="logo-word" data-char="E" style="--science-delay:3.4560s"><g class="science-glyph"><path d="M140 0V1440H1070V1214H381V859H950V633H381V226H1070V0Z" fill="#C7FCF4" transform="translate(1.752309 0) translate(-1 -1.45) translate(119.9959 46.8) scale(0.00580645 -0.00520833) translate(-140 -1440)" /></g></g><g class="m-orbits"><g class="orbit" transform="rotate(28 90 25)"><ellipse cx="90" cy="25" rx="27" ry="12" fill="none" stroke="#71e9cd" stroke-width=".32" opacity=".43" /><circle cx="117" cy="25" r="1.72" fill="#9af7e4" /><circle cx="63" cy="25" r=".92" fill="#d8fff4" /></g><g class="orbit other" transform="rotate(-22 90 25)"><ellipse cx="90" cy="25" rx="22" ry="10" fill="none" stroke="#71e9cd" stroke-width=".32" opacity=".43" /><circle cx="68" cy="25" r="1.72" fill="#9af7e4" /><circle cx="112" cy="25" r=".92" fill="#d8fff4" /></g></g></svg></span></span></span></div></div></footer></div>
 
+<dialog id="round-review" aria-labelledby="round-review-title">
+ <h2 id="round-review-title">Revisar ronda antes de salir</h2>
+ <p id="round-review-when"></p>
+ <p id="round-review-counts" aria-live="polite"></p>
+ <ul id="round-review-missing"></ul>
+ <p id="round-review-status" class="muted"></p>
+ <div class="review-actions"><button id="round-review-back" type="button" autofocus>Seguir en la toma</button><button id="round-review-finish" type="button">Salir de la toma</button></div>
+</dialog>
 <dialog id="team-calendar-dialog" aria-labelledby="team-calendar-heading"><form id="team-calendar-form"><h2 id="team-calendar-heading">Fecha del Día 1</h2><p class="muted">El Día 2 será al día siguiente y así sucesivamente. No se cambian los horarios ni las lecturas.</p><label>Fecha inicial del ensayo<input type="date" id="team-start-date" min="1900-01-01" max="9997-01-01" required></label><p id="team-date-preview" class="muted"></p><p id="team-calendar-status" role="status"></p><div class="cluster"><button type="button" id="team-calendar-close">Cancelar</button><button type="submit" class="primary" id="team-calendar-save">Guardar fecha</button></div></form></dialog>
 <dialog id="sim-guide-dialog" aria-labelledby="sim-guide-title">
  <div class="sim-guide-head"><span id="sim-guide-progress"></span><button id="sim-guide-close" type="button">Cerrar guía</button></div>
@@ -1288,9 +1307,11 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
  <div class="sim-guide-actions"><button id="sim-guide-prev" type="button">Anterior</button><button id="sim-guide-next" type="button" class="primary">Siguiente</button></div>
 </dialog>
 <script src="./conteo-maceta.js?v=1"></script>
+<script src="revisar-ronda.js?v=1"></script>
 <script>
 (()=>{'use strict';
 const potCounts=window.MambrinPotCounts;
+const roundReview=window.MambrinRoundReview;
 const embedded=false;
 const $=id=>document.getElementById(id), oldKey='mambrincidex-v2-simulacion-unica', key=oldKey+(embedded?':equipo':':visita'), bytxt={alive:'Vivo',dead:'Muerto',missing:'No encontrado',on:'En planta',off:'Fuera',unknown:'No anotada'};
 const defaults=()=>({t:[{id:'t0',name:'Testigo'},...[1,2,3,4].map(i=>({id:'t'+i,name:'Insecticida '+i}))],r:[]});
@@ -1471,7 +1492,7 @@ function syncCaptureLock(){
  $('team-lock').disabled=entry;
  $('treatment-admin').hidden=!!catalog&&!isScopeAdmin||active;
 }
-function clearDraft(){dropReservation();editing='';bugs=blank();potDraft=potCounts.empty();captureMode='count';current=0;$('nota').value='';paintBugs()}
+function clearDraft(){dropReservation();editing='';$('correction-reason-wrap').hidden=true;$('correction-reason').value='';bugs=blank();potDraft=potCounts.empty();captureMode='count';current=0;$('nota').value='';paintBugs()}
 function paintRoundProgress(){
  const label=$('round-pending-label'),summary=$('round-pending-summary'),list=$('round-pending-list');
  const candidate={day:Number($('day').value),hour:$('hour').value};
@@ -1482,19 +1503,39 @@ function paintRoundProgress(){
   setText(label,'El avance se calcula con las lecturas guardadas de esa ronda.');
   list.replaceChildren();return;
  }
- const saved=new Map();
- for(const r of db.r){
-  if(slot(r)!==slot(at)||!Number.isInteger(r.p)||r.p<1||r.p>5)continue;
-  if(!saved.has(r.t))saved.set(r.t,new Set());saved.get(r.t).add(r.p);
- }
- const pots=[1,2,3,4,5],total=pots.length*db.t.length;
- const pending=orderedTreatments().map(t=>({t,p:pots.filter(n=>!saved.get(t.id)?.has(n))})).filter(x=>x.p.length);
- const missing=pending.reduce((acc,x)=>acc+x.p.length,0);
- setText(summary,missing?(missing===1?'Falta ':'Faltan ')+missing+' de '+total+' macetas · '+pending.length+(pending.length===1?' tratamiento pendiente':' tratamientos pendientes'):'Ronda completa · '+total+' de '+total+' macetas');
- setText(label,momentText(at)+(missing?' · Solo lecturas guardadas cuentan como hechas.':' · No quedan insecticidas ni testigos pendientes.'));
- list.replaceChildren(...pending.map(({t,p})=>{
-  const li=el('li');li.append(el('strong',treatmentLabel(t.id)),el('small',p.length===1?'Maceta '+p[0]:'Macetas '+p.join(', ')));return li;
+ const report=roundSnapshot(at);
+ const unfinished=report.total-report.saved;
+ const pending=report.groups.filter(x=>x.pending.length||x.missing.length||x.conflicts.length);
+ setText(summary,unfinished?(unfinished===1?'Falta ':'Faltan ')+unfinished+' de '+report.total+' macetas · '+pending.length+(pending.length===1?' tratamiento pendiente':' tratamientos pendientes'):report.conflicts?'Ronda guardada · '+report.conflicts+(report.conflicts===1?' conflicto para revisar':' conflictos para revisar'):'Ronda completa · '+report.saved+' de '+report.total+' macetas');
+ setText(label,momentText(at)+' · '+report.saved+' guardadas · '+report.pending+' por sincronizar · '+report.missing+' sin cargar'+(report.conflicts?' · '+report.conflicts+(report.conflicts===1?' conflicto para revisar':' conflictos para revisar'):''));
+ list.replaceChildren(...pending.map(x=>{
+  const li=el('li');li.append(el('strong',treatmentLabel(x.id)),el('small',roundGroupText(x)));return li;
  }));
+ if($('round-review').open)paintRoundReview();
+}
+function roundCandidate(){
+ const at={day:Number($('day').value),hour:$('hour').value};
+ return step===0?(simClock.some(r=>r.day===at.day&&r.hour===at.hour)?at:null):session;
+}
+function roundSnapshot(at){
+ const queued=at.day==null?[]:[];
+ return roundReview.review(orderedTreatments(),db.r,queued,r=>slot(r)===slot(at));
+}
+function roundGroupText(x){
+ return [x.missing.length?'Sin cargar: maceta'+(x.missing.length>1?'s ':' ')+x.missing.join(', '):'',
+  x.pending.length?'Por sincronizar: '+x.pending.join(', '):'',
+  x.conflicts.length?'Revisar conflicto: '+x.conflicts.join(', '):''].filter(Boolean).join(' · ');
+}
+function paintRoundReview(){
+ const at=roundCandidate();
+ $('round-review-when').textContent=at?momentText(at):'Sin una ronda seleccionada.';
+ const report=at?roundSnapshot(at):null;
+ const unresolved=!!report&&(report.total!==report.saved||report.conflicts>0);
+ const counts=report?report.saved+' de '+report.total+' guardadas · '+report.pending+' por sincronizar · '+report.missing+' sin cargar'+(report.conflicts?' · '+report.conflicts+(report.conflicts===1?' conflicto para revisar':' conflictos para revisar'):''):'Elegí el día y la hora para revisar el avance.';
+ $('round-review-counts').textContent=counts;
+ $('round-review-missing').replaceChildren(...(report?.groups||[]).filter(x=>roundGroupText(x)).map(x=>el('li',treatmentLabel(x.id)+' · '+roundGroupText(x))));
+ $('round-review-finish').textContent=unresolved?'Salir y dejar pendientes':'Salir de la toma';
+ $('round-review-status').textContent='Simulación: las lecturas se guardan en este navegador, sin subirlas al ensayo real.'+' Salir no bloquea la ronda ni borra lecturas.';
 }
 function stage(n){step=n;$('round-pending').open=false;paintRoundProgress();
  for(let k=0;k<4;k++){$('p'+k).hidden=n!==k;const b=$('s'+k);b.setAttribute('aria-pressed',String(n===k));if(n===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.disabled=(k===1&&!session)||(k===2&&(!session||!treatment))||(k===3&&(!session||!treatment||!pot))}
@@ -1610,7 +1651,7 @@ function historyRow(r){
  const c=count(r.b),a=el('article');a.className='pr-row';const title=el('p',momentText(r)+' · '+authorLabel(r));title.className='pr-title';
  const numbers=el('div');numbers.className='ledger-badges';numbers.append(...totalsPills(c));
  const loc=el('p',c.on+' en planta · '+c.off+' fuera'+(c.unknown?' · '+c.unknown+' sin ubicación':''));loc.className='pr-loc';a.append(title,numbers,loc);
- if(r.note){const note=el('p','Nota: '+r.note);note.className='pr-note';a.append(note)}
+ if(roundReview.decodeReason(r).note){const note=el('p','Nota: '+roundReview.decodeReason(r).note);note.className='pr-note';a.append(note)}
  return a;
 }
 function paintHistory(){
@@ -1655,8 +1696,9 @@ function showReading(r){
  const list=potCounts.isAggregate(r.b)?el('p','Conteo por maceta, sin identificación individual.'):el('ul');
  if(!potCounts.isAggregate(r.b))r.b.forEach((x,j)=>list.append(el('li','Insecto '+(j+1)+': '+one(x))));
  const loc=el('p','En planta: '+c.on+' · Fuera: '+c.off+' · Ubicación no anotada: '+c.unknown);
- const stamp=el('p','Registró: '+authorLabel(r)+' · '+new Date(r.date).toLocaleString('es-AR')+(r.edited_by?' · Última edición: '+r.edited_by:''));stamp.className='muted';b.replaceChildren(when,totals,loc,list,stamp);
- if(r.note){const note=el('p',r.note);note.className='note-text';b.append(el('h3','Nota'),note)}
+ const audit=roundReview.decodeReason(r);
+ const stamp=el('p','Registró: '+authorLabel(r)+' · '+new Date(r.date).toLocaleString('es-AR')+(r.edited_by?' · Última edición: '+r.edited_by:''));stamp.className='muted';b.replaceChildren(when,totals,loc,list,stamp);if(audit.reason)b.append(el('p','Motivo de la última corrección: '+audit.reason));
+ if(audit.note){const note=el('p',audit.note);note.className='note-text';b.append(el('h3','Nota'),note)}
  b.append(readingActions(r,false));d.showModal();
 }
 
@@ -1682,12 +1724,42 @@ function summarizeMamStats(rows){
  const summary=[...groups.values()].sort((a,b)=>a.minute-b.minute||a.label.localeCompare(b.label,'es')).map(g=>{
   const seen=g.alive+g.dead;return {...g,pots:g.pots.size,seen,pct:seen===0?null:100*g.dead/seen};
  });
- const labels=new Map(db.t.map(t=>[t.id,t.name]));
+ const labels=new Map(orderedTreatments().map(t=>[t.id,treatmentLabel(t.id)]));
  for(const g of summary)if(!labels.has(g.id))labels.set(g.id,g.label);
- return {rounds,summary,labels,data,excluded:rows.length-chosen.length,scale};
+ const controlId=orderedTreatments().find(isControlTreatment)?.id??null;
+ return {rounds,summary,labels,controlId,data,excluded:rows.length-chosen.length,scale};
 }
 const statsPalette=['#e5edf0','#c7f273','#82d7ff','#f9bd69','#e8a2dd','#85e9ca','#fc9990','#d5b3fc','#f2df5f','#f6a45e','#b1c6ff','#73be99','#e7a57f','#b8a9ef','#a5d7ed'];
 const statsFmt=new Intl.NumberFormat('es-AR',{maximumFractionDigits:2});
+function statsPoint(g,when,label){
+ if(!g)return label+' · '+when+' · Sin lectura';
+ const rate=g.pct===null?'mortalidad no calculable':statsFmt.format(g.pct)+'% entre encontrados';
+ return label+' · '+when+' · '+g.pots+'/5 macetas · '+g.dead+' muertos confirmados · '+g.alive+' vivos · '+g.missing+' no encontrados · '+rate;
+}
+function setStatsOptions(select,options,fallback){
+ const last=select.selectedIndex>=0?select.value:null;
+ // Don't reset an open dropdown during background refresh if its options are unchanged.
+ if(options.length!==select.options.length||options.some(([v,l],i)=>select.options[i].value!==String(v)||select.options[i].text!==l)){
+  select.replaceChildren(...options.map(([value,label])=>{const option=el('option',label);option.value=String(value);return option}));
+ }
+ select.value=options.some(([v])=>String(v)===last)?last:String(fallback??'');
+}
+function paintStatsComparison(o){
+ const options=[...o.labels].filter(([id])=>id!==o.controlId);
+ const picked=$('stats-treatment'),r=$('stats-round');
+ const first=options.find(([id])=>o.summary.some(g=>g.id===id))?.[0]??'';
+ setStatsOptions(picked,[['','Todos los tratamientos'],...options],first);
+ setStatsOptions(r,o.rounds,o.rounds.at(-1)?.[0]);
+ const showId=id=>!picked.value||id===picked.value||id===o.controlId;
+ const labels=new Map([...o.labels].filter(([id])=>showId(id)));
+ const minute=Number(r.value),when=o.rounds.find(([t])=>t===minute)?.[1]??'';
+ const groups=o.summary.filter(g=>g.minute===minute);
+ const byId=new Map(groups.map(g=>[g.id,g]));
+ const detail=$('stats-round-detail');
+ detail.replaceChildren(...[...labels].map(([id,label])=>el('li',statsPoint(byId.get(id),when,label))));
+ if(o.controlId==null)detail.prepend(el('li','Este ensayo no tiene un Testigo identificado.'));
+ makeStatsPlot({...o,labels});
+}
 function makeStatsPlot(o){
  const svgNS='http://www.w3.org/2000/svg', svg=document.createElementNS(svgNS,'svg');
  const add=(tag,props,value,parent=svg)=>{const node=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(props))node.setAttribute(k,String(v));if(value!=null)node.textContent=value;parent.append(node);return node;};
@@ -1706,21 +1778,21 @@ function makeStatsPlot(o){
  add('text',{x:295,y:260,fill:'#d2dfd2','font-size':12,'text-anchor':'middle'},'Horas desde la primera ronda registrada');
  const legend=el('ul');legend.className='mstats-key';
  [...o.labels].forEach(([id,label],i)=>{
-  const vals=new Map(o.summary.filter(g=>g.id===id&&g.pct!==null).map(g=>[g.minute,g]));if(!vals.size)return;
-  const color=statsPalette[i%statsPalette.length];
+  const vals=new Map(o.summary.filter(g=>g.id===id&&g.pct!==null).map(g=>[g.minute,g]));
+  const isControl=id===o.controlId, color=isControl?'#e5edf0':statsPalette[1+i%(statsPalette.length-1)];
   let previous=null;
   for(const [t,when] of o.rounds){
    const g=vals.get(t);
    if(g){
-    if(previous)add('line',{x1:xx(previous.minute),x2:xx(t),y1:yy(previous.pct),y2:yy(g.pct),stroke:color,'stroke-width':2.1,...(i===0?{'stroke-dasharray':'7 4'}:{})});
+    if(previous)add('line',{x1:xx(previous.minute),x2:xx(t),y1:yy(previous.pct),y2:yy(g.pct),stroke:color,'stroke-width':2.1,...(isControl?{'stroke-dasharray':'7 4'}:{})});
     const q=add('circle',{cx:xx(t),cy:yy(g.pct),r:4,fill:color,stroke:'#151d16','stroke-width':1});
-    add('title',{},label+' · '+when+' · '+statsFmt.format(g.pct)+'% ('+g.dead+'/'+g.seen+')',q);
+    add('title',{},statsPoint(g,when,label),q);
    }
    previous=g??null;
   }
-  const item=el('li'), swatch=el('i');swatch.style.backgroundColor=color;item.append(swatch,document.createTextNode(label));legend.append(item);
+  const item=el('li'), swatch=el('i');swatch.style.backgroundColor=color;item.append(swatch,document.createTextNode(label+(isControl?' (línea punteada)':'')+(!vals.size?' · sin puntos':'')));legend.append(item);
  });
- const caption=el('figcaption','Mortalidad observada = muertos ÷ (vivos + muertos). Las rondas sin insectos encontrados quedan sin punto.');caption.className='muted';
+ const caption=el('figcaption','Mortalidad entre encontrados = muertos confirmados ÷ (vivos + muertos). Los no encontrados se informan aparte. Las rondas sin lecturas o sin insectos encontrados quedan sin punto; no equivalen a 0%.');caption.className='muted';
  $('stats-plot').replaceChildren(svg,legend,caption);
 }
 function paintMamStats(){
@@ -1730,7 +1802,7 @@ function paintMamStats(){
  $('stats-guide').textContent='Datos ficticios · todas las rondas y tratamientos, sin aplicar los filtros de la tabla.'+
   (o.excluded?' '+o.excluded+' lectura(s) sin horario comparable no entran en el gráfico.':'');
  $('stats-csv').disabled=!has;if(!has)return;
- paintSimAnalysis(o);makeStatsPlot(o);
+ paintSimAnalysis(o);paintStatsComparison(o);
  const labelByTime=new Map(o.rounds);
  $('stats-speed').replaceChildren(...[...o.labels].map(([id,label])=>{
   const first=o.summary.find(g=>g.id===id&&g.pots===5&&g.seen+g.missing===25&&g.dead>=13);
@@ -1742,6 +1814,9 @@ function paintMamStats(){
   [g.label,labelByTime.get(g.minute),g.pots+'/5',g.alive,g.dead,g.missing,g.pct===null?'Sin encontrados':statsFmt.format(g.pct)+'% ('+g.dead+'/'+g.seen+')'].forEach(v=>tr.append(el('td',v)));
   return tr;
  }));
+}
+for(const id of ['stats-treatment','stats-round']){
+ $(id).addEventListener('change',()=>{const o=summarizeMamStats(db.r);if(o.summary.length)paintStatsComparison(o)});
 }
 let ledgerStatsSelected=false;
 function syncLedgerPanels(){
@@ -1811,7 +1886,7 @@ function paintRows(){
  $('rows').replaceChildren(...(wideTable?rows:[]).map(r=>{const c=count(r.b),tr=el('tr');[momentText(r),treatmentLabel(r.t),r.p,authorLabel(r).replace('Integrante de prueba ','Perfil '),c.alive,c.dead,c.missing,c.on,c.off].forEach((v,i)=>{const td=el('td',v);if([4,5,6].includes(i))td.className=['alive-n','dead-n','missing-n'][i-4];tr.append(td)});const td=el('td');td.append(readingActions(r));tr.append(td);return tr}));
  $('ledger-cards').replaceChildren(...(!wideTable?rows:[]).map(r=>{const c=count(r.b);const a=el('article');a.className='ledger-card';const dt=el('p',momentText(r));dt.className='muted';const badges=el('div');badges.className='ledger-badges';badges.append(...totalsPills(c));const loc=el('p','Registró: '+authorLabel(r)+' · En planta: '+c.on+' · Fuera: '+c.off+(c.unknown?' · Sin ubicación: '+c.unknown:''));loc.className='muted';a.append(dt,el('h3',treatmentLabel(r.t)+' · Maceta '+r.p),badges,loc,readingActions(r));return a}));
 }
-function openRecord(x){if(catalog&&!isScopeAdmin)return;if(isScopeAdmin&&!observer){observer='Integrante de prueba 01';$('active-profile').hidden=false;$('active-name').textContent=observer;$('active-initials').textContent='P1';}revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));potDraft=potCounts.fromEntries(x.b)??potCounts.empty();captureMode=potCounts.isAggregate(x.b)?'count':'individual';current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=x.note||'';days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
+function openRecord(x){if(catalog&&!isScopeAdmin)return;if(isScopeAdmin&&!observer){observer='Integrante de prueba 01';$('active-profile').hidden=false;$('active-name').textContent=observer;$('active-initials').textContent='P1';}revisionToEdit=x.version??null;if(!observer){pendingEdit=x;show('profiles');return}editing=x.id;treatment=x.t;pot=x.p;bugs=x.b.map(b=>({...b}));potDraft=potCounts.fromEntries(x.b)??potCounts.empty();captureMode=potCounts.isAggregate(x.b)?'count':'individual';current=0;session=x.day==null?{m:x.m}:{day:x.day,hour:x.hour};$('day').value=x.day??1;$('hour').value=x.hour??'';$('nota').value=roundReview.decodeReason(x).note;$('correction-reason').value='';$('correction-reason-wrap').hidden=false;days();paintChoices();paintBugs();show('entry');stage(3);tell('Editando '+name(x.t)+' · Maceta '+x.p+'.')}
 function show(mode, returning=false){
  if(live&&!liveReady)mode='unlock';$('unlock').hidden=mode!=='unlock';$('capture').disabled=mode==='unlock';$('ledger').disabled=mode==='unlock';
  if(catalog&&liveReady&&!selectedRun&&!['studies','repetitions','unlock'].includes(mode))mode=selectedStudy?'repetitions':'studies';
@@ -1841,7 +1916,15 @@ function validate(){if(!observer)return 'Elegí quién toma la lectura.';if(!ses
 function save(){
  if(corrupt&&!live)return tell('No se puede escribir en el almacenamiento del navegador.');
  const err=validate();if(err)return tell(err);
- const row={id:editing||uid(),observer,observer_source:embedded?'equipo':'invitado',t:treatment,p:pot,...session,b:captureMode==='count'?potCounts.toEntries(potDraft):bugs.map(b=>({...b})),date:new Date().toISOString(),note:$('nota').value.trim()};
+ let note=$('nota').value.trim();
+ if(editing){
+  const reason=$('correction-reason').value.trim();
+  if(!reason||reason.length>roundReview.reasonLimit){$('correction-reason').focus();return tell('Escribí el motivo de la corrección (hasta 100 caracteres).');}
+  note=roundReview.encodeReason(note,reason);
+  const limit=captureMode==='count'?potCounts.noteLimit:350;
+  if(note.length>limit)return tell('Acortá el motivo o la nota: entre ambos superan el espacio disponible. No se guardaron.');
+ }
+ const row={id:editing||uid(),observer,observer_source:embedded?'equipo':'invitado',t:treatment,p:pot,...session,b:captureMode==='count'?potCounts.toEntries(potDraft):bugs.map(b=>({...b})),date:new Date().toISOString(),note};
  if(live){if(session.day==null)return tell('Usá una ronda con día y hora para guardar en equipo.');void saveLive(row);return;}
  try{const x=read();
  if(!x.t.some(t=>t.id===treatment))return tell('No existe ese tratamiento.');
@@ -1858,8 +1941,8 @@ function save(){
 function mutateName(add){if(catalog&&!isScopeAdmin)return;if(!add&&treatment==='sim-testigo')return tell('El testigo sin tratar es fijo.');const n=$('name').value.trim();if(!n)return tell('Escribí el nombre del insecticida.');if(!add&&(!treatment||treatment==='t0'))return tell('Elegí un insecticida para renombrar.');if(live){void liveName(add,n);return;}try{if(corrupt)throw Error();const x=read();if(x.t.some(t=>t.id!==(add?'':treatment)&&t.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))return tell('Ya hay un tratamiento con ese nombre.');const id=add?uid():treatment;if(add)x.t.push({id,name:n});else x.t.find(t=>t.id===id).name=n;persist(x);if(add&&!draft()){treatment=id;pot=0;stage(2)}$('name').value='';paintChoices();paintRows();tell('Tratamiento guardado.')}catch(e){tell('No se pudo guardar el nombre.')}}
 function csvCell(x){let s=String(x??'');if(/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function exportData(){
- const cols=[...(selectedRun?['Ensayo','Repeticion']:[]),'Tratamiento','Principio_activo','Maceta','Dia','Fecha_observacion','Hora','Tiempo_transcurrido_min_legado','Registró','Última_edición_por','Vivos','Muertos','No_encontrados','En_planta','Fuera','Ubic_no_anotada',...[1,2,3,4,5].flatMap(j=>['Insecto_'+j+'_Estado','Insecto_'+j+'_Ubicacion']),'Fecha_UTC','Nota'];
- return [cols,...visibleRows().map(r=>{const c=count(r.b);return [...(selectedRun?[selectedLabel(),selectedRun]:[]),name(r.t),db.t.find(t=>t.id===r.t)?.active||'',r.p,r.day??'',observationDate(r.day),r.hour??'',r.m??'',r.observer??'',r.edited_by??'',c.alive,c.dead,c.missing,c.on,c.off,c.unknown,...r.b.flatMap(b=>potCounts.isAggregate(r.b)?['','']:[bytxt[b.s],bytxt[b.p]||'']),r.date,r.note]})];
+ const cols=[...(selectedRun?['Ensayo','Repeticion']:[]),'Tratamiento','Principio_activo','Maceta','Dia','Fecha_observacion','Hora','Tiempo_transcurrido_min_legado','Registró','Última_edición_por','Motivo_última_edición','Vivos','Muertos','No_encontrados','En_planta','Fuera','Ubic_no_anotada',...[1,2,3,4,5].flatMap(j=>['Insecto_'+j+'_Estado','Insecto_'+j+'_Ubicacion']),'Fecha_UTC','Nota'];
+ return [cols,...visibleRows().map(r=>{const c=count(r.b);return [...(selectedRun?[selectedLabel(),selectedRun]:[]),name(r.t),db.t.find(t=>t.id===r.t)?.active||'',r.p,r.day??'',observationDate(r.day),r.hour??'',r.m??'',r.observer??'',r.edited_by??'',roundReview.decodeReason(r).reason,c.alive,c.dead,c.missing,c.on,c.off,c.unknown,...r.b.flatMap(b=>potCounts.isAggregate(r.b)?['','']:[bytxt[b.s],bytxt[b.p]||'']),r.date,roundReview.decodeReason(r).note]})];
 }
 function download(content,filename,type){filename='simulacion-'+filename;const a=el('a');const url=URL.createObjectURL(new Blob(content,{type}));a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function exportCsv(){const data=exportData();if(data.length<=1)return;download(['\ufeff'+data.map(r=>r.map(csvCell).join(';')).join('\r\n')],'mambrincidex-lecturas'+scopeSuffix()+'.csv','text/csv;charset=utf-8')}
@@ -1935,13 +2018,23 @@ function exportXlsx(){const data=exportData();if(data.length<=1)return;try{downl
   $(nextView==='saved'?'table-back':'start-data').focus();
  });
  const take=()=>{tell('');pendingEdit=null;pendingArchive=null;show('entry')};const table=()=>{tell('');pendingEdit=null;pendingArchive=null;mamStatTab(false);show('saved')};$('capture').addEventListener('click',take);$('start-data').addEventListener('click',take);$('ledger').addEventListener('click',table);$('start-table').addEventListener('click',table);
- $('capture-finish').addEventListener('click',()=>{if(view!=='entry'||busy||captureHasReading())return;tell('');show('start');$('start').scrollTop=0;$('start-data').focus({preventScroll:true});});
+ $('capture-finish').addEventListener('click',()=>{
+  if(view!=='entry'||busy||captureHasReading())return;
+  paintRoundReview();$('round-review').showModal();
+ });
+ $('round-review-back').addEventListener('click',()=>$('round-review').close());
+ $('round-review-finish').addEventListener('click',()=>{
+  if(view!=='entry'||busy||captureHasReading())return;
+  $('round-review').close();tell('');show('start');$('start').scrollTop=0;$('start-data').focus({preventScroll:true});
+ });
+ window.addEventListener('mambrin:drafts-changed',paintRoundProgress);
  $('desk-new-reading').addEventListener('click',()=>{take();if(view==='profiles')$('profile-title').focus();else if(view==='entry')$('s0').focus();});
  $('desk-export-plot').addEventListener('click',()=>{
   const rendered=$('stats-plot').querySelector('svg');if(!rendered||$('stats-content').hidden)return;
   const svg=rendered.cloneNode(true);const box=rendered.viewBox.baseVal;
   const svgNode=(tag,attrs,text)=>{const node=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));if(text)node.textContent=text;return node};
   const items=[...$('stats-plot').querySelectorAll('.mstats-key li')];
+  svg.append(svgNode('desc',{},$('stats-plot').querySelector('figcaption').textContent));
   let y=box.height+12;
   for(const item of items){
    const color=item.querySelector('i')?.style.backgroundColor||'#ddd';
