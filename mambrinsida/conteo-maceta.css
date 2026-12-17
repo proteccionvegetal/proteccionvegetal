@@ -32,3 +32,12 @@
 #work #round-pending-list li {display:grid;gap:.08rem;border-top:1px solid var(--stroke);padding:.3rem 0;color:var(--txt);font-size:.84rem;overflow-wrap:anywhere}
 #work #round-pending-list small {color:var(--muted)}
 #work #entry .time :is(#day,#hour) {min-height:48px;font-size:1rem}
+
+/* La ficha anterior no debe quedar tapada por los botones de captura ni cortarse en móvil. */
+#work #entry #p3 .capture-core {position:static}
+#work #entry #previous :is(.pr-title,.pr-loc,.pr-note) {display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#work #entry #previous .pr-loc {font-size:.79rem;line-height:1.28}
+#work #entry #previous .pr-note {white-space:pre-wrap;font-size:.79rem;line-height:1.28}
+#work #entry #previous .ledger-badges {display:flex;flex-wrap:wrap;gap:.24rem}
+#work #entry #context {white-space:normal;overflow:visible;min-width:0;line-height:1.2}
+#work #entry #context .capture-context-text {white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
