@@ -1199,6 +1199,16 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
  #work #saved #sheet-fs svg{width:16px;height:16px}
 }
 </style>
+<style id="cidex-pot-reservation">
+#work #entry #pots>button.is-claimed{
+ opacity:1!important;color:#f7dfa5!important;border-color:#ad8f56!important;
+ background:linear-gradient(180deg,#4f422c,#322b1d)!important;
+ box-shadow:inset 0 0 0 1px #e3c48031;font-variant-numeric:tabular-nums;cursor:not-allowed
+}
+#work #entry #pots .pot-claim-caption{display:block;font-size:clamp(.49rem,2.05vw,.64rem);line-height:1.04;white-space:nowrap;}
+#pot-claim-explain{font-size:.74rem;color:#e3c895;line-height:1.2}
+#work #entry #pot-release{font-size:.75rem;min-height:33px;padding:.23rem .52rem}
+</style>
 </head><body>
 <dialog id="mam-intro" aria-label="Presentación de MambrinCidex"><div class="mi-depth" aria-hidden="true"></div><div class="mi-stage" tabindex="-1" autofocus><p class="mi-name mf-word" aria-label="MambrinCidex"><svg class="brand-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false"><defs><linearGradient id="mam-intro-lime" x2=".7" y2="1"><stop stop-color="#ddff75"/><stop offset=".52" stop-color="#a4ee42"/><stop offset="1" stop-color="#43c95f"/></linearGradient></defs><g class="mi-solid"><path fill="url(#mam-intro-lime)" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path fill="#5eda63" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path fill="none" stroke="#edffb1" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.1" d="M46 22c3.4-3.7 7.7-6.8 11.3-8.7"/></g><g class="mi-outline"><path pathLength="100" class="mi-trace" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/><path pathLength="100" class="mi-spark" d="M5 49c1.3-13.2 4-24.1 8.2-31.7 3.7-6.7 9.2-6.5 13.1-.4l7.3 11.6 8.8-10.7c5.7-6.8 11.3-9.9 18.6-10.7-1.3 8.1-5.7 15.1-12.6 21.7L32.3 44 20.2 25.6l-2.4 14.2C16.7 46.4 12.8 49.4 5 49Z"/></g><g class="mi-outline mi-secondary"><path pathLength="100" class="mi-trace" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/><path pathLength="100" class="mi-spark" d="M38.9 50.7c1.5-7.8 7.5-14.5 15.3-19.3l-2 11.3c-1.3 7-5.6 11.1-14.4 12.4Z"/></g></svg><span class="mf-name-window" aria-hidden="true"><span class="mf-name-rail"><span class="mf-core">ambrin</span><span class="mf-tail-window"><span class="mf-tail">Cidex</span></span></span></span></p></div></dialog>
 
@@ -1212,10 +1222,10 @@ body:has(#mam-intro[open]) .mh-glint,body:has(#mam-intro[open]) .mh-word *{anima
 <h2 id="rep-title">Elegí la repetición</h2><div class="cluster" id="rep-options"></div>
 <div class="cluster"><button id="rep-back" type="button">← Ensayos</button><button id="rep-add" type="button" hidden>Agregar repetición</button></div>
 </section><section id="start" class="card-start" aria-label="Inicio"><div id="run-toolbar" class="cluster" hidden><span id="run-label" class="statpill"></span><div class="desk-only desk-run-caption"><small>Ensayo activo</small><strong id="desk-trial-name"></strong></div><button id="change-run" type="button" hidden>Cambiar repetición</button><span class="desk-only" id="desk-run-number"></span></div><div class="sim-tools" aria-label="Configuración de la prueba"><div class="sim-quick"><button type="button" id="sim-guide-open">Guía de práctica</button><button type="button" id="sim-app-full" aria-pressed="false">Pantalla completa</button></div><button type="button" id="sim-reset">Recargar datos simulados</button><button type="button" id="sim-empty">Empezar con planilla vacía</button><span class="statpill">Testigo sin tratar incluido</span></div><div class="field-hero"><figure class="cidex-pot-showcase"><picture class="cidex-pot-shadow" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img src="./media/maceta-loop.webp?v=3" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="./media/maceta-vertical.webp"><img class="cidex-pot-photo" src="./media/maceta-loop.webp?v=3" alt="Maceta naranja del ensayo girando, con su cámara de vasos transparentes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./media/maceta-vertical.webp'" width="144" height="378"></picture><span class="cidex-pot-glint" aria-hidden="true"></span></figure><div class="field-copy"><span class="eyebrow">DalbuTrack / Insecticidas</span><h2>Registro de datos</h2><p>Prueba aislada · Maíz V2 · 14 tratamientos + testigo sin tratar · 13 rondas. Todos los datos son ficticios.</p><div class="team-calendar-line" id="team-calendar-line" hidden><span id="team-calendar-label"></span><button type="button" id="team-calendar-open" hidden>Elegir fecha inicial</button></div></div></div><div class="score-strip" aria-label="Resumen de la tabla"><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-readings">0</span></span><span>Lecturas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-pots">0</span></span><span>Macetas</span></div><div class="score"><span class="score-ring"><span class="hmi-readout" id="score-rounds">0</span></span><span>Rondas</span></div></div><div class="menu-tiles"><button type="button" id="start-data"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h6m-9 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 3h8v5H8zM9 15h7m-3.5-3.5v7"/></svg></span><span class="action-copy"><strong>Toma de datos</strong><small>Elegí tu perfil y cargá una lectura</small></span></button><button type="button" id="start-table"><span class="action-icon"><svg  viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18M9 7v10m6-10v10"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span><span class="action-copy"><strong>Lecturas y análisis</strong><small>Planillas, gráficos y descargas</small></span></button></div></section><section class="card-start" id="profile-page" hidden aria-labelledby="profile-title"><div class="card"><span class="eyebrow">Toma de datos · Equipo</span><h2 id="profile-title" tabindex="-1">Elegí quién toma la lectura</h2><p class="muted" id="profile-msg" role="status"></p><div class="profile-status-key" aria-label="Estado de conexión"><span><i class="profile-dot online" aria-hidden="true"></i>Conectado</span><span><i class="profile-dot offline" aria-hidden="true"></i>Desconectado</span><span><i class="profile-dot" aria-hidden="true"></i>Sin verificar</span></div><div id="profile-list" role="group" tabindex="0" aria-label="Lista de perfiles"></div><p id="profile-total" class="muted profile-total"></p><div class="profile-actions"><button type="button" id="profile-back">← Volver</button></div></div></section><section id="entry" hidden aria-label="Cargar lectura">
-<div class="msteps"><button type="button" id="s0" aria-controls="p0"><span class="capture-step-num" aria-hidden="true">1</span><span>Día y hora</span></button><button type="button" id="s1" aria-controls="p1" class="capture-step-long"><span class="capture-step-num" aria-hidden="true">2</span><span>Tratamiento</span></button><button type="button" id="s2" aria-controls="p2"><span class="capture-step-num" aria-hidden="true">3</span><span>Maceta</span></button><button type="button" id="s3" aria-controls="p3"><span class="capture-step-num" aria-hidden="true">4</span><span>Insectos</span></button></div><div class="capture-context-bar"><p class="muted" id="context"><span class="capture-context-text" id="capture-context-text"></span></p><button id="capture-finish" type="button" hidden>Terminar toma</button></div>
+<div class="msteps"><button type="button" id="s0" aria-controls="p0"><span class="capture-step-num" aria-hidden="true">1</span><span>Día y hora</span></button><button type="button" id="s1" aria-controls="p1" class="capture-step-long"><span class="capture-step-num" aria-hidden="true">2</span><span>Tratamiento</span></button><button type="button" id="s2" aria-controls="p2"><span class="capture-step-num" aria-hidden="true">3</span><span>Maceta</span></button><button type="button" id="s3" aria-controls="p3"><span class="capture-step-num" aria-hidden="true">4</span><span>Insectos</span></button></div><div class="capture-context-bar"><p class="muted" id="context"><span class="capture-context-text" id="capture-context-text"></span></p><button id="capture-finish" type="button" hidden>Terminar toma</button><button id="pot-release" type="button" hidden>Liberar maceta</button></div>
 <section class="card pane" id="p0"><h2>1. Día y hora de observación</h2><div class="cluster" id="days"></div><div class="time"><label>Día del ensayo<input type="number" id="day" min="1" max="999" value="1" inputmode="numeric"></label><label>Hora<input type="time" id="hour" step="60"></label><button class="primary" id="next">Elegir tratamiento</button></div><p id="capture-calendar" class="muted" aria-live="polite"></p><div class="cluster" id="sim-hours" aria-label="Horas programadas"></div><p id="sim-guide-entry-hint">Para empezar, elegí un día y tocá una hora disponible.</p></section>
 <section class="card pane" id="p1" hidden><h2>2. Elegí insecticida o testigo</h2><div class="cluster" id="treatments"></div><details id="treatment-admin"><summary>Editar o agregar insecticida</summary><div class="formrow"><label>Nombre<input id="name" maxlength="45"></label><button id="rename">Renombrar elegido</button><button id="add">Agregar</button></div></details></section>
-<section class="card pane" id="p2" hidden><h2>3. Elegí la maceta</h2><div class="pots" id="pots"></div><p class="muted" id="pot-recorded-help">✓ Ya registrada en esta ronda. Las correcciones autorizadas se hacen desde Tabla.</p></section>
+<section class="card pane" id="p2" hidden><h2>3. Elegí la maceta</h2><div class="pots" id="pots"></div><p id="pot-claim-explain" hidden>En carga: otra persona está registrando esa maceta para esta ronda.</p><p class="muted" id="pot-recorded-help">✓ Ya registrada en esta ronda. Las correcciones autorizadas se hacen desde Tabla.</p></section>
 <section class="card pane" id="p3" hidden><div class="capture-core"><h2>4. Insectos</h2><div class="pots" id="progress"></div><div id="insects" class="insects"></div></div><section id="previous" aria-labelledby="prev-title"><h3 id="prev-title">Lectura anterior de esta maceta</h3><div id="prev-latest"></div><details id="prev-more" hidden><summary id="prev-toggle">Ver historial</summary><div id="prev-rows"></div></details></section><details><summary>Nota opcional</summary><label>Observaciones<textarea id="nota" maxlength="350"></textarea></label></details></section>
 <div class="bar" id="savebar"><div class="wrap"><div class="counts" id="counts" aria-label="Resumen"></div><button id="save" class="primary">Guardar lectura</button></div></div></section>
 <section id="saved" class="card" hidden aria-labelledby="table-title">
@@ -1377,24 +1387,58 @@ function paintCaptureCalendar(){
 }
 const momentText=x=>x.day==null?time(x.m)+' (transcurrido)':calendarDayLabel(x.day)+' · '+x.hour;
 const done=x=>!!x.s&&(x.s==='missing'||!!x.p);
+let potReservation=null,potPending=false,potBusy=new Set(),potSyncing=false,potTransport='unknown';
+const claimKey=x=>x?JSON.stringify([x.t,x.day,x.hour,x.p||0]):'';
+function scopePot(n=0){return session?.day&&session.hour&&treatment?{t:treatment,p:n,day:session.day,hour:session.hour}:null}
+function dropReservation(){
+ const old=potReservation;potReservation=null;if(old)void leaseAPI('release',old).catch(()=>{});
+}
+async function syncPotReservations(){
+ const at=scopePot();if(!at||view!=='entry'||potSyncing||potTransport==='legacy')return;
+ potSyncing=true;const authEpoch=epoch;
+ try{
+  const result=await leaseAPI('list',{...at,renew:claimKey(at)===claimKey(potReservation&&{...potReservation,p:0})?potReservation.p:null});
+  if(authEpoch!==epoch||claimKey(at)!==claimKey(scopePot())||view!=='entry')return;
+  const next=new Set(result.busy||[]);
+  if(next.size!==potBusy.size||[...next].some(i=>!potBusy.has(i))){potBusy=next;paintPots();}
+ }catch{}finally{potSyncing=false}
+}
+async function pickPot(n){
+ if(potPending||busy||editing)return;
+ const at=scopePot(n);if(!at)return;
+ if(claimKey(at)===claimKey(potReservation)){stage(3);return;}
+ if(draft()&&!window.confirm('¿Descartar la lectura sin guardar para cambiar de maceta?'))return;
+ potPending=true;paintPots();const own=epoch;
+ try{
+  const result=await leaseAPI('claim',at);
+  if(epoch!==own||view!=='entry'||claimKey(at)!==claimKey(scopePot(n))){if(result.status==='claimed')void leaseAPI('release',at).catch(()=>{});return;}
+  if(result.status==='busy'){potBusy.add(n);tell('Otra persona está cargando esta maceta en esta ronda. Elegí otra.');return;}
+  if(result.status==='saved'){tell('Esta maceta ya se guardó. Consultala desde Tabla.');void refresh(true).catch(()=>{});return;}
+  if(!['claimed','legacy'].includes(result.status))throw Error('No se confirmó la reserva.');
+  clearDraft();potReservation=result.status==='claimed'?at:null;
+  pot=n;paintBugs();tell('');stage(3);
+ }catch(e){tell(e.message||'No se pudo reservar la maceta. Volvé a intentar.');}
+ finally{potPending=false;paintPots();syncCaptureLock();}
+}
+setInterval(()=>{if(!document.hidden&&!busy)void syncPotReservations()},4500);
 const draft=()=>editing||bugs.some(b=>b.s)||$('nota').value.trim();
 const captureHasReading=()=>view==='entry'&&!!(editing||(session&&treatment&&pot)||draft());
 function syncCaptureLock(){
  const entry=view==='entry',active=captureHasReading();
- $('capture-finish').hidden=!entry||active;
+ $('capture-finish').hidden=!entry||active;$('pot-release').hidden=!entry||!potReservation||!!editing;
  $('active-profile').disabled=entry;
  $('team-lock').disabled=entry;
  $('treatment-admin').hidden=!!catalog&&!isScopeAdmin||active;
 }
-function clearDraft(){editing='';bugs=blank();current=0;$('nota').value='';paintBugs()}
+function clearDraft(){dropReservation();editing='';bugs=blank();current=0;$('nota').value='';paintBugs()}
 function stage(n){step=n;
  for(let k=0;k<4;k++){$('p'+k).hidden=n!==k;const b=$('s'+k);b.setAttribute('aria-pressed',String(n===k));if(n===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.disabled=(k===1&&!session)||(k===2&&(!session||!treatment))||(k===3&&(!session||!treatment||!pot))}
  $('savebar').hidden=n!==3;syncCaptureLock();if(n===3)paintHistory();$('capture-context-text').textContent=[session?momentText(session):'',treatment?name(treatment):'',pot?'Maceta '+pot:''].filter(Boolean).join('  /  ')||'Nueva ronda';
 }
-function chooseTime(){const d=$('day').value,h=$('hour').value;
+function chooseTime(){if(potPending)return;const d=$('day').value,h=$('hour').value;
  if(!/^[0-9]{1,3}$/.test(d)||Number(d)<1||!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(h)){tell('Elegí un día y una hora válidos.');return}
  if(!simClock.some(k=>k.day===Number(d)&&k.hour===h)){tell('Elegí un horario del calendario de prueba.');return;}
- const next={day:Number(d),hour:h};if(!session||slot(next)!==slot(session)){if(draft()&&!window.confirm('¿Descartar la lectura sin guardar para cambiar de horario?'))return;clearDraft();session=next;treatment='';pot=0;}
+ const next={day:Number(d),hour:h};if(!session||slot(next)!==slot(session)){if(draft()&&!window.confirm('¿Descartar la lectura sin guardar para cambiar de horario?'))return;clearDraft();potBusy.clear();session=next;treatment='';pot=0;}
  tell('');paintChoices();stage(1);
 }
 function days(){
@@ -1410,20 +1454,32 @@ function advance(from){const i=bugs.findIndex((b,n)=>n>from&&!done(b)), any=bugs
 const time=m=>m===0?'0 h':(m>=60?Math.floor(m/60)+' h':'')+(m%60?(m>=60?' ':'')+m%60+' min':'');
 function count(v){return {alive:v.filter(x=>x.s==='alive').length,dead:v.filter(x=>x.s==='dead').length,missing:v.filter(x=>x.s==='missing').length,on:v.filter(x=>x.p==='on').length,off:v.filter(x=>x.p==='off').length,unknown:v.filter(x=>x.p==='unknown').length}}
 function updateCounts(){const c=count(bugs);$('counts').replaceChildren(...[c.alive+' vivos',c.dead+' muertos',c.missing+' no encontrados'].map(x=>el('span',x)))}
-function select(t,p,n){if((t!==treatment||p!==pot)&&draft()){if(!window.confirm('¿Descartar la lectura sin guardar para cambiar la selección?'))return;clearDraft()}
- treatment=t;pot=p;paintChoices();paintBugs();tell('');stage(n)
+function select(t,p,n){if(potPending)return;if((t!==treatment||p!==pot)&&draft()){if(!window.confirm('¿Descartar la lectura sin guardar para cambiar la selección?'))return;clearDraft()}
+ if(t!==treatment||p!==pot){dropReservation();potBusy.clear();}
+ treatment=t;pot=p;paintChoices();paintBugs();tell('');stage(n);void syncPotReservations()
 }
 function paintChoices(){
  $('treatments').replaceChildren(...db.t.map(t=>btn(t.name,()=>select(t.id,t.id===treatment?pot:0,2),treatment===t.id)));
- $('pots').replaceChildren(...[1,2,3,4,5].map(n=>{
-  const saved=session&&db.r.some(r=>krecord(r)===keyOf(treatment,n,slot(session)));
-  const b=btn(n+(saved?' ✓':''),()=>{if(!saved)select(treatment,n,3)},pot===n);
-  b.disabled=!!saved;
-  if(saved){b.classList.add('is-recorded');b.title='Lectura guardada. Solo se puede modificar desde Tabla.';}
-  b.setAttribute('aria-label','Maceta '+n+(saved?', lectura guardada y bloqueada en captura':''));return b;
- }));
+ paintPots();
  const f=$('filter').value;const o=(value,text)=>{const a=el('option',text);a.value=value;return a};$('filter').replaceChildren(o('','Todos'),...db.t.map(t=>o(t.id,t.name)));$('filter').value=f;
 }
+function paintPots(){
+ $('pot-claim-explain').hidden=!potBusy.size;
+ $('pots').replaceChildren(...[1,2,3,4,5].map(n=>{
+  const saved=session&&db.r.some(r=>krecord(r)===keyOf(treatment,n,slot(session)));
+  const reserved=!saved&&potBusy.has(n);
+  const b=btn(n+(saved?' ✓':''),()=>void pickPot(n),pot===n);
+  b.disabled=!!(saved||reserved||potPending);
+  if(saved){b.classList.add('is-recorded');b.title='Lectura guardada. Solo se puede modificar desde Tabla.';}
+  if(reserved){b.classList.add('is-claimed');b.title='Otra persona está cargando esta maceta en esta ronda.';const status=el('small','En carga');status.className='pot-claim-caption';b.append(status);}
+  b.setAttribute('aria-label','Maceta '+n+(saved?', lectura guardada y bloqueada en captura':reserved?', en carga por otra persona':''));return b;
+ }));
+}
+$('pot-release').addEventListener('click',()=>{
+ if(view!=='entry'||busy||potPending||!potReservation)return;
+ if(draft()&&!window.confirm('¿Descartar lo ingresado y liberar la maceta?'))return;
+ clearDraft();pot=0;paintPots();stage(2);tell('Maceta liberada.');
+});
 function paintBug(row,n){const x=bugs[n];row.textContent='';
  const label=el('div','Insecto '+(n+1));label.className='buglegend';row.append(label);
  const ss=el('div');ss.className='choices';ss.setAttribute('role','group');ss.setAttribute('aria-label','Estado del insecto '+(n+1));
@@ -1850,7 +1906,7 @@ async function rpc(fn,args){
  if(!catalog||!selectedRun||!ops[fn])throw Error('Elegí una repetición.');
  return fn==='mam_sync'?teamStatus('read',args):experiment(ops[fn],{study:selectedStudy,n:selectedRun,...args});
 }
-function lock(){epoch++;catalog=null;selectedStudy='';selectedRun=0;adminTicket='';isScopeAdmin=false;clearTeamUI();liveReady=false;livePin='';rev=-1;observer='';roster=[];pendingArchive=null;pendingEdit=null;db={t:[],r:[]};clearDraft();treatment='';pot=0;session=null;step=0;try{sessionStorage.removeItem(teamKey+':pin')}catch{}$('team-pin').value='';$('active-profile').hidden=true;$('team-lock').hidden=true;updateRemember();setNet('Sin conexión al equipo');show('unlock')}
+function lock(){dropReservation();potBusy.clear();epoch++;catalog=null;selectedStudy='';selectedRun=0;adminTicket='';isScopeAdmin=false;clearTeamUI();liveReady=false;livePin='';rev=-1;observer='';roster=[];pendingArchive=null;pendingEdit=null;db={t:[],r:[]};clearDraft();treatment='';pot=0;session=null;step=0;try{sessionStorage.removeItem(teamKey+':pin')}catch{}$('team-pin').value='';$('active-profile').hidden=true;$('team-lock').hidden=true;updateRemember();setNet('Sin conexión al equipo');show('unlock')}
 async function refresh(force=false){
  if((!livePin&&!adminTicket)||(catalog&&!selectedRun)||syncing)return;syncing=true;const own=epoch;
  try{
@@ -1919,11 +1975,55 @@ try{
   }
  }
 }catch{}
-function persistSim(){
- try{localStorage.setItem(simStorageKey,JSON.stringify({data:sandboxData,options:simOptions}));}catch{}
+let knownSimRaw;try{knownSimRaw=localStorage.getItem(simStorageKey)}catch{}
+function readSimExternal(){
+ try{const raw=localStorage.getItem(simStorageKey);if(!raw||raw===knownSimRaw)return;
+ const state=JSON.parse(raw);if(!Array.isArray(state?.data?.r)||!Array.isArray(state?.data?.t)||!Array.isArray(state?.data?.profiles))return;
+ knownSimRaw=raw;simOptions={empty:state.options?.empty===true};sandboxData=extendSimCatalog(state.data,simOptions.empty);
+ }catch{}
 }
+function persistSim(){
+ try{const raw=JSON.stringify({data:sandboxData,options:simOptions});localStorage.setItem(simStorageKey,raw);knownSimRaw=raw;}catch{}
+}
+window.addEventListener('storage',e=>{if(e.key===simStorageKey){readSimExternal();void refresh(true).catch(()=>{})}});
 function simFailure(message,code){const e=Error(message);e.code=code;throw e;}
+const simClaimPrefix=key+':maceta:';
+let releaseSimClaim=null;
+const simMutex=simStorageKey+':escritura';
+async function leaseAPI(op,args){
+ if(!navigator.locks){potTransport='legacy';return {status:'legacy',busy:[]};}
+ const wanted=(p)=>simClaimPrefix+claimKey({...args,p});
+ if(op==='list'){
+  const state=await navigator.locks.query();
+  const busy=[];for(let p=1;p<=5;p++){const name=wanted(p);if(state.held.some(x=>x.name===name)&&releaseSimClaim?.name!==name)busy.push(p)}
+  return {busy};
+ }
+ const name=wanted(args.p);
+ if(op==='release'){if(releaseSimClaim?.name===name){releaseSimClaim.release();releaseSimClaim=null;}return {released:true};}
+ if(releaseSimClaim?.name===name)return {status:'claimed'};
+ return new Promise((resolve,reject)=>{
+  navigator.locks.request(name,{ifAvailable:true},lock=>{
+   if(!lock){resolve({status:'busy'});return;}
+   readSimExternal();
+   if(sandboxData.r.some(x=>krecord(x)===keyOf(args.t,args.p,slot(args)))){resolve({status:'saved'});return;}
+   const previous=releaseSimClaim;
+   if(previous)previous.release();
+   return new Promise(release=>{
+     releaseSimClaim={name,release};resolve({status:'claimed'});
+   });
+  }).catch(reject);
+ });
+}
+window.addEventListener('pagehide',()=>{if(releaseSimClaim){releaseSimClaim.release();releaseSimClaim=null;potReservation=null;}});
+window.addEventListener('pageshow',e=>{
+ if(e.persisted&&view==='entry'&&step===3&&!editing&&pot)tell('Volvé a elegir la maceta antes de guardar.');
+});
 async function experiment(op,body={}){
+ if(['save','edit','archive','treatment'].includes(op)&&navigator.locks)
+  return navigator.locks.request(simMutex,()=>{readSimExternal();return simExperiment(op,body)});
+ return simExperiment(op,body);
+}
+async function simExperiment(op,body={}){
  const clone=structuredClone;
  if(op==='catalog')return {admin:true,studies:[{id:'simulacion-v2',label:'Prueba aislada · Maíz V2',repetitions:[99]}]};
  if(body.study!=='simulacion-v2'||body.n!==99)simFailure('No existe esa repetición de prueba.','28000');
@@ -2096,7 +2196,7 @@ async function changeRepetitions(op,n){
 }
 async function loadRepetition(n){
  if(busy||syncing)return;
- busy=true;epoch++;selectedRun=n;rev=-1;observer='';clearTeamUI();
+ dropReservation();potBusy.clear();busy=true;epoch++;selectedRun=n;rev=-1;observer='';clearTeamUI();
  clearDraft();session=null;treatment='';pot=0;step=0;
  try{await refresh(true);if(rev<0)throw Error('No se pudieron cargar las lecturas.');
   const direct=new URLSearchParams(location.search).get('vista');
@@ -2114,7 +2214,7 @@ $('rep-add').addEventListener('click',()=>void changeRepetitions('rep_add'));
 $('change-run').addEventListener('click',()=>{
  if(desktopAnalysis.matches)return;
  if(busy||syncing||draft()&&!window.confirm('¿Descartar la lectura sin guardar para cambiar de repetición?'))return;
- epoch++;selectedRun=0;rev=-1;observer='';clearTeamUI();$('active-profile').hidden=true;
+ dropReservation();potBusy.clear();epoch++;selectedRun=0;rev=-1;observer='';clearTeamUI();$('active-profile').hidden=true;
  pendingEdit=null;pendingArchive=null;clearDraft();db={t:[],r:[]};roster=[];show('repetitions');
 });
 function openingScope(){
@@ -2142,6 +2242,7 @@ async function saveLive(row){
  if(busy||!liveReady){tell('La tabla compartida no está disponible. No se guardó.');return}
  busy=true;$('save').disabled=true;const own=epoch,editingFromTable=!!editing;
  try{
+   if(!editing&&navigator.locks&&releaseSimClaim?.name!==simClaimPrefix+claimKey(row)){const error=Error('Reserva no disponible.');error.code='55P03';throw error;}
    const saved=await rpc('mam_save',{payload:row,expected:editing?revisionToEdit:null});if(own!==epoch)return;
    if(!saved?.id)throw Error('No se confirmó el guardado.');
    const n=db.r.findIndex(x=>x.id===saved.id);if(n<0)db.r.push(saved);else if(db.r[n].version<=saved.version)db.r[n]=saved;
@@ -2151,7 +2252,7 @@ async function saveLive(row){
    void refresh(true).catch(()=>{});
  }catch(e){
    if(own!==epoch)return;
-   if(e.code==='23505')tell('Ya existe esa maceta en este día y hora. Abrí la ficha para revisar.');
+   if(e.code==='55P03')tell('La reserva venció. Tus datos siguen en pantalla. Podés reintentar o elegir otra maceta.');else if(e.code==='23505')tell('Ya existe esa maceta en este día y hora. Abrí la ficha para revisar.');
    else if(e.code==='40001')tell('Otra persona editó esta fila. Volvé a abrirla antes de corregir.');
    else if(e.code==='28000'||e.code==='401'||e.code==='403'){lock();$('team-status').textContent='El acceso al equipo terminó. Volvé a ingresar el código.';}
    else tell('No se confirmó el guardado. La lectura sigue en pantalla para reintentar.');
