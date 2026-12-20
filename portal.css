@@ -9,9 +9,9 @@
 .hero h2{font-size:clamp(2.75rem,6.5vw,6.5rem);line-height:1;letter-spacing:-.055em;text-transform:none;margin:18px 0}
 .selector{background:#163d32;color:white}
 .controls{display:flex;align-items:stretch}
-.controls button{font:inherit;background:none;color:inherit;border:0;cursor:pointer}
+.controls button,.controls a.choice{font:inherit;background:none;color:inherit;border:0;cursor:pointer;text-decoration:none}
 .controls .choice{flex:1;text-align:left;font-weight:600;padding:17px 12px;border-bottom:4px solid transparent}
-.controls .choice[aria-pressed=true]{border-color:#c4e381;background:#295344}
+.controls .choice[aria-pressed=true],.controls .choice[aria-current=true]{border-color:#c4e381;background:#295344}
 
 button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 .detail{max-width:75ch;padding:35px 0 55px;margin-left:5.5%;font-size:1.1rem;line-height:1.6}

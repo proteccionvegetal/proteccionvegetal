@@ -27,7 +27,11 @@ function show(index) {
     if (active) frame.removeAttribute('aria-hidden');
     else frame.setAttribute('aria-hidden', 'true');
     frame.classList.toggle('frame-activa', active);
-    choices[i].setAttribute('aria-pressed', String(active));
+    const choice = choices[i];
+    if (choice instanceof HTMLAnchorElement) {
+      if (active) choice.setAttribute('aria-current', 'true');
+      else choice.removeAttribute('aria-current');
+    } else choice.setAttribute('aria-pressed', String(active));
   });
 }
 
@@ -59,7 +63,9 @@ function navigate(index) {
   schedule();
 }
 
-choices.forEach((choice, i) => choice.addEventListener('click', () => navigate(i)));
+choices.forEach((choice, i) => {
+  if (choice instanceof HTMLButtonElement) choice.addEventListener('click', () => navigate(i));
+});
 carousel.querySelector('.carrusel-anterior').addEventListener('click', () => navigate(current - 1));
 carousel.querySelector('.carrusel-siguiente').addEventListener('click', () => navigate(current + 1));
 carousel.addEventListener('keydown', (event) => {
