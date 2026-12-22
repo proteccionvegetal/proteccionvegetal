@@ -651,22 +651,20 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 }
 
 /* Escudos institucionales originales (los mismos SVG blancos de BioCotton). */
-.portada .strip .pv-instituciones{width:min(1200px,96%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,2vw,22px);padding-block:2px}
-.portada .pv-instituciones a{display:inline-flex;align-items:center;gap:8px;min-width:0;line-height:1.13}
-.portada .pv-instituciones a:last-child{justify-self:end;text-align:right}
-.portada .pv-instituciones img{display:block;object-fit:contain;flex:none;max-width:none;height:28px}
-.portada .pv-instituciones .pv-logo-unne{width:22px}
-.portada .pv-instituciones .pv-logo-fca{width:60px}
+.portada .strip .pv-instituciones{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px clamp(12px,2vw,32px)}
+.portada .pv-instituciones a{display:inline-flex;align-items:center;justify-content:center;min-width:0;flex:none}
+.portada .pv-instituciones img{display:block;object-fit:contain;flex:none;max-width:none;height:38px}
+.portada .pv-instituciones .pv-logo-unne{width:30px}
+.portada .pv-instituciones .pv-logo-fca{width:82px}
 @media(max-width:700px){
- .portada .strip .pv-instituciones{font-size:.68rem;gap:8px}
- .portada .pv-instituciones a{gap:5px}
- .portada .pv-instituciones img{height:24px}
- .portada .pv-instituciones .pv-logo-unne{width:19px}
- .portada .pv-instituciones .pv-logo-fca{width:51px}
+ .portada .strip .pv-instituciones{min-height:42px;padding-block:4px}
+ .portada .pv-instituciones img{height:34px}
+ .portada .pv-instituciones .pv-logo-unne{width:27px}
+ .portada .pv-instituciones .pv-logo-fca{width:73px}
 }
 @media(max-height:410px) and (orientation:landscape){
- .portada .strip .pv-instituciones{min-height:26px;padding-block:1px}
- .portada .pv-instituciones img{height:23px}
- .portada .pv-instituciones .pv-logo-unne{width:18px}
- .portada .pv-instituciones .pv-logo-fca{width:49px}
+ .portada .strip .pv-instituciones{min-height:32px;padding-block:2px}
+ .portada .pv-instituciones img{height:28px}
+ .portada .pv-instituciones .pv-logo-unne{width:22px}
+ .portada .pv-instituciones .pv-logo-fca{width:60px}
 }
