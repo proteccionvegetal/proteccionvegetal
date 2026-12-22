@@ -600,7 +600,7 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 .portada .pv-app-mark img,.portada .pv-app-mark svg{display:block;width:100%;height:100%;object-fit:contain}
 .portada .dalbutrack-mark::after,.portada .tagosystem-mark::after{content:"";position:absolute;inset:-30%;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 37%,#ffdf9a99 48%,#f8fadc70 50%,transparent 62%);transform:translateX(-90%)}
 .portada .fitolato-link{--app-ink:#1c5c68;--app-hover:#e8f7f7}
-.portada .fitolato-mark{background:#181e27;padding:3px;color:#35e2e4;border:1px solid #35e2e461}
+.portada .fitolato-mark{background:transparent;overflow:visible}
 .portada .biocotton-link{--app-ink:#307554;--app-hover:#ecf6ef}
 .portada .biocotton-mark{padding:2px;overflow:visible}
 .portada .tagosystem-link{--app-ink:#175262;--app-hover:#e7f3f5}
@@ -609,18 +609,13 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
  .portada .dalbutrack-mark{animation:pv-dalbu-emblema 5s .8s ease-in-out infinite}
  .portada .dalbutrack-mark::after{animation:pv-dalbu-destello 5s .8s ease-in-out infinite}
  .portada .fitolato-mark{animation:pv-fito-nodos 5.8s 1.25s ease-in-out infinite}
- .portada .fitolato-mark circle{animation:pv-fito-particula 5.8s ease-in-out infinite}
- .portada .fitolato-mark circle:nth-of-type(2){animation-delay:.18s}
- .portada .fitolato-mark circle:nth-of-type(3){animation-delay:.36s}
- .portada .fitolato-mark circle:nth-of-type(4){animation-delay:.54s}
  .portada .biocotton-mark img{animation:pv-bio-crecimiento 6.2s 1.55s ease-in-out infinite;transform-origin:50% 90%}
  .portada .tagosystem-mark{animation:pv-tago-circuito 6s 2s ease-in-out infinite}
  .portada .tagosystem-mark::after{animation:pv-dalbu-destello 6s 2s ease-in-out infinite}
 }
 @keyframes pv-dalbu-emblema{0%,65%,100%{transform:none;box-shadow:0 0 0 transparent}17%,30%{transform:translateY(-1px) scale(1.055);box-shadow:0 0 7px #98ce9e80}43%{transform:none}}
 @keyframes pv-dalbu-destello{0%,9%,58%,100%{opacity:0;transform:translateX(-90%)}19%{opacity:1}39%{opacity:.8;transform:translateX(90%)}49%{opacity:0;transform:translateX(90%)}}
-@keyframes pv-fito-nodos{0%,65%,100%{box-shadow:0 0 0 transparent}18%,38%{box-shadow:0 0 9px #35e2e480}}
-@keyframes pv-fito-particula{0%,18%,70%,100%{fill:#35e2e4}28%,36%{fill:#e2ffff}}
+@keyframes pv-fito-nodos{0%,65%,100%{transform:none;filter:none}18%,38%{transform:scale(1.055);filter:drop-shadow(0 0 4px #35e2e480)}}
 @keyframes pv-bio-crecimiento{0%,60%,100%{transform:none;filter:none}18%{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 0 3px #91bd9390)}36%{transform:scale(1.045) rotate(2deg)}}
 @keyframes pv-tago-circuito{0%,65%,100%{box-shadow:0 0 0 transparent}19%,38%{box-shadow:0 0 8px #45b8cd90}}
 @media(min-width:1000px) and (max-width:1199px){
