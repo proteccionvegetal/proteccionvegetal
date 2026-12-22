@@ -587,28 +587,70 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 .portada .pv-pie-sigla{display:none}
 @media(max-width:440px){.portada .pv-pie-nombre-largo{display:none}.portada .pv-pie-sigla{display:inline}}
 
-/* Acceso a DalbuTrack junto a TagoLab en la cabecera de la portada. */
-.portada .mast nav{grid-template-columns:minmax(0,1fr) auto auto auto;gap:clamp(8px,1.5vw,22px)}
-.portada .mast nav>.dalbutrack-link{grid-column:3;grid-row:1;justify-self:end}
-.portada .mast nav>.pv-ingresar{grid-column:4;grid-row:1}
-.portada .dalbutrack-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:2px 6px;white-space:nowrap;color:#1c4837;font-size:clamp(.92rem,1.36vw,1.14rem);font-weight:750;letter-spacing:-.035em;border-radius:7px}
-.portada .dalbutrack-mark{position:relative;display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;isolation:isolate;overflow:hidden;border-radius:9px}
-.portada .dalbutrack-mark img{display:block;width:100%;height:100%;object-fit:contain}
-.portada .dalbutrack-mark::after{content:"";position:absolute;inset:-30%;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 37%,#ffdf9a99 48%,#f8fadc70 50%,transparent 62%);transform:translateX(-90%)}
-.portada .dalbutrack-link:is(:hover,:focus-visible){background:#eff7ea;color:#15382a}
+
+/* Aplicaciones científicas: los cinco accesos comparten una fila o una retícula móvil. */
+.portada .mast nav{grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(6px,1vw,16px);width:min(1200px,96%)}
+.portada .mast nav>.pv-apps{grid-column:2;grid-row:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(2px,.65vw,9px)}
+.portada .mast nav>.pv-ingresar{grid-column:3;grid-row:1}
+.portada .pv-apps .tagolab-mini{width:clamp(91px,11vw,152px)}
+.portada .pv-apps .hero-lab{padding-inline:3px}
+.portada .pv-app-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:2px 4px;white-space:nowrap;color:var(--app-ink,#1c4837);font-size:clamp(.78rem,1.05vw,1.05rem);font-weight:750;letter-spacing:-.035em;border-radius:7px;flex-shrink:0}
+.portada .pv-app-link:is(:hover,:focus-visible){background:var(--app-hover,#eff7ea)}
+.portada .pv-app-mark{position:relative;display:grid;place-items:center;width:clamp(29px,2.5vw,35px);height:clamp(29px,2.5vw,35px);flex:0 0 auto;isolation:isolate;overflow:hidden;border-radius:9px}
+.portada .pv-app-mark img,.portada .pv-app-mark svg{display:block;width:100%;height:100%;object-fit:contain}
+.portada .dalbutrack-mark::after,.portada .tagosystem-mark::after{content:"";position:absolute;inset:-30%;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 37%,#ffdf9a99 48%,#f8fadc70 50%,transparent 62%);transform:translateX(-90%)}
+.portada .fitolato-link{--app-ink:#1c5c68;--app-hover:#e8f7f7}
+.portada .fitolato-mark{background:#181e27;padding:3px;color:#35e2e4;border:1px solid #35e2e461}
+.portada .biocotton-link{--app-ink:#307554;--app-hover:#ecf6ef}
+.portada .biocotton-mark{padding:2px;overflow:visible}
+.portada .tagosystem-link{--app-ink:#175262;--app-hover:#e7f3f5}
+.portada .tagosystem-mark::after{background:linear-gradient(135deg,transparent 33%,#62d6f285 46%,#e0faffb0 50%,transparent 65%)}
 @media(prefers-reduced-motion:no-preference){
  .portada .dalbutrack-mark{animation:pv-dalbu-emblema 5s .8s ease-in-out infinite}
  .portada .dalbutrack-mark::after{animation:pv-dalbu-destello 5s .8s ease-in-out infinite}
+ .portada .fitolato-mark{animation:pv-fito-nodos 5.8s 1.25s ease-in-out infinite}
+ .portada .fitolato-mark circle{animation:pv-fito-particula 5.8s ease-in-out infinite}
+ .portada .fitolato-mark circle:nth-of-type(2){animation-delay:.18s}
+ .portada .fitolato-mark circle:nth-of-type(3){animation-delay:.36s}
+ .portada .fitolato-mark circle:nth-of-type(4){animation-delay:.54s}
+ .portada .biocotton-mark img{animation:pv-bio-crecimiento 6.2s 1.55s ease-in-out infinite;transform-origin:50% 90%}
+ .portada .tagosystem-mark{animation:pv-tago-circuito 6s 2s ease-in-out infinite}
+ .portada .tagosystem-mark::after{animation:pv-dalbu-destello 6s 2s ease-in-out infinite}
 }
 @keyframes pv-dalbu-emblema{0%,65%,100%{transform:none;box-shadow:0 0 0 transparent}17%,30%{transform:translateY(-1px) scale(1.055);box-shadow:0 0 7px #98ce9e80}43%{transform:none}}
 @keyframes pv-dalbu-destello{0%,9%,58%,100%{opacity:0;transform:translateX(-90%)}19%{opacity:1}39%{opacity:.8;transform:translateX(90%)}49%{opacity:0;transform:translateX(90%)}}
-@media(max-width:540px){
- .portada .mast nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:96%;gap:2px 8px;padding-block:4px}
+@keyframes pv-fito-nodos{0%,65%,100%{box-shadow:0 0 0 transparent}18%,38%{box-shadow:0 0 9px #35e2e480}}
+@keyframes pv-fito-particula{0%,18%,70%,100%{fill:#35e2e4}28%,36%{fill:#e2ffff}}
+@keyframes pv-bio-crecimiento{0%,60%,100%{transform:none;filter:none}18%{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 0 3px #91bd9390)}36%{transform:scale(1.045) rotate(2deg)}}
+@keyframes pv-tago-circuito{0%,65%,100%{box-shadow:0 0 0 transparent}19%,38%{box-shadow:0 0 8px #45b8cd90}}
+@media(min-width:1000px) and (max-width:1199px){
+ .portada .mast .brand{font-size:1.08rem;gap:6px}
+ .portada .mast .brand .mark{width:34px;height:34px}
+ .portada .mast .pv-ingresar{padding-inline:8px}
+}
+@media(max-width:999px){
+ .portada .mast nav{grid-template-columns:minmax(0,1fr) auto;width:96%;gap:2px 8px;padding-block:4px}
  .portada .mast nav>.brand{grid-column:1;grid-row:1;justify-self:start}
  .portada .mast nav>.pv-ingresar{grid-column:2;grid-row:1;justify-self:end}
- .portada .mast nav>.hero-lab{grid-column:1;grid-row:2;justify-self:end}
- .portada .mast nav>.dalbutrack-link{grid-column:2;grid-row:2;justify-self:start}
- .portada .mast nav>.hero-lab,.portada .dalbutrack-link{min-height:36px;height:36px}
- .portada .dalbutrack-link{font-size:.91rem;gap:5px}
- .portada .dalbutrack-mark{width:28px;height:28px;flex-basis:28px;border-radius:7px}
+ .portada .mast nav>.pv-apps{grid-column:1/-1;grid-row:2;justify-self:stretch;gap:2px 7px;flex-wrap:wrap}
+ .portada .pv-apps .hero-lab,.portada .pv-app-link{min-height:38px;height:38px}
+ .portada .pv-app-link{font-size:.83rem;gap:4px}
+ .portada .pv-app-mark{width:27px;height:27px;border-radius:7px}
+}
+@media(max-width:565px){
+ .portada .mast nav>.pv-apps{gap:0 2px;flex-wrap:wrap}
+ .portada .pv-apps>.hero-lab,.portada .pv-apps>.pv-app-link{flex:0 0 32.5%;min-width:0;min-height:37px;height:37px;justify-content:center;padding-inline:2px}
+ .portada .pv-app-link{font-size:clamp(.73rem,2.65vw,.83rem);gap:3px}
+ .portada .pv-app-mark{width:24px;height:24px;border-radius:6px}
+ .portada .pv-apps .tagolab-mini{width:91px;max-width:100%}
+}
+
+/* En pantallas muy bajas, conservar la portada completa sin desplazamiento. */
+@media(max-height:410px) and (orientation:landscape) and (max-width:999px){
+ .portada .mast nav{min-height:0;padding-block:2px;row-gap:1px}
+ .portada .mast .pv-ingresar{min-height:31px;padding-inline:8px;font-size:.77rem}
+ .portada .mast .brand .mark{width:26px;height:26px}
+ .portada .pv-apps .hero-lab,.portada .pv-app-link{min-height:33px;height:33px}
+ .portada .pv-app-mark{width:24px;height:24px}
+ .portada .carrusel-escena{min-block-size:clamp(5.5rem,23dvh,8rem)}
 }
