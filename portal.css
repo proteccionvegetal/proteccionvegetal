@@ -586,3 +586,29 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 
 .portada .pv-pie-sigla{display:none}
 @media(max-width:440px){.portada .pv-pie-nombre-largo{display:none}.portada .pv-pie-sigla{display:inline}}
+
+/* Acceso a DalbuTrack junto a TagoLab en la cabecera de la portada. */
+.portada .mast nav{grid-template-columns:minmax(0,1fr) auto auto auto;gap:clamp(8px,1.5vw,22px)}
+.portada .mast nav>.dalbutrack-link{grid-column:3;grid-row:1;justify-self:end}
+.portada .mast nav>.pv-ingresar{grid-column:4;grid-row:1}
+.portada .dalbutrack-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:2px 6px;white-space:nowrap;color:#1c4837;font-size:clamp(.92rem,1.36vw,1.14rem);font-weight:750;letter-spacing:-.035em;border-radius:7px}
+.portada .dalbutrack-mark{position:relative;display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;isolation:isolate;overflow:hidden;border-radius:9px}
+.portada .dalbutrack-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.portada .dalbutrack-mark::after{content:"";position:absolute;inset:-30%;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 37%,#ffdf9a99 48%,#f8fadc70 50%,transparent 62%);transform:translateX(-90%)}
+.portada .dalbutrack-link:is(:hover,:focus-visible){background:#eff7ea;color:#15382a}
+@media(prefers-reduced-motion:no-preference){
+ .portada .dalbutrack-mark{animation:pv-dalbu-emblema 5s .8s ease-in-out infinite}
+ .portada .dalbutrack-mark::after{animation:pv-dalbu-destello 5s .8s ease-in-out infinite}
+}
+@keyframes pv-dalbu-emblema{0%,65%,100%{transform:none;box-shadow:0 0 0 transparent}17%,30%{transform:translateY(-1px) scale(1.055);box-shadow:0 0 7px #98ce9e80}43%{transform:none}}
+@keyframes pv-dalbu-destello{0%,9%,58%,100%{opacity:0;transform:translateX(-90%)}19%{opacity:1}39%{opacity:.8;transform:translateX(90%)}49%{opacity:0;transform:translateX(90%)}}
+@media(max-width:540px){
+ .portada .mast nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:96%;gap:2px 8px;padding-block:4px}
+ .portada .mast nav>.brand{grid-column:1;grid-row:1;justify-self:start}
+ .portada .mast nav>.pv-ingresar{grid-column:2;grid-row:1;justify-self:end}
+ .portada .mast nav>.hero-lab{grid-column:1;grid-row:2;justify-self:end}
+ .portada .mast nav>.dalbutrack-link{grid-column:2;grid-row:2;justify-self:start}
+ .portada .mast nav>.hero-lab,.portada .dalbutrack-link{min-height:36px;height:36px}
+ .portada .dalbutrack-link{font-size:.91rem;gap:5px}
+ .portada .dalbutrack-mark{width:28px;height:28px;flex-basis:28px;border-radius:7px}
+}
